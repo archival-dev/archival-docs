@@ -24,7 +24,7 @@ export const whenText = (event: Event, timeZone: string) => {
   const zone = { timeZone: safeZone(timeZone) };
   if (event.allDay) {
     return start.toLocaleDateString("en-US", {
-      ...zone,
+      timeZone: "UTC",
       weekday: "long",
       month: "long",
       day: "numeric",

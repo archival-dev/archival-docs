@@ -163,6 +163,11 @@ const DATE = {
     minute: "2-digit",
   }),
   zone: new Intl.DateTimeFormat(undefined, { timeZoneName: "short" }),
+  fullDay: new Intl.DateTimeFormat(undefined, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  }),
   full: new Intl.DateTimeFormat(undefined, {
     weekday: "long",
     month: "long",
@@ -172,13 +177,19 @@ const DATE = {
   }),
 };
 
+const isDateOnly = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value);
+
+/** An all-day date is that calendar day wherever the visitor is, not UTC midnight. */
+const parseStart = (value: string) =>
+  new Date(isDateOnly(value) ? `${value}T00:00` : value);
+
 const zoneName = (date: Date) =>
   DATE.zone.formatToParts(date).find((part) => part.type === "timeZoneName")
     ?.value ?? "";
 
 /** "Wednesday, 1:00 to 4:00 PM PST", in the visitor's own time zone. */
 const whenText = (event: OfficeHoursEvent) => {
-  const start = new Date(event.start);
+  const start = parseStart(event.start);
   if (Number.isNaN(start.getTime())) return "";
   if (event.allDay) return DATE.weekday.format(start);
   const end = event.end ? new Date(event.end) : null;
@@ -246,7 +257,7 @@ const openForm = (event: OfficeHoursEvent, onDone: () => void) => {
 const row = (event: OfficeHoursEvent, rsvpLabel: string) => {
   const item = make("li", "oh-event benefit");
   item.dataset.glow = "";
-  const start = new Date(event.start);
+  const start = parseStart(event.start);
 
   const date = make("div", "oh-event-date");
   date.appendChild(make("span", "oh-event-month", DATE.month.format(start)));
@@ -343,7 +354,7 @@ const scheduleRefresh = (events: OfficeHoursEvent[]) => {
   if (refresh) clearTimeout(refresh);
   const now = Date.now();
   const next = events
-    .flatMap((event) => [new Date(event.start), new Date(event.endsAt)])
+    .flatMap((event) => [parseStart(event.start), new Date(event.endsAt)])
     .map((date) => date.getTime())
     .filter((time) => time > now)
     .sort((a, b) => a - b)[0];
@@ -439,14 +450,16 @@ const setupCancel = async () => {
     const target = el<HTMLElement>(selector, card);
     if (target) target.textContent = text;
   };
-  const start = new Date(rsvp.eventStart);
+  const start = parseStart(rsvp.eventStart);
   set("[data-oh-cancel-name]", rsvp.name);
   set("[data-oh-cancel-event]", rsvp.eventName);
   set(
     "[data-oh-cancel-when]",
     Number.isNaN(start.getTime())
       ? ""
-      : `on ${DATE.full.format(start)} ${zoneName(start)}`,
+      : isDateOnly(rsvp.eventStart)
+        ? `on ${DATE.fullDay.format(start)}`
+        : `on ${DATE.full.format(start)} ${zoneName(start)}`,
   );
   set("[data-oh-cancel-plan]", rsvp.plan);
   card.hidden = false;
