@@ -143,6 +143,7 @@ try {
 A few things to know about it:
 
 - **It takes variants and nothing else.** An item without a variant id is refused, so it cannot sell an item [priced where it is sold](/docs/payments#Donations%20and%20deposits). It does not fill in the buyer's email or keep metadata with the payment. For any of those, [write a carrier](#Writing%20your%20own%20checkout%20carrier).
+- **It adds no tax unless the site asks.** `tax = true` in the site's [`payments` section](/docs/editor-config#Payments) has it add your payment account's [tax](/docs/payments#Charging%20tax) to every line, once the site deploys. To leave tax off some lines, [write a carrier](#Writing%20your%20own%20checkout%20carrier).
 - **It has the limits of any checkout.** An empty cart is refused, as is one over the [limits](/docs/payments#Limits) on a checkout's items and quantities.
 - **On a deployed site it is rate-limited, and it asks the browser to prove itself.** The cart script does that on its own, so call the checkout through `archivalCart.checkout()`.
 """
