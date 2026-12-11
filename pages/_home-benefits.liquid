@@ -1,0 +1,11 @@
+{% comment %} The benefit cards, from home.sections. {% endcomment %}
+<div class="benefit-grid benefit-grid--compact">
+  {% for section in objects.home.sections %}
+    <div class="benefit" data-glow>
+      <h2 class="section-title">{{ section.title }}</h2>
+      <div class="section-content">
+        {{ section.content }}
+      </div>
+    </div>
+  {% endfor %}
+</div>

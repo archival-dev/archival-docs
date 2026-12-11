@@ -1,0 +1,13 @@
+{% comment %}
+  The home page's hero. Takes an optional badge, a short line shown above the
+  headline (the Product Hunt page's welcome). The home page passes none.
+{% endcomment %}
+<div id="header" class="w-full flex flex-col justify-center items-center gap-6 pt-44 relative">
+  {% if badge %}
+    <p class="hero-badge">{{ badge }}</p>
+  {% endif %}
+  <h1 class="hero-message" data-tilt-hero>
+    <span class="hero-line-1">websites for</span>
+    <span class="hero-line-2">everyone</span>
+  </h1>
+</div>
