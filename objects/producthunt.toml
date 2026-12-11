@@ -1,0 +1,13 @@
+title = "Welcome, Product Hunters"
+description = "Archival builds and hosts content-first websites. Product Hunters get a launch discount."
+badge_text = "Welcome, Product Hunters"
+code = ""
+discount_headline = "Your Product Hunt launch discount"
+discount_body = "PLACEHOLDER: what the discount is, matching the editor's coupon screen."
+closing_title = "Your site, live today."
+cta_label = "Start building"
+show_build_with_claude = false
+video_title = "See Archival in action"
+video_url = ""
+video_fallback_url = ""
+video_poster_url = ""

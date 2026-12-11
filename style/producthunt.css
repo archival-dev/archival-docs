@@ -1,0 +1,126 @@
+/* The Product Hunt launch page, /producthunt. Everything else on it is the
+   home page's own markup and styles; these are the three pieces it adds. */
+
+/* The nav's Create pill, carried up to the hero: the same orange on the same
+   wash, so the welcome reads as part of the site rather than a sticker. */
+.hero-badge {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.5rem;
+  background-color: rgba(254, 131, 0, 0.15);
+  color: var(--color-primary-cta-highlight);
+  font-size: var(--typo-body-size);
+  font-weight: var(--typo-body-weight);
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* The page's one loud element. The ring is the hero gradient's four colors,
+   drawn as a 1px border by a padded gradient behind a black fill, and held
+   still: the headline above it already moves. */
+.ph-offer {
+  position: relative;
+  width: calc(100% - 4rem);
+  max-width: 40rem;
+  margin: 4rem auto 0;
+  padding: 2rem 2.5rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background:
+    linear-gradient(var(--color-main-bg), var(--color-main-bg)) padding-box,
+    linear-gradient(120deg, #ef476f, #ffd166, #06d6a0, #118ab2) border-box;
+  text-align: center;
+}
+
+.ph-offer-title {
+  margin: 0;
+  font-family: "Build", system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-feature-settings: "ss01" on;
+  color: var(--color-typography-primary);
+}
+
+.ph-offer-body {
+  margin-top: 0.75rem;
+  font-size: var(--typo-body-size-large);
+  line-height: 1.5;
+  color: var(--color-typography-primary);
+}
+
+.ph-offer-body p {
+  margin: 0;
+}
+
+.ph-offer-code {
+  margin: 1rem 0 0;
+  font-size: var(--typo-body-size);
+  line-height: 1.5;
+  color: var(--color-typography-secondary);
+}
+
+.ph-offer-code code {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.375rem;
+  box-shadow: 0 0 0 1px var(--color-transparent-border);
+  font-family: ff-nuvo-mono-web-pro, ui-monospace, monospace;
+  color: var(--color-typography-primary);
+}
+
+/* The build section sits closer under the offer than under the video, since
+   the offer is what the mosaic's links carry. Scoped to this page by the
+   adjacency, so the home page's margin is untouched. */
+.ph-offer + .build-section {
+  margin-top: 3rem;
+}
+
+.ph-closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  margin: 0 auto 10rem;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+/* The nav's Create button at the size of the page's other calls to action. */
+.ph-closing-cta {
+  display: inline-block;
+  min-height: 44px;
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  background-color: rgba(254, 131, 0, 0.15);
+  color: var(--color-primary-cta-highlight);
+  font-size: var(--typo-body-size-large);
+  font-weight: var(--typo-body-weight);
+  line-height: 1.2;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.ph-closing-cta:hover,
+.ph-closing-cta:focus-visible {
+  background-color: rgba(254, 131, 0, 0.35);
+}
+
+.ph-closing-cta:focus-visible {
+  outline: 2px solid var(--color-primary-cta-highlight);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .ph-offer {
+    width: calc(100% - 2rem);
+    padding: 1.5rem 1.25rem;
+  }
+
+  .ph-offer-title {
+    font-size: 1.5rem;
+  }
+}
