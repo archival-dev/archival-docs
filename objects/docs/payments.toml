@@ -343,12 +343,39 @@ The thanks page reads its own query string, asks the carrier, and shows the resu
 | `currency` | The currency paid in, or `null`. |
 | `customerEmail` | The buyer's email, or `null`. [Not every provider](#Payment%20providers) answers it. |
 
-**That return is the only way your site learns of a payment.** A buyer who pays and then closes the tab before landing on `successUrl` has still paid: the payment is in your provider's dashboard, and your site never hears about it. Treat your provider as the record of your orders, and the thanks page as a courtesy to the buyer.
+**The return is a courtesy to the buyer, not a record of the payment.** A buyer who pays and then closes the tab before landing on `successUrl` has still paid, and the thanks page never runs. Two things follow from that:
 
-Two things follow from that:
-
-- If something has to happen for every payment, such as posting an order or sending a file, do it from your provider, where every payment is seen.
+- If something has to happen for every payment, such as recording an order or sending a file, do it in a [`paid` export](#Hearing%20of%20every%20payment), which is called whether or not the buyer comes back.
 - The id is in the address, so the thanks page can be opened again later, or by someone the link was sent to. `paid` means that checkout was paid, not that this visitor has just paid. A carrier that hands something over on return should record the ids it has already answered, in [`site.sql`](/docs/carriers#Storing%20data).
+"""
+
+[[sections]]
+title = "Hearing of every payment"
+content = """
+A carrier that exports `paid` is called when your provider reports that a checkout was paid, whether or not the buyer returns:
+
+```ts
+import type { CarrierCheckoutPaid } from "@archival/carrier";
+
+export const paid: CarrierCheckoutPaid = async (checkout, objects, site) => {
+  await site.sql.exec(
+    "UPDATE orders SET paid = 1 WHERE checkout = ?",
+    checkout.id,
+  );
+};
+```
+
+`checkout` is the checkout as [`checkout.get`](#Confirming%20a%20payment) answers it, read from your provider when the payment is reported, so its `status` is `paid`. `objects` and `site` are what a [request](/docs/carriers#The%20objects%20and%20site%20arguments) is given, and the return value is ignored. A carrier can export `paid` beside its default function, or alone.
+
+There is nothing to set up at your provider. Every carrier of the site that exports `paid` is called, for a checkout any of them started and for one the [cart](/docs/cart)'s own checkout started.
+
+- **A checkout can arrive more than once.** A call that throws is tried again after a minute, five minutes, half an hour and two hours, and then given up on. Key what `paid` does on `checkout.id`, so a second call changes nothing.
+- **It can run before the buyer is back, or after.** Do not rely on the order between `paid` and the thanks page.
+- **Each call counts as a request** to your site, as a [scheduled run](/docs/carriers#Running%20on%20a%20schedule) does.
+- **Only the deployed site is told.** A [preview](#Previews) and [`archival run`](#Running%20locally) never call `paid`, and neither does a checkout made in a payment account the site has since disconnected.
+- **It needs [carrier API version 2](/docs/carriers#Carrier%20API%20versions)**, as `site.payments` does.
+
+Your provider's dashboard stays the record of what was sold. `paid` is how your site keeps a record of its own, in [`site.sql`](/docs/carriers#Storing%20data), or sends what was bought.
 """
 
 [[sections]]
@@ -393,7 +420,7 @@ The buyer sees the tax on the checkout page, before paying. Afterwards [`checkou
 A few things to know before turning it on:
 
 - **A checkout that asks for tax may still charge none.** Tax is only added where your account is set up to charge it: at the Square location the site sells from, or where your Stripe account is registered to collect. Check a real checkout page once before relying on it.
-- **Only your carriers can ask.** The [cart](/docs/cart)'s own checkout adds no tax.
+- **The [cart](/docs/cart)'s own checkout asks only where the site says to**, with `tax = true` in its [`payments` section](/docs/editor-config#Payments). It adds the tax to every line, so a cart that holds something exempt needs a [carrier](/docs/cart#Writing%20your%20own%20checkout%20carrier).
 - **A [preview](#Previews)'s tax is not yours.** Its checkouts are made in a test account Archival runs, so the amount there only shows where tax appears.
 - **`archival run` adds no tax** and answers no `amountTax`.
 """
@@ -481,7 +508,7 @@ The same on both:
 - An item can be [priced where it is sold](#Donations%20and%20deposits), for a donation or a deposit.
 - `customerEmail` fills in the buyer's email on the checkout page.
 - A checkout's `metadata` is kept with the payment at the provider.
-- A payment is confirmed when the buyer returns, with [`checkout.get`](#Confirming%20a%20payment). Neither provider notifies your site.
+- A payment is confirmed when the buyer returns, with [`checkout.get`](#Confirming%20a%20payment), and reported to a carrier's [`paid` export](#Hearing%20of%20every%20payment) either way.
 
 A carrier that keeps a few habits never has to ask which provider it is talking to:
 
@@ -635,7 +662,7 @@ title = "What it does not do"
 content = """
 `site.payments` reads a catalog, starts checkouts and reads their status. Everything else about running a shop stays with your payment provider.
 
-- **No notifications to your site.** There are no webhooks and no order events. Your site learns of a payment only when the buyer returns to `successUrl`. See [Confirming a payment](#Confirming%20a%20payment).
+- **No events but a payment.** A carrier's [`paid` export](#Hearing%20of%20every%20payment) hears of each paid checkout. There are no webhooks of your own to register, and nothing is sent for a refund, a dispute, a failed payment or a subscription's later charges.
 - **No refunds.** Refund, dispute and cancel from your provider's dashboard.
 - **No customer data.** A checkout answers its status, its total and the buyer's email. Names, addresses, payment methods and order history stay at the provider.
 - **No changes to your catalog.** Products and prices are made and changed at your provider. Archival only reads them.

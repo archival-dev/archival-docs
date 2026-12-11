@@ -420,7 +420,17 @@ cart = true
 
 With `cart = true`, your site serves the cart script at `/_archival/cart.js` and answers the checkout it posts to. Without the line, or with `cart = false`, it serves neither, and your carriers can still sell through [`site.payments`](/docs/payments).
 
-The line takes effect when your site deploys. Every preview of the site follows it too.
+`tax = true` beside it has that checkout add tax the way your payment account is set up to charge it:
+
+```toml
+[payments]
+cart = true
+tax = true
+```
+
+Without the line, the cart's checkout adds no tax. It has no effect on a checkout a carrier starts, which asks for tax itself. See [Charging tax](/docs/payments#Charging%20tax) for what your account needs first.
+
+Each line takes effect when your site deploys. Every preview of the site follows `cart` too, and a preview's checkout adds no tax.
 
 `payments` is reserved at the top level of this file, so an object type named `payments` cannot be configured here.
 """
