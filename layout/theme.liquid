@@ -243,16 +243,19 @@
 
       <footer class="footer">
         <img src="/img/archival-mark.svg" class="footer-mark" width="96" height="96" alt="" />
-        <p class="copyright">
-          &copy; 2026 Fuck Billionaires, LLC.<br>
-          All rights reserved.<br>
-          <br>
-          PO Box 221<br>
-          Joshua Tree, California 92252<br>
-          United States<br>
-          <a href="mailto:hi@archival.dev">hi@archival.dev</a><br>
-          <a href="https://archival.dev">archival.dev</a>
-        </p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; column-gap: 3rem;">
+          <p class="copyright">
+            &copy; 2026 Fuck Billionaires, LLC.<br>
+            All rights reserved.
+          </p>
+          <p class="copyright">
+            PO Box 221<br>
+            Joshua Tree, California 92252<br>
+            United States<br>
+            <a href="mailto:hi@archival.dev">hi@archival.dev</a><br>
+            <a href="https://archival.dev">archival.dev</a>
+          </p>
+        </div>
         <nav class="footer-links">
           {% assign docs_link = objects.docs | first %}
           {% assign cli_link = objects.cli | first %}
