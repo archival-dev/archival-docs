@@ -3,6 +3,7 @@
 // it did not earn, and the human check stays in a real browser.
 
 import { track } from "./analytics";
+import { t } from "./t";
 
 declare global {
   interface Window {
@@ -40,8 +41,7 @@ const setup = () => {
 
   el("link-code").textContent = code || "—";
   if (!code) {
-    status.textContent =
-      "This link is missing its code. Copy the whole URL your agent printed.";
+    status.textContent = t("link.missing_code");
     approve.disabled = true;
     return;
   }
@@ -68,21 +68,21 @@ const setup = () => {
       );
       if (response.ok) {
         const { name } = (await response.json()) as { name: string };
-        status.textContent = `Approved. Your agent is building ${name} — you can close this tab.`;
+        status.textContent = t("link.approved", { name });
         approve.hidden = true;
         return;
       }
       fail(
         response.status === 404
-          ? "That code has expired. Ask your agent for a new one."
+          ? t("link.expired")
           : response.status === 409
-            ? "That code was already approved."
+            ? t("link.already_approved")
             : response.status === 429
-              ? "Too many attempts from this network. Try again in a minute."
-              : "That didn't work. Please try again.",
+              ? t("link.too_many")
+              : t("common.failed"),
       );
     } catch {
-      fail("Couldn't reach Archival. Check your connection and try again.");
+      fail(t("common.unreachable"));
     }
   };
 
@@ -93,15 +93,14 @@ const setup = () => {
       execution: "execute",
       appearance: "interaction-only",
       callback: (token) => void send(token),
-      "error-callback": () => fail("The challenge failed. Please try again."),
-      "expired-callback": () =>
-        fail("The challenge expired. Please try again."),
+      "error-callback": () => fail(t("common.challenge_failed")),
+      "expired-callback": () => fail(t("common.challenge_expired")),
     });
   }
 
   approve.addEventListener("click", () => {
     if (!widgetId || !window.turnstile) {
-      fail("Couldn't load the challenge. Please reload the page.");
+      fail(t("common.challenge_unloaded"));
       return;
     }
     status.textContent = "";

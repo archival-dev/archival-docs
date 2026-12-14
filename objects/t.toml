@@ -205,6 +205,30 @@ previous = "← Previous"
 next = "Next →"
 screenshot_alt = "Screenshot of {{ name }}"
 
+[updates]
+# {{ rss }} opens the link to the feed, and </a> closes it. {{ mastodon }} and
+# {{ bluesky }} are the accounts' handles.
+intro = "Notes from the Archival team. {{ rss }}Subscribe with RSS</a>, follow {{ mastodon }} from Mastodon, or {{ bluesky }} from Bluesky."
+timeline_label = "Updates by date"
+read_more = "Read more →"
+back = "← All updates"
+newer = "← Newer"
+older = "Older →"
+
+[comments]
+title = "Comments"
+prompt = "Add your thoughts"
+loading = "Loading comments…"
+change_name = "Change name"
+sign_out = "Sign out"
+signed_out = "Comment with a passkey. No password or email."
+# {{ name }} is whoever is being replied to.
+replying_to = "Replying to {{ name }}"
+cancel = "Cancel"
+placeholder = "Leave a comment"
+post = "Post"
+noscript = "Comments need JavaScript and a browser with passkeys."
+
 [pricing]
 usage_limits = "Usage limits"
 close = "Close"
@@ -243,3 +267,103 @@ months_long = [
   "December",
 ]
 months_short = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+# What scripts show. src/t.ts reads these and fills each {name}. Where a
+# string has forms by count (one, other), a language adds the plural forms it
+# has: zero, one, two, few, many, other.
+[js.common]
+failed = "That didn't work. Please try again."
+unreachable = "Couldn't reach Archival. Check your connection and try again."
+challenge_failed = "The challenge failed. Please try again."
+challenge_expired = "The challenge expired. Please try again."
+challenge_unloaded = "Couldn't load the challenge. Please reload the page."
+close = "Close"
+
+[js.build]
+too_many = "Too many requests from this network. Try again in a minute."
+open_again = "Open Claude again"
+copied = "Copied"
+copied_status = "Prompt copied to your clipboard."
+copy_failed = "Couldn't copy automatically — open Claude in your browser instead."
+
+[js.link]
+missing_code = "This link is missing its code. Copy the whole URL your agent printed."
+approved = "Approved. Your agent is building {name} — you can close this tab."
+expired = "That code has expired. Ask your agent for a new one."
+already_approved = "That code was already approved."
+too_many = "Too many attempts from this network. Try again in a minute."
+
+# The passkey dialog comments sign in with.
+[js.account]
+not_made = "No passkey was made."
+not_used = "No passkey was used."
+already_here = "This device already has a passkey here. Sign in with it."
+cannot_make = "This browser can't make passkeys."
+unsupported = "This browser doesn't support passkeys."
+create_title = "Comment with a passkey"
+explain = "A passkey signs you in to {site} with your device's Face ID, Touch ID, fingerprint or PIN. All it needs is a name, and it follows you to your other devices."
+new_name_label = "Your name, as people will see it"
+create = "Create passkey"
+sign_in = "Already have one? Sign in"
+name_title = "Your name"
+name_explain = "This is the name people see on your comments. Change it whenever you like."
+save = "Save"
+keep_name = "Keep this name"
+name_missing = "Pick a name first."
+
+[js.account.hint]
+sign_in = "Choose your passkey to sign in. No passkey yet? Close the prompt and we'll make you one."
+comment = "Choose your passkey to comment. No passkey yet? Close the prompt and we'll make you one."
+
+[js.comments]
+reply = "Reply"
+remove = "Remove"
+remove_confirm = "Remove this comment?"
+none = "No comments yet. Go first."
+failed = "That didn't work."
+load_failed = "Couldn't load the comments. Reload to try again."
+post_failed = "That didn't post."
+empty = "Write a comment first."
+# {handle} is the site's fediverse account.
+fediverse = "Replies to {handle} on Mastodon, Bluesky and the rest of the fediverse show up here too."
+
+[js.comments.source]
+fediverse = "from the fediverse"
+webmention = "from another site"
+
+[js.comments.count]
+one = "{count} comment"
+other = "{count} comments"
+
+[js.comments.likes]
+one = "{count} like"
+other = "{count} likes"
+
+[js.comments.boosts]
+one = "{count} boost"
+other = "{count} boosts"
+
+[js.comments.mentions]
+one = "{count} mention"
+other = "{count} mentions"
+
+[js.office_hours]
+on_discord = "On Discord"
+in_person = "In person"
+# "Wednesday, 1:00 PM to 4:00 PM PST"
+when = "{weekday}, {time} {zone}"
+range = "{start} to {end}"
+not_emailed = "You're on the list, but we couldn't send a confirmation email. The details are on the event in Discord."
+on_the_list = "<strong>You're on the list.</strong> Check your email for the details."
+join = "Join"
+started = "This session has already started."
+now = "Happening now"
+load_failed = "Couldn't load the calendar. Try again in a bit."
+cancel_missing_code = "That link is missing its code. Open the one from your email."
+cancel_failed = "That link didn't work."
+
+[js.media]
+play = "Play video"
+pause = "Pause video"
+mute = "Mute"
+unmute = "Unmute"

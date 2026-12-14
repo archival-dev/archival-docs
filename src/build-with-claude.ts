@@ -4,6 +4,7 @@
 // publish token it stands for never leaves the API.
 
 import { track } from "./analytics";
+import { t } from "./t";
 
 declare global {
   interface Window {
@@ -157,9 +158,7 @@ const setup = () => {
       });
       if (!response.ok) {
         fail(
-          response.status === 429
-            ? "Too many requests from this network. Try again in a minute."
-            : "That didn't work. Please try again.",
+          response.status === 429 ? t("build.too_many") : t("common.failed"),
         );
         return;
       }
@@ -172,13 +171,13 @@ const setup = () => {
       promptText = prompt;
 
       el("bwc-launched").hidden = false;
-      openLabel.textContent = "Open Claude again";
+      openLabel.textContent = t("build.open_again");
       launchApp();
       openClaude.disabled = false;
       running = false;
     } catch (e) {
       console.error(e);
-      fail("Couldn't reach Archival. Check your connection and try again.");
+      fail(t("common.unreachable"));
     }
   };
 
@@ -197,10 +196,10 @@ const setup = () => {
         void start(token);
       },
       "error-callback": () => {
-        fail("The challenge failed. Please try again.");
+        fail(t("common.challenge_failed"));
       },
       "expired-callback": () => {
-        fail("The challenge expired. Please try again.");
+        fail(t("common.challenge_expired"));
       },
     });
   };
@@ -221,20 +220,20 @@ const setup = () => {
     const button = el<HTMLButtonElement>("bwc-copy");
     const label = el("bwc-copy-label");
     const status = el("bwc-copy-status");
+    const copyLabel = (label.dataset.label ??= label.textContent ?? "");
     clearTimeout(revertCopy);
     try {
       await writeClipboard(promptText);
       button.classList.add("copied");
-      label.textContent = "Copied";
-      status.textContent = "Prompt copied to your clipboard.";
+      label.textContent = t("build.copied");
+      status.textContent = t("build.copied_status");
     } catch {
-      status.textContent =
-        "Couldn't copy automatically — open Claude in your browser instead.";
+      status.textContent = t("build.copy_failed");
       return;
     }
     revertCopy = setTimeout(() => {
       button.classList.remove("copied");
-      label.textContent = "Copy prompt";
+      label.textContent = copyLabel;
       status.textContent = "";
     }, 2000);
   });
@@ -276,7 +275,7 @@ const setup = () => {
     }
     renderWidget();
     if (!widgetId || !window.turnstile) {
-      fail("Couldn't load the challenge. Please reload the page.");
+      fail(t("common.challenge_unloaded"));
       return;
     }
     running = true;

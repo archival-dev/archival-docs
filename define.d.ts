@@ -10,3 +10,5 @@ declare const TURNSTILE_SITE_KEY: string;
 declare const COMMENTS_URL: string;
 /** URL of the office hours carrier (carriers/office-hours), usually site-relative. */
 declare const OFFICE_HOURS_URL: string;
+/** The js table of objects/t.toml: the English strings scripts show (src/t.ts). */
+declare const STRINGS: unknown;

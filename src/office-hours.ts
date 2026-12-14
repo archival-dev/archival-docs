@@ -4,6 +4,7 @@
 // the rest: the Notion page, the confirmation and the reminder.
 
 import { track } from "./analytics";
+import { pageLocale, t } from "./t";
 
 type EventType = "discord" | "in-person";
 
@@ -50,10 +51,7 @@ type Json = Record<string, unknown>;
 const answer = async <T>(response: Response): Promise<T> => {
   const data = (await response.json().catch(() => ({}))) as { error?: string };
   if (!response.ok) {
-    throw new RequestError(
-      data.error || "That didn't work. Please try again.",
-      response.status,
-    );
+    throw new RequestError(data.error || t("common.failed"), response.status);
   }
   return data as T;
 };
@@ -99,11 +97,11 @@ const svg = (markup: string) => {
 
 const ICONS: Record<EventType, { label: string; markup: string }> = {
   discord: {
-    label: "On Discord",
+    label: "office_hours.on_discord",
     markup: `<svg viewBox="0 0 100 75" fill="currentColor" aria-hidden="true"><path d="M84.7 6.28A82.6 82.6 0 0 0 64.08 0a57 57 0 0 0-2.64 5.32 76.7 76.7 0 0 0-22.9 0A57 57 0 0 0 35.9 0a82.5 82.5 0 0 0-20.65 6.3C2.2 25.4-1.35 44.05.42 62.43a83 83 0 0 0 25.3 12.57 61 61 0 0 0 5.43-8.65 54 54 0 0 1-8.54-4.03c.72-.51 1.42-1.04 2.1-1.56a59.4 59.4 0 0 0 50.58 0c.69.55 1.39 1.08 2.1 1.56a54 54 0 0 1-8.55 4.04 61 61 0 0 0 5.42 8.64 83 83 0 0 0 25.32-12.56c2.08-21.31-3.55-39.78-14.87-56.16ZM33.39 51.13c-4.93 0-9-4.43-9-9.88s3.93-9.92 9-9.92c5.05 0 9.1 4.47 9 9.92-.09 5.45-3.97 9.88-9 9.88Zm33.22 0c-4.94 0-9-4.43-9-9.88s3.94-9.92 9-9.92c5.07 0 9.08 4.47 9 9.92-.09 5.45-3.97 9.88-9 9.88Z"/></svg>`,
   },
   "in-person": {
-    label: "In person",
+    label: "office_hours.in_person",
     markup: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
   },
 };
@@ -155,20 +153,20 @@ const hostNames = (hosts: Host[]) => {
 };
 
 const DATE = {
-  month: new Intl.DateTimeFormat(undefined, { month: "short" }),
-  day: new Intl.DateTimeFormat(undefined, { day: "numeric" }),
-  weekday: new Intl.DateTimeFormat(undefined, { weekday: "long" }),
-  time: new Intl.DateTimeFormat(undefined, {
+  month: new Intl.DateTimeFormat(pageLocale, { month: "short" }),
+  day: new Intl.DateTimeFormat(pageLocale, { day: "numeric" }),
+  weekday: new Intl.DateTimeFormat(pageLocale, { weekday: "long" }),
+  time: new Intl.DateTimeFormat(pageLocale, {
     hour: "numeric",
     minute: "2-digit",
   }),
-  zone: new Intl.DateTimeFormat(undefined, { timeZoneName: "short" }),
-  fullDay: new Intl.DateTimeFormat(undefined, {
+  zone: new Intl.DateTimeFormat(pageLocale, { timeZoneName: "short" }),
+  fullDay: new Intl.DateTimeFormat(pageLocale, {
     weekday: "long",
     month: "long",
     day: "numeric",
   }),
-  full: new Intl.DateTimeFormat(undefined, {
+  full: new Intl.DateTimeFormat(pageLocale, {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -195,9 +193,16 @@ const whenText = (event: OfficeHoursEvent) => {
   const end = event.end ? new Date(event.end) : null;
   const span =
     end && !Number.isNaN(end.getTime())
-      ? `${DATE.time.format(start)} to ${DATE.time.format(end)}`
+      ? t("office_hours.range", {
+          start: DATE.time.format(start),
+          end: DATE.time.format(end),
+        })
       : DATE.time.format(start);
-  return `${DATE.weekday.format(start)}, ${span} ${zoneName(start)}`.trim();
+  return t("office_hours.when", {
+    weekday: DATE.weekday.format(start),
+    time: span,
+    zone: zoneName(start),
+  }).trim();
 };
 
 const list = el<HTMLOListElement>("[data-oh-list]");
@@ -234,16 +239,12 @@ const openForm = (event: OfficeHoursEvent, onDone: () => void) => {
       dialog.close();
       onDone();
       if (!result.emailed) {
-        window.alert(
-          "You're on the list, but we couldn't send a confirmation email. The details are on the event in Discord.",
-        );
+        window.alert(t("office_hours.not_emailed"));
       }
     } catch (thrown) {
       if (error) {
         error.textContent =
-          thrown instanceof Error
-            ? thrown.message
-            : "That didn't work. Please try again.";
+          thrown instanceof Error ? thrown.message : t("common.failed");
         error.hidden = false;
       }
     } finally {
@@ -269,9 +270,9 @@ const row = (event: OfficeHoursEvent, rsvpLabel: string) => {
   event.types.forEach((type) => {
     const icon = ICONS[type];
     const badge = make("span", `oh-event-type oh-event-type--${type}`);
-    badge.title = icon.label;
+    badge.title = t(icon.label);
     badge.setAttribute("role", "img");
-    badge.setAttribute("aria-label", icon.label);
+    badge.setAttribute("aria-label", t(icon.label));
     badge.appendChild(svg(icon.markup));
     name.appendChild(badge);
   });
@@ -300,8 +301,7 @@ const rsvped = new Set<string>();
 
 const onTheList = () => {
   const done = make("p", "oh-event-done");
-  done.innerHTML =
-    "<strong>You're on the list.</strong> Check your email for the details.";
+  done.innerHTML = t("office_hours.on_the_list");
   return done;
 };
 
@@ -316,7 +316,7 @@ const actionFor = (event: OfficeHoursEvent, rsvpLabel: string) => {
     join.rel = "noopener";
     join.dataset.rybbitEvent = "office-hours-join";
     join.appendChild(svg(ICONS.discord.markup));
-    join.appendChild(document.createTextNode("Join"));
+    join.appendChild(document.createTextNode(t("office_hours.join")));
     action.appendChild(join);
     return action;
   }
@@ -329,9 +329,9 @@ const actionFor = (event: OfficeHoursEvent, rsvpLabel: string) => {
   button.type = "button";
   if (event.inPerson && started) {
     button.disabled = true;
-    button.title = "This session has already started.";
+    button.title = t("office_hours.started");
     action.appendChild(button);
-    action.appendChild(make("p", "oh-event-done", "Happening now"));
+    action.appendChild(make("p", "oh-event-done", t("office_hours.now")));
     return action;
   }
   button.dataset.rybbitEvent = "office-hours-open-rsvp";
@@ -398,7 +398,7 @@ const loadEvents = async () => {
       status.textContent =
         thrown instanceof Error
           ? thrown.message
-          : "Couldn't load the calendar. Try again in a bit.";
+          : t("office_hours.load_failed");
     }
   }
 };
@@ -430,14 +430,18 @@ const setupCancel = async () => {
     }
   };
   if (!token) {
-    show("That link is missing its code. Open the one from your email.");
+    show(t("office_hours.cancel_missing_code"));
     return;
   }
   let rsvp: Rsvp;
   try {
     ({ rsvp } = await read<{ rsvp: Rsvp }>("rsvp", { token }));
   } catch (thrown) {
-    show(thrown instanceof Error ? thrown.message : "That link didn't work.");
+    show(
+      thrown instanceof Error
+        ? thrown.message
+        : t("office_hours.cancel_failed"),
+    );
     return;
   }
   if (status) status.hidden = true;
@@ -474,9 +478,7 @@ const setupCancel = async () => {
     } catch (thrown) {
       if (error) {
         error.textContent =
-          thrown instanceof Error
-            ? thrown.message
-            : "That didn't work. Please try again.";
+          thrown instanceof Error ? thrown.message : t("common.failed");
         error.hidden = false;
       }
       button.disabled = false;

@@ -1,5 +1,5 @@
 {%
-  layout 'theme' title: "Updates"
+  layout 'theme' title: t.nav.updates
   , area: "updates"
   , description: "Updates from the Archival team."
   , path: "updates"
@@ -11,10 +11,10 @@
   <header class="updates-hero">
     {% comment %} Handles are set by [activitypub] and [atproto] in archival_editor.toml. {% endcomment %}
     <p class="build-description">
-      Notes from the Archival team.
-      <a href="/updates.rss" data-rybbit-event="updates-rss-hero">Subscribe with RSS</a>,
-      follow <span class="updates-handle">@updates@archival.dev</span> from Mastodon,
-      or <span class="updates-handle">@archival.dev</span> from Bluesky.
+      {% capture rss %}<a href="/updates.rss" data-rybbit-event="updates-rss-hero">{% endcapture %}
+      {% capture mastodon %}<span class="updates-handle">@updates@archival.dev</span>{% endcapture %}
+      {% capture bluesky %}<span class="updates-handle">@archival.dev</span>{% endcapture %}
+      {{ t.updates.intro }}
     </p>
   </header>
 
@@ -56,7 +56,7 @@
               data-rybbit-event="update-read-more"
               data-rybbit-prop-update="{{ update.title }}"
             >
-              Read more →
+              {{ t.updates.read_more }}
             </a>
 
             {% comment %}
@@ -81,7 +81,7 @@
       Dots are laid out evenly by CSS and repositioned by date once the script
       runs, so the rail still reads as a timeline with scripting off.
     {% endcomment %}
-    <nav class="updates-timeline" aria-label="Updates by date" data-timeline>
+    <nav class="updates-timeline" aria-label="{{ t.updates.timeline_label | escape }}" data-timeline>
       <div class="updates-timeline-rail">
         <span class="updates-timeline-line" aria-hidden="true"></span>
         <span class="updates-timeline-fill" data-timeline-fill aria-hidden="true"></span>
@@ -98,7 +98,9 @@
               <a class="updates-timeline-dot" href="#update-{{ update_slug }}">
                 <span class="updates-timeline-mark" aria-hidden="true"></span>
                 <span class="updates-timeline-label">
-                  <span class="updates-timeline-date">{{ update.publish_date | date: "%b %-d, %Y" }}</span>
+                  <span class="updates-timeline-date">
+                    {%- render "date", date: update.publish_date, style: "short" -%}
+                  </span>
                   <span class="updates-timeline-title">{{ update.title }}</span>
                 </span>
               </a>
