@@ -1,36 +1,31 @@
 {%
-  layout 'theme' title: "Link your session"
+  layout 'theme' title: t.link.title
   , area: "link"
-  , description: "Approve a coding agent to create an Archival preview site on your behalf."
+  , description: t.link.description
   , path: "link"
   , noindex: true
 %}
 
 <div class="build-with-claude">
-  <h1 class="hero-message bwc-title mb-8">Link your session.</h1>
-  <p class="build-description mb-12">
-    An agent is waiting for a preview. Check the code matches the one it showed you, then approve it.
-  </p>
+  <h1 class="hero-message bwc-title mb-8">{{ t.link.heading }}</h1>
+  <p class="build-description mb-12">{{ t.link.intro }}</p>
 
   <div class="bwc-panel">
     <noscript>
-      <p class="bwc-note">This page needs JavaScript to approve a session.</p>
+      <p class="bwc-note">{{ t.link.noscript }}</p>
     </noscript>
 
-    <p class="link-code-label bwc-note">Code from your agent</p>
+    <p class="link-code-label bwc-note">{{ t.link.code_label }}</p>
     <p id="link-code" class="link-code"></p>
 
     <div id="link-turnstile" class="bwc-turnstile"></div>
 
-    <button id="link-approve" type="button" class="primary-cta">Approve</button>
+    <button id="link-approve" type="button" class="primary-cta">{{ t.link.approve }}</button>
 
     <p id="link-status" class="bwc-note" role="status" aria-live="polite"></p>
   </div>
 
-  <p class="bwc-note link-fineprint">
-    Only approve a code you started yourself. Approving creates a public preview site that the agent can publish to for
-    the next two hours.
-  </p>
+  <p class="bwc-note link-fineprint">{{ t.link.fineprint }}</p>
 </div>
 
 <script

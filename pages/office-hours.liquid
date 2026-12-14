@@ -27,14 +27,12 @@
       Discord invite stands in.
     {% endcomment %}
     <ol class="oh-list" data-oh-list data-rsvp-label="{{ office_hours.rsvp_label | escape }}">
-      <li class="oh-status" data-oh-status>Loading the calendar…</li>
+      <li class="oh-status" data-oh-status>{{ t.office_hours.loading }}</li>
     </ol>
     <p class="oh-empty" data-oh-empty hidden>{{ office_hours.empty_message }}</p>
     <noscript>
-      <p class="oh-empty">
-        The calendar needs JavaScript to load. Until then,
-        <a href="{{ objects.home.discord_url }}" rel="noopener">join us on Discord</a>.
-      </p>
+      {% capture discord %}<a href="{{ objects.home.discord_url }}" rel="noopener">{% endcapture %}
+      <p class="oh-empty">{{ t.office_hours.noscript }}</p>
     </noscript>
   </section>
 
@@ -45,20 +43,22 @@
 
   <dialog id="oh-rsvp" class="oh-dialog" aria-labelledby="oh-rsvp-title">
     <form class="oh-form" data-oh-form novalidate>
-      <button type="button" class="oh-close" data-oh-close aria-label="Close">&times;</button>
+      <button type="button" class="oh-close" data-oh-close aria-label="{{ t.office_hours.close | escape }}">
+        &times;
+      </button>
       <h2 id="oh-rsvp-title" class="oh-dialog-title">{{ office_hours.rsvp_label }}</h2>
       <p class="oh-dialog-event" data-oh-form-event></p>
 
       <label class="oh-field">
-        <span>Name</span>
+        <span>{{ t.office_hours.name }}</span>
         <input type="text" name="name" autocomplete="name" required maxlength="100" />
       </label>
       <label class="oh-field">
-        <span>Email</span>
+        <span>{{ t.office_hours.email }}</span>
         <input type="email" name="email" autocomplete="email" required maxlength="254" />
       </label>
       <label class="oh-field">
-        <span>What do you want to work on?</span>
+        <span>{{ t.office_hours.plan }}</span>
         <textarea name="plan" rows="4" required maxlength="1000"></textarea>
       </label>
 

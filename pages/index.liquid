@@ -4,8 +4,8 @@
 
 <div id="header" class="w-full flex flex-col justify-center items-center gap-6 pt-44 relative">
   <h1 class="hero-message" data-tilt-hero>
-    <span class="hero-line-1">websites for</span>
-    <span class="hero-line-2">everyone</span>
+    <span class="hero-line-1">{{ t.home.hero_line_1 }}</span>
+    <span class="hero-line-2">{{ t.home.hero_line_2 }}</span>
   </h1>
 </div>
 
@@ -45,7 +45,7 @@
         <img
           class="demo-video-player demo-video-still"
           src="{{ demo.poster }}"
-          alt="A site built with Archival"
+          alt="{{ t.home.demo_alt | escape }}"
           decoding="async"
         >
       {% else %}
@@ -81,7 +81,7 @@
 {% comment %} Build Section {% endcomment %}
 
 <div class="build-section">
-  <h2 class="build-heading">Build yours right now.</h2>
+  <h2 class="build-heading">{{ t.home.build_heading }}</h2>
 
   {% comment %}
     Not hidden: the mosaic reserves its height here, in the markup, so the
@@ -98,7 +98,7 @@
     href="https://editor.archival.dev/new"
     data-rybbit-event="hero-browse-templates"
   >
-    <span>Browse all templates</span>
+    <span>{{ t.home.browse_templates }}</span>
     <span class="browse-templates-arrow" aria-hidden="true">&rarr;</span>
   </a>
 

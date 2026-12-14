@@ -1,20 +1,18 @@
 {%
-  layout 'theme' title: "Page not found"
+  layout 'theme' title: t.error.title
   , area: "404"
-  , description: "There's nothing at this address."
+  , description: t.error.description
   , path: "404"
   , noindex: true
 %}
 
 <div class="build-with-claude">
-  <h1 class="hero-message bwc-title mb-8">Page not found.</h1>
-  <p class="build-description mb-12">There's nothing at this address. It may have moved, or the link may be wrong.</p>
+  <h1 class="hero-message bwc-title mb-8">{{ t.error.heading }}</h1>
+  <p class="build-description mb-12">{{ t.error.body }}</p>
 
   <div class="primary-cta-container">
-    <a href="/" class="primary-cta" data-rybbit-event="404-home">Back to home</a>
+    <a href="/" class="primary-cta" data-rybbit-event="404-home">{{ t.error.home }}</a>
   </div>
 
-  <p class="bwc-note link-fineprint">
-    Looking for something specific? Try the <a href="/docs">docs</a> or the <a href="/cli">CLI reference</a>.
-  </p>
+  <p class="bwc-note link-fineprint">{{ t.error.hint }}</p>
 </div>

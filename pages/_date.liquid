@@ -1,0 +1,15 @@
+{%- comment -%}
+  A date the way the page's language writes one. Takes date, and style:
+  "long" (March 5, 2026) or "short" (Mar 5, 2026). The month names and the
+  order of the parts are t.dates.
+{%- endcomment -%}
+{%- assign month_index = date | date: "%-m" | minus: 1 -%}
+{%- assign day = date | date: "%-d" -%}
+{%- assign year = date | date: "%Y" -%}
+{%- if style == "short" -%}
+  {%- assign month = t.dates.months_short[month_index] -%}
+  {{- t.dates.short -}}
+{%- else -%}
+  {%- assign month = t.dates.months_long[month_index] -%}
+  {{- t.dates.long -}}
+{%- endif -%}

@@ -1,7 +1,7 @@
 {%
-  layout 'theme' title: "Chat"
+  layout 'theme' title: t.chat.title
   , area: "home"
-  , description: "Join the Archival community on Discord."
+  , description: t.chat.description
   , path: "chat"
   , noindex: true
 %}
@@ -36,10 +36,10 @@
   allow-scripts"></iframe>
 {% endcomment %}
 
-<h2 class="logo-text text-purple-dark font-bold text-2xl font-section-title">Redirecting you to Discord...</h2>
+<h2 class="logo-text text-purple-dark font-bold text-2xl font-section-title">{{ t.chat.redirecting }}</h2>
 
 <p class="logo-text text-purple-dark font-bold text-xl font-section-title">
-  <a href="{{objects.home.discord_url}}">if this page doesn't automatically redirect, click here</a>
+  <a href="{{objects.home.discord_url}}">{{ t.chat.fallback }}</a>
 </p>
 
 {% include "redirect", to: objects.home.discord_url %}

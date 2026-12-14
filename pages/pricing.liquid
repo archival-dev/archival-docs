@@ -1,5 +1,5 @@
 {%
-  layout 'theme' title: "Pricing"
+  layout 'theme' title: t.nav.pricing
   , area: "pricing"
   , description: pricing.tagline
   , path: "pricing"
@@ -128,18 +128,18 @@
           popovertarget="pricing-limits"
           data-rybbit-event="pricing-limits"
         >
-          Usage limits
+          {{ t.pricing.usage_limits }}
         </button>
       </div>
       <div id="pricing-limits" class="pricing-limits-popover" popover>
         <div class="pricing-limits-header">
-          <h2 class="pricing-limits-title">Usage limits</h2>
+          <h2 class="pricing-limits-title">{{ t.pricing.usage_limits }}</h2>
           <button
             type="button"
             class="pricing-limits-close"
             popovertarget="pricing-limits"
             popovertargetaction="hide"
-            aria-label="Close"
+            aria-label="{{ t.pricing.close | escape }}"
           >
             &times;
           </button>

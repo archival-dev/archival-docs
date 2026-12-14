@@ -21,7 +21,7 @@
 
 <div class="updates-page updates-page--detail showcase-detail">
   <article class="update-detail">
-    <a class="update-back" href="/showcase" data-rybbit-event="showcase-back">← All case studies</a>
+    <a class="update-back" href="/showcase" data-rybbit-event="showcase-back">{{ t.showcase.back }}</a>
 
     {% render "update-byline", update: showcase %}
 
@@ -35,7 +35,8 @@
       <div>
         <p class="showcase-site-name">{{ showcase.site_name }}</p>
         {% unless showcase.built_by == blank %}
-          <p class="showcase-built-by">Built by {{ showcase.built_by }}</p>
+          {% assign name = showcase.built_by %}
+          <p class="showcase-built-by">{{ t.showcase.built_by }}</p>
         {% endunless %}
       </div>
       <a
@@ -46,7 +47,8 @@
         data-rybbit-event="showcase-site"
         data-rybbit-prop-site="{{ showcase.site_name }}"
       >
-        Visit {{ study_host }} ↗
+        {% assign host = study_host %}
+        {{ t.showcase.visit }}
       </a>
     </div>
 
@@ -77,7 +79,7 @@
     <div class="update-pager">
       {% if have_previous %}
         <a href="/{{ previous_study.path }}" class="update-pager-link" data-rybbit-event="showcase-previous">
-          <span class="update-pager-dir">← Previous</span>
+          <span class="update-pager-dir">{{ t.showcase.previous }}</span>
           <span class="update-pager-title">{{ previous_study.site_name }}</span>
         </a>
       {% else %}
@@ -89,7 +91,7 @@
           class="update-pager-link update-pager-link--end"
           data-rybbit-event="showcase-next"
         >
-          <span class="update-pager-dir">Next →</span>
+          <span class="update-pager-dir">{{ t.showcase.next }}</span>
           <span class="update-pager-title">{{ next_study.site_name }}</span>
         </a>
       {% endif %}

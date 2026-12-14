@@ -20,6 +20,7 @@
     id="{{ id }}"
   {% endif %}
 >
+  {% assign mock_plan = objects.pricing.tiers | where: "slug", "pro" | first %}
   {% for section in sections %}
     {% assign n = forloop.index %}
     <section
@@ -39,14 +40,14 @@
             <div class="pf-window">
               {% comment %} Top chrome bar {% endcomment %}
               <div class="pf-chrome" data-callout-target="1">
-                <span class="pf-chrome-btn">History</span>
+                <span class="pf-chrome-btn">{{ t.tour.editor.history }}</span>
                 <div class="pf-mode-toggle">
-                  <span class="on">Content</span>
-                  <span>Task</span>
+                  <span class="on">{{ t.tour.editor.content }}</span>
+                  <span>{{ t.tour.editor.task }}</span>
                 </div>
                 <div class="pf-chrome-right">
-                  <span class="pf-chrome-btn" data-callout-target="4">Mobile</span>
-                  <span class="pf-chrome-btn">View Live</span>
+                  <span class="pf-chrome-btn" data-callout-target="4">{{ t.tour.editor.mobile }}</span>
+                  <span class="pf-chrome-btn">{{ t.tour.editor.view_live }}</span>
                   <span class="pf-status">
                     <i class="pf-dot ok"></i>
                   </span>
@@ -56,24 +57,24 @@
               <div class="pf-body">
                 {% comment %} Site sections sidebar {% endcomment %}
                 <div class="pf-sidebar">
-                  <div class="pf-sidebar-item active">Site</div>
-                  <div class="pf-sidebar-item">Gallery</div>
-                  <div class="pf-sidebar-item">About</div>
-                  <div class="pf-sidebar-item">Contact</div>
+                  <div class="pf-sidebar-item active">{{ t.tour.editor.site }}</div>
+                  <div class="pf-sidebar-item">{{ t.tour.editor.gallery }}</div>
+                  <div class="pf-sidebar-item">{{ t.tour.editor.about }}</div>
+                  <div class="pf-sidebar-item">{{ t.tour.editor.contact }}</div>
                 </div>
 
                 {% comment %} Glass editing panel {% endcomment %}
                 <div class="pf-panel pf-glass" data-callout-target="2">
                   <div class="pf-field">
-                    <label>Title</label>
-                    <div class="pf-input">Hello, world</div>
+                    <label>{{ t.tour.editor.title_label }}</label>
+                    <div class="pf-input">{{ t.tour.editor.title_value }}</div>
                   </div>
                   <div class="pf-field">
-                    <label>Published</label>
-                    <div class="pf-input">Jul 6, 2026</div>
+                    <label>{{ t.tour.editor.published_label }}</label>
+                    <div class="pf-input">{{ t.tour.editor.published_value }}</div>
                   </div>
                   <div class="pf-field">
-                    <label>Draft</label>
+                    <label>{{ t.tour.editor.draft_label }}</label>
                     <div class="pf-toggle"></div>
                   </div>
                 </div>
@@ -165,7 +166,7 @@
               {% if mode_callout -%}
                 {{ mode_callout }}
               {%- else -%}
-                Switch between editing content and task mode.
+                {{ t.tour.editor.callout_modes }}
               {%- endif %}
             </li>
             <li
@@ -175,7 +176,7 @@
               style="--i:2;"
             >
               <b>2</b>
-              Make quick edits in the editor panel.
+              {{ t.tour.editor.callout_edit }}
             </li>
             <li
               class="callout-item"
@@ -184,7 +185,7 @@
               style="--i:3;"
             >
               <b>3</b>
-              Your live site, previewed right as you edit.
+              {{ t.tour.editor.callout_preview }}
             </li>
             <li
               class="callout-item"
@@ -193,7 +194,7 @@
               style="--i:4;"
             >
               <b>4</b>
-              Preview your site on mobile any time.
+              {{ t.tour.editor.callout_mobile }}
             </li>
           </ol>
         {% elsif section.key == "prompt" %}
@@ -209,7 +210,7 @@
 
             {% comment %} The gallery, as a strip. One is picked. {% endcomment %}
             <div class="pf-choose">
-              <p class="pf-frame-title">Select a template</p>
+              <p class="pf-frame-title">{{ t.tour.prompt.select_template }}</p>
               <div class="pf-tile-strip" data-callout-target="1">
                 <span class="pf-tile"><i class="pf-tile-header"></i><i class="pf-tile-body"></i></span>
                 <span class="pf-tile"><i class="pf-tile-header"></i><i class="pf-tile-body"></i></span>
@@ -223,12 +224,12 @@
             </div>
 
             <div class="pf-prompt-card pf-glass" data-callout-target="2">
-              <span class="pf-optional-label">Optional</span>
-              <div class="pf-prompt-textarea">Tell us about your site&hellip;</div>
+              <span class="pf-optional-label">{{ t.tour.prompt.optional }}</span>
+              <div class="pf-prompt-textarea">{{ t.tour.prompt.placeholder }}</div>
               <div class="pf-attach-row">
-                <span class="pf-chip"> <i class="pf-chip-icon" aria-hidden="true"></i>Photos</span>
-                <span class="pf-chip"> <i class="pf-chip-icon" aria-hidden="true"></i>Video</span>
-                <span class="pf-chip"> <i class="pf-chip-icon" aria-hidden="true"></i>Audio</span>
+                <span class="pf-chip"> <i class="pf-chip-icon" aria-hidden="true"></i>{{ t.tour.prompt.photos }}</span>
+                <span class="pf-chip"> <i class="pf-chip-icon" aria-hidden="true"></i>{{ t.tour.prompt.video }}</span>
+                <span class="pf-chip"> <i class="pf-chip-icon" aria-hidden="true"></i>{{ t.tour.prompt.audio }}</span>
               </div>
             </div>
 
@@ -237,7 +238,7 @@
               type="button"
               data-callout-target="3"
             >
-              Generate
+              {{ t.tour.prompt.generate }}
             </button>
 
             <button
@@ -272,15 +273,15 @@
           <ol class="callout-legend">
             <li class="callout-item" data-callout="1" id="c2-1" style="--i:1;">
               <b>1</b>
-              Pick a template and see it running.
+              {{ t.tour.prompt.callout_template }}
             </li>
             <li class="callout-item" data-callout="2" id="c2-2" style="--i:2;">
               <b>2</b>
-              Describe your site, and attach what you already have.
+              {{ t.tour.prompt.callout_describe }}
             </li>
             <li class="callout-item" data-callout="3" id="c2-3" style="--i:3;">
               <b>3</b>
-              Generate, and it is yours to edit.
+              {{ t.tour.prompt.callout_generate }}
             </li>
           </ol>
         {% elsif section.key == "media" %}
@@ -292,8 +293,8 @@
               <div class="pf-dropzone" data-callout-target="1">
                 <div class="pf-thumb" aria-hidden="true"></div>
                 <div class="pf-dropzone-text">
-                  <span class="pf-dropzone-title">Drop image to upload</span>
-                  <span class="pf-dropzone-sub">or click to browse</span>
+                  <span class="pf-dropzone-title">{{ t.tour.media.drop_title }}</span>
+                  <span class="pf-dropzone-sub">{{ t.tour.media.drop_sub }}</span>
                 </div>
               </div>
 
@@ -301,14 +302,12 @@
                 <div class="pf-progress-track">
                   <div class="pf-progress-fill" style="width: 67%;"></div>
                 </div>
-                <div class="pf-progress-label">Uploading&hellip; 67%</div>
+                <div class="pf-progress-label">{{ t.tour.media.uploading }}</div>
               </div>
 
               <div class="pf-media-badges">
-                <span class="pf-badge">HEIC &rarr; PNG, auto</span>
-                <span class="pf-badge pf-badge--cdn" data-callout-target="3"
-                  >Served from CDN &middot; deduplicated</span
-                >
+                <span class="pf-badge">{{ t.tour.media.convert_badge }}</span>
+                <span class="pf-badge pf-badge--cdn" data-callout-target="3">{{ t.tour.media.cdn_badge }}</span>
               </div>
             </div>
 
@@ -349,7 +348,7 @@
               style="--i:1;"
             >
               <b>1</b>
-              Drag in a photo. That's the whole workflow.
+              {{ t.tour.media.callout_drag }}
             </li>
             <li
               class="callout-item"
@@ -358,7 +357,7 @@
               style="--i:2;"
             >
               <b>2</b>
-              Phone formats like HEIC convert automatically.
+              {{ t.tour.media.callout_convert }}
             </li>
             <li
               class="callout-item"
@@ -367,7 +366,7 @@
               style="--i:3;"
             >
               <b>3</b>
-              Served from a fast CDN, and never stored twice.
+              {{ t.tour.media.callout_cdn }}
             </li>
           </ol>
         {% elsif section.key == "settings" %}
@@ -379,43 +378,46 @@
               <div class="pf-settings-overview">
                 <div class="pf-settings-row">
                   <span class="pf-settings-site"> <i class="pf-dot ok" aria-hidden="true"></i>acme.com</span>
-                  <span class="pf-settings-live">Live</span>
+                  <span class="pf-settings-live">{{ t.tour.settings.live }}</span>
                 </div>
                 <div class="pf-settings-row">
-                  <span class="pf-settings-label">Plan</span>
-                  <span class="pf-settings-value">Pro &middot; $15/mo</span>
+                  <span class="pf-settings-label">{{ t.tour.settings.plan_label }}</span>
+                  <span class="pf-settings-value">
+                    {{- mock_plan.name }} &middot; {{ mock_plan.price -}}
+                    {{- mock_plan.term -}}
+                  </span>
                 </div>
                 <div class="pf-settings-row" data-callout-target="1">
                   <span class="pf-settings-label">GitHub</span>
                   <span class="pf-settings-value">acme-studio/acme-site</span>
                 </div>
                 <div class="pf-settings-row">
-                  <span class="pf-settings-label">Billing</span>
+                  <span class="pf-settings-label">{{ t.tour.settings.billing_label }}</span>
                   <span class="pf-settings-value">&bull;&bull;&bull;&bull; 4242</span>
                 </div>
               </div>
 
               <div class="pf-deploys" data-callout-target="2">
-                <div class="pf-deploys-title">Recent deploys</div>
+                <div class="pf-deploys-title">{{ t.tour.settings.deploys_title }}</div>
                 <div class="pf-deploy-row">
-                  <span class="pf-deploy-date">Jul 6</span>
-                  <span class="pf-deploy-msg">Update homepage copy</span>
+                  <span class="pf-deploy-date">{{ t.tour.settings.deploy_1_date }}</span>
+                  <span class="pf-deploy-msg">{{ t.tour.settings.deploy_1 }}</span>
                   <i class="pf-dot ok" aria-hidden="true"></i>
                 </div>
                 <div class="pf-deploy-row">
-                  <span class="pf-deploy-date">Jul 4</span>
-                  <span class="pf-deploy-msg">Add new gallery images</span>
+                  <span class="pf-deploy-date">{{ t.tour.settings.deploy_2_date }}</span>
+                  <span class="pf-deploy-msg">{{ t.tour.settings.deploy_2 }}</span>
                   <i class="pf-dot ok" aria-hidden="true"></i>
                 </div>
                 <div class="pf-deploy-row">
-                  <span class="pf-deploy-date">Jul 1</span>
-                  <span class="pf-deploy-msg">Fix contact form styling</span>
+                  <span class="pf-deploy-date">{{ t.tour.settings.deploy_3_date }}</span>
+                  <span class="pf-deploy-msg">{{ t.tour.settings.deploy_3 }}</span>
                   <i class="pf-dot ok" aria-hidden="true"></i>
                 </div>
               </div>
 
               <div class="pf-dns" data-callout-target="3">
-                <div class="pf-dns-title">DNS records</div>
+                <div class="pf-dns-title">{{ t.tour.settings.dns_title }}</div>
                 <div class="pf-dns-row">
                   <span class="pf-dns-type">A</span>
                   <span class="pf-dns-host">@</span>
@@ -471,7 +473,7 @@
               style="--i:1;"
             >
               <b>1</b>
-              Backed by a real repository you control.
+              {{ t.tour.settings.callout_repo }}
             </li>
             <li
               class="callout-item"
@@ -480,7 +482,7 @@
               style="--i:2;"
             >
               <b>2</b>
-              A timestamped deployment history.
+              {{ t.tour.settings.callout_deploys }}
             </li>
             <li
               class="callout-item"
@@ -489,7 +491,7 @@
               style="--i:3;"
             >
               <b>3</b>
-              Full DNS configurability.
+              {{ t.tour.settings.callout_dns }}
             </li>
           </ol>
         {% elsif section.key == "history" %}
@@ -499,45 +501,45 @@
             {% comment %} Slide-in History panel: uncommitted changes + published commits {% endcomment %}
             <div class="pf-history-panel pf-glass">
               <div class="pf-history-header">
-                <span class="pf-history-title">History</span>
+                <span class="pf-history-title">{{ t.tour.history.title }}</span>
               </div>
 
               <div class="pf-history-group" data-callout-target="1">
-                <div class="pf-history-group-label">Upcoming changes</div>
+                <div class="pf-history-group-label">{{ t.tour.history.upcoming }}</div>
                 <div class="pf-change-row">
                   <i class="pf-dot warn" aria-hidden="true"></i>
-                  <span class="pf-change-desc">Edited: Home &rsaquo; Hero title</span>
+                  <span class="pf-change-desc">{{ t.tour.history.change_edited }}</span>
                 </div>
                 <div class="pf-change-row">
                   <i class="pf-dot warn" aria-hidden="true"></i>
-                  <span class="pf-change-desc">Added: Post &rsaquo; Summer sale</span>
+                  <span class="pf-change-desc">{{ t.tour.history.change_added }}</span>
                 </div>
               </div>
 
               <div class="pf-history-group">
-                <div class="pf-history-group-label">Published</div>
+                <div class="pf-history-group-label">{{ t.tour.history.published }}</div>
                 <div class="pf-commit-row">
                   <i class="pf-dot ok" aria-hidden="true"></i>
-                  <span class="pf-commit-date">Jul 5</span>
-                  <span class="pf-commit-msg">Publish spring collection</span>
-                  <button class="pf-revert-btn" type="button">Revert</button>
+                  <span class="pf-commit-date">{{ t.tour.history.commit_1_date }}</span>
+                  <span class="pf-commit-msg">{{ t.tour.history.commit_1 }}</span>
+                  <button class="pf-revert-btn" type="button">{{ t.tour.history.revert }}</button>
                 </div>
                 <div class="pf-commit-row" data-callout-target="2">
                   <i class="pf-dot ok" aria-hidden="true"></i>
-                  <span class="pf-commit-date">Jul 2</span>
-                  <span class="pf-commit-msg">Rewrite about page</span>
-                  <button class="pf-revert-btn" type="button">Revert</button>
+                  <span class="pf-commit-date">{{ t.tour.history.commit_2_date }}</span>
+                  <span class="pf-commit-msg">{{ t.tour.history.commit_2 }}</span>
+                  <button class="pf-revert-btn" type="button">{{ t.tour.history.revert }}</button>
                 </div>
                 <div class="pf-commit-row">
                   <i class="pf-dot ok" aria-hidden="true"></i>
-                  <span class="pf-commit-date">Jun 28</span>
-                  <span class="pf-commit-msg">Update team photos</span>
+                  <span class="pf-commit-date">{{ t.tour.history.commit_3_date }}</span>
+                  <span class="pf-commit-msg">{{ t.tour.history.commit_3 }}</span>
                   <button
                     class="pf-revert-btn"
                     type="button"
                     data-callout-target="3"
                   >
-                    Revert
+                    {{ t.tour.history.revert }}
                   </button>
                 </div>
               </div>
@@ -580,7 +582,7 @@
               style="--i:1;"
             >
               <b>1</b>
-              See exactly what's changed before it goes live.
+              {{ t.tour.history.callout_diff }}
             </li>
             <li
               class="callout-item"
@@ -589,7 +591,7 @@
               style="--i:2;"
             >
               <b>2</b>
-              Every publish is a point you can return to.
+              {{ t.tour.history.callout_points }}
             </li>
             <li
               class="callout-item"
@@ -598,7 +600,7 @@
               style="--i:3;"
             >
               <b>3</b>
-              Roll back any change instantly.
+              {{ t.tour.history.callout_revert }}
             </li>
           </ol>
         {% else %}

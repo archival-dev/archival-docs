@@ -56,7 +56,12 @@
             <source src="{{ shared.video_fallback_url }}" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>
           {% endif %}
         </video>
-        <button class="lp-video-play" type="button" data-lp-video-play aria-label="Play video"></button>
+        <button
+          class="lp-video-play"
+          type="button"
+          data-lp-video-play
+          aria-label="{{ t.media.play | escape }}"
+        ></button>
       </div>
     </div>
   </section>

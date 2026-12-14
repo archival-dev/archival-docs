@@ -10,13 +10,14 @@
 <div class="updates-page showcase-page">
   <header class="updates-hero showcase-hero">
     <h1 class="hero-message" data-tilt-hero>
-      <span class="hero-line-1">built with</span>
-      <span class="hero-line-2">archival</span>
+      <span class="hero-line-1">{{ t.showcase.hero_line_1 }}</span>
+      <span class="hero-line-2">{{ t.showcase.hero_line_2 }}</span>
     </h1>
     <p class="build-description">
       {{ showcase_page.tagline }}
-      <a href="/showcase.rss" data-rybbit-event="showcase-rss-hero">Subscribe with RSS</a>, or follow
-      <span class="updates-handle">@showcase@archival.dev</span> from Mastodon.
+      {% capture rss %}<a href="/showcase.rss" data-rybbit-event="showcase-rss-hero">{% endcapture %}
+      {% capture handle %}<span class="updates-handle">@showcase@archival.dev</span>{% endcapture %}
+      {{ t.showcase.subscribe }}
     </p>
   </header>
 
@@ -28,7 +29,7 @@
       {% endfor %}
     </div>
 
-    <nav class="updates-timeline" aria-label="Case studies" data-timeline>
+    <nav class="updates-timeline" aria-label="{{ t.showcase.timeline_label | escape }}" data-timeline>
       <div class="updates-timeline-rail">
         <span class="updates-timeline-line" aria-hidden="true"></span>
         <span class="updates-timeline-fill" data-timeline-fill aria-hidden="true"></span>

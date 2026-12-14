@@ -45,8 +45,201 @@ placeholder = "Search Documentation"
 empty = "Type something above to search archival documentation."
 none = "No docs matched."
 
+[home]
+hero_line_1 = "websites for"
+hero_line_2 = "everyone"
+demo_alt = "A site built with Archival"
+build_heading = "Build yours right now."
+browse_templates = "Browse all templates"
+read_manifesto = "Read the Manifesto"
+
+# The "build something from scratch" buttons and the Build with Claude dialog.
+[build]
+from_scratch = "Or build something from scratch"
+with_archival = "Build with Archival"
+with_claude = "Build with Claude"
+close = "Close"
+modal_title = "Two steps and you're building"
+connector_title = "Add the Archival connector"
+connector_note = "Once, for your Claude account — it's how Claude builds and publishes your site. The link fills in the name and URL for you."
+# {{ always_allow }} is a picture of Claude's "Always allow" button.
+permission_note = "When it asks about tool permissions, choose {{ always_allow }}"
+always_allow = "Always allow"
+add_connector = "Add the connector"
+have_connector = "I've already got it"
+open_title = "Open Claude"
+open_note = "We'll reserve a preview for you and hand Claude a prompt that carries everything it needs."
+open_app = "Open Claude App"
+open_browser = "Open Claude in your browser"
+launched_note = "If you have the Claude app installed, this button will open it. If not, you can open it in your browser or click \"Copy Prompt\" and paste into a Claude chat."
+code_note = "Your preview code is {{ code }}, and it will work for the next two hours."
+copy_prompt = "Copy prompt"
+
+# The product tour: the words inside its mock screens, and the numbered
+# captions beside them.
+[tour.editor]
+history = "History"
+content = "Content"
+task = "Task"
+mobile = "Mobile"
+view_live = "View Live"
+site = "Site"
+gallery = "Gallery"
+about = "About"
+contact = "Contact"
+title_label = "Title"
+title_value = "Hello, world"
+published_label = "Published"
+published_value = "Jul 6, 2026"
+draft_label = "Draft"
+callout_modes = "Switch between editing content and task mode."
+callout_edit = "Make quick edits in the editor panel."
+callout_preview = "Your live site, previewed right as you edit."
+callout_mobile = "Preview your site on mobile any time."
+
+[tour.prompt]
+select_template = "Select a template"
+optional = "Optional"
+placeholder = "Tell us about your site&hellip;"
+photos = "Photos"
+video = "Video"
+audio = "Audio"
+generate = "Generate"
+callout_template = "Pick a template and see it running."
+callout_describe = "Describe your site, and attach what you already have."
+callout_generate = "Generate, and it is yours to edit."
+
+[tour.media]
+drop_title = "Drop image to upload"
+drop_sub = "or click to browse"
+uploading = "Uploading&hellip; 67%"
+convert_badge = "HEIC &rarr; PNG, auto"
+cdn_badge = "Served from CDN &middot; deduplicated"
+callout_drag = "Drag in a photo. That's the whole workflow."
+callout_convert = "Phone formats like HEIC convert automatically."
+callout_cdn = "Served from a fast CDN, and never stored twice."
+
+[tour.settings]
+live = "Live"
+plan_label = "Plan"
+billing_label = "Billing"
+deploys_title = "Recent deploys"
+deploy_1_date = "Jul 6"
+deploy_1 = "Update homepage copy"
+deploy_2_date = "Jul 4"
+deploy_2 = "Add new gallery images"
+deploy_3_date = "Jul 1"
+deploy_3 = "Fix contact form styling"
+dns_title = "DNS records"
+callout_repo = "Backed by a real repository you control."
+callout_deploys = "A timestamped deployment history."
+callout_dns = "Full DNS configurability."
+
+[tour.history]
+title = "History"
+upcoming = "Upcoming changes"
+change_edited = "Edited: Home &rsaquo; Hero title"
+change_added = "Added: Post &rsaquo; Summer sale"
+published = "Published"
+commit_1_date = "Jul 5"
+commit_1 = "Publish spring collection"
+revert = "Revert"
+commit_2_date = "Jul 2"
+commit_2 = "Rewrite about page"
+commit_3_date = "Jun 28"
+commit_3 = "Update team photos"
+callout_diff = "See exactly what's changed before it goes live."
+callout_points = "Every publish is a point you can return to."
+callout_revert = "Roll back any change instantly."
+
 [landing]
 # The logo's link, for screen readers.
 home_label = "Archival home"
 copyright = "&copy; {{ year }} Archival."
 terms = "Terms"
+# What a screen reader says for each icon in the comparison table.
+mark_yes = "Yes"
+mark_no = "No"
+mark_partly = "Partly"
+mark_lower = "Lowest price"
+mark_higher = "Higher price"
+
+[error]
+title = "Page not found"
+description = "There's nothing at this address."
+heading = "Page not found."
+body = "There's nothing at this address. It may have moved, or the link may be wrong."
+home = "Back to home"
+hint = "Looking for something specific? Try the <a href=\"/docs\">docs</a> or the <a href=\"/cli\">CLI reference</a>."
+
+[chat]
+title = "Chat"
+description = "Join the Archival community on Discord."
+redirecting = "Redirecting you to Discord..."
+fallback = "if this page doesn't automatically redirect, click here"
+
+[link]
+title = "Link your session"
+description = "Approve a coding agent to create an Archival preview site on your behalf."
+heading = "Link your session."
+intro = "An agent is waiting for a preview. Check the code matches the one it showed you, then approve it."
+noscript = "This page needs JavaScript to approve a session."
+code_label = "Code from your agent"
+approve = "Approve"
+fineprint = "Only approve a code you started yourself. Approving creates a public preview site that the agent can publish to for the next two hours."
+
+[cli]
+options = "Options"
+arguments = "Arguments"
+
+[showcase]
+hero_line_1 = "built with"
+hero_line_2 = "archival"
+# {{ rss }} opens the link to the feed, and </a> closes it.
+subscribe = "{{ rss }}Subscribe with RSS</a>, or follow {{ handle }} from Mastodon."
+timeline_label = "Case studies"
+back = "← All case studies"
+built_by = "Built by {{ name }}"
+visit = "Visit {{ host }} ↗"
+previous = "← Previous"
+next = "Next →"
+screenshot_alt = "Screenshot of {{ name }}"
+
+[pricing]
+usage_limits = "Usage limits"
+close = "Close"
+
+[office_hours]
+loading = "Loading the calendar…"
+# {{ discord }} opens the link to the Discord invite, and </a> closes it.
+noscript = "The calendar needs JavaScript to load. Until then, {{ discord }}join us on Discord</a>."
+close = "Close"
+name = "Name"
+email = "Email"
+plan = "What do you want to work on?"
+
+[media]
+play = "Play video"
+mute = "Mute"
+view_full = "View {{ name }} full size"
+previous = "Previous"
+next = "Next"
+
+[dates]
+long = "{{ month }} {{ day }}, {{ year }}"
+short = "{{ month }} {{ day }}, {{ year }}"
+months_long = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+]
+months_short = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
