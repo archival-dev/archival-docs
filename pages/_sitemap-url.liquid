@@ -1,0 +1,31 @@
+{%- comment -%}
+  One page's sitemap entries: the English URL, then the same page in each
+  indexed language that has it, each naming the others as alternates. Takes
+  key, the page's path from the root ("/" or "/pricing"), priority, and
+  optionally lastmod.
+{%- endcomment -%}
+{%- assign alternate_count = 0 -%}
+{%- for loc in locales -%}
+  {%- if loc.indexed and loc.built.paths contains key -%}
+    {%- assign alternate_count = alternate_count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for loc in locales -%}
+  {%- if loc.prefix == "" or loc.indexed and loc.built.paths contains key %}
+  <url>
+    <loc>{{ site_url }}{{ loc.prefix }}{{ key }}</loc>
+    {%- if alternate_count > 0 -%}
+      {%- for other in locales -%}
+        {%- if other.prefix == "" or other.indexed and other.built.paths contains key %}
+    <xhtml:link rel="alternate" hreflang="{{ other.lang }}" href="{{ site_url }}{{ other.prefix }}{{ key }}" />
+        {%- endif -%}
+      {%- endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ key }}" />
+    {%- endif -%}
+    {%- if lastmod %}
+    <lastmod>{{ lastmod }}</lastmod>
+    {%- endif %}
+    <priority>{{ priority }}</priority>
+  </url>
+  {%- endif -%}
+{%- endfor -%}
