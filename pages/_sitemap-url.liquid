@@ -12,20 +12,24 @@
 {%- endfor -%}
 {%- for loc in locales -%}
   {%- if loc.prefix == "" or loc.indexed and loc.built.paths contains key %}
-  <url>
-    <loc>{{ site_url }}{{ loc.prefix }}{{ key }}</loc>
-    {%- if alternate_count > 0 -%}
-      {%- for other in locales -%}
-        {%- if other.prefix == "" or other.indexed and other.built.paths contains key %}
-    <xhtml:link rel="alternate" hreflang="{{ other.lang }}" href="{{ site_url }}{{ other.prefix }}{{ key }}" />
-        {%- endif -%}
-      {%- endfor %}
-    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ key }}" />
-    {%- endif -%}
-    {%- if lastmod %}
-    <lastmod>{{ lastmod }}</lastmod>
-    {%- endif %}
-    <priority>{{ priority }}</priority>
-  </url>
+    <url>
+      <loc>
+        {{- site_url -}}
+        {{- loc.prefix -}}
+        {{- key -}}
+      </loc>
+      {%- if alternate_count > 0 -%}
+        {%- for other in locales -%}
+          {%- if other.prefix == "" or other.indexed and other.built.paths contains key %}
+            <xhtml:link rel="alternate" hreflang="{{ other.lang }}" href="{{ site_url }}{{ other.prefix }}{{ key }}" />
+          {%- endif -%}
+        {%- endfor %}
+        <xhtml:link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ key }}" />
+      {%- endif -%}
+      {%- if lastmod %}
+        <lastmod>{{ lastmod }}</lastmod>
+      {%- endif %}
+      <priority>{{ priority }}</priority>
+    </url>
   {%- endif -%}
 {%- endfor -%}

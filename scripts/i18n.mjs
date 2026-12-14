@@ -57,13 +57,20 @@ const PROSE_TYPES = new Set([
 const NOT_COPY =
   /^(slug|key|shared|icon|template_id|author|poster|timezone|reply_to|notion_database|command|flags|arg|name|site_name|built_by|price)$|(^|_)(url|mark|token)$/;
 
+// Fields the pattern above rules out that hold copy all the same.
+const ALSO_COPY = new Set(["social_web.standards.name"]);
+
 const BRANDS = [
+  "Fuck Billionaires, LLC",
   "Archival",
   "Claude",
   "GitHub",
   "Discord",
   "Mastodon",
   "Bluesky",
+  "ActivityPub",
+  "AT Protocol",
+  "Webmention",
   "Squarespace",
   "Wix",
   "Stripe",
@@ -257,12 +264,16 @@ const countStrings = (value) =>
 
 // Which string and markdown fields of a type are copy, as a tree shaped like
 // the type's definition: true, "markdown", or a subtree for a child list.
-const copyFields = (definition) =>
+const copyFields = (definition, path) =>
   Object.fromEntries(
     Object.entries(definition).flatMap(([field, type]) => {
+      const here = `${path}.${field}`;
       if (field === "template") return [];
-      if (isTable(type)) return [[field, copyFields(type)]];
-      if ((type === "string" || type === "markdown") && !NOT_COPY.test(field)) {
+      if (isTable(type)) return [[field, copyFields(type, here)]];
+      if (
+        (type === "string" || type === "markdown") &&
+        (!NOT_COPY.test(field) || ALSO_COPY.has(here))
+      ) {
         return [[field, type === "markdown" ? "markdown" : true]];
       }
       return [];
@@ -444,7 +455,7 @@ const localeObjects = (locale, english, definitions) => {
       object,
       theirs[file],
       `locales/${locale.code}/objects/${file}`,
-      stats,
+      type === "t" ? stats : { translated: 0 },
     );
     if (type === "t") {
       stats.total = countStrings(object) - 1;
@@ -461,7 +472,7 @@ const localeObjects = (locale, english, definitions) => {
       !PROSE_TYPES.has(type) &&
       isTable(definitions[type])
     ) {
-      merged = mapCopy(merged, copyFields(definitions[type]), pseudo);
+      merged = mapCopy(merged, copyFields(definitions[type], type), pseudo);
     }
     if (type !== "t") merged = localizePrices(merged, locale.lang);
     objects[file] = merged;
@@ -688,7 +699,7 @@ const start = (code) => {
       delete copy.locale;
       delete copy.dates;
     } else {
-      copy = pickCopy(object, copyFields(definitions[type]));
+      copy = pickCopy(object, copyFields(definitions[type], type));
     }
     if (countStrings(copy))
       writeIfChanged(path.join(dir, "objects", file), stringify(copy) + "\n");

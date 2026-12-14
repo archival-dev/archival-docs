@@ -2,7 +2,12 @@
 {%- assign latest_study = objects.showcase | sort: "publish_date" | reverse | first -%}
 {%- assign locale_count = locales | size -%}
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"{% if locale_count > 1 %} xmlns:xhtml="http://www.w3.org/1999/xhtml"{% endif %}>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  {% if locale_count > 1 %}
+    xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  {% endif %}
+>
   {%- render "sitemap-url", key: "/", priority: "1.0" -%}
   {%- render "sitemap-url", key: "/pricing", priority: "0.9" -%}
   {%- render "sitemap-url", key: "/manifesto", priority: "0.8" -%}
