@@ -398,6 +398,8 @@ showcase = "meta"
 updates = "meta"
 comments = "meta"
 pricing = "meta"
+payments = "meta"
+social_web = "meta"
 office_hours = "meta"
 media = "meta"
 # Month names and the order a date's parts go in, for pages/_date.liquid.

@@ -5,11 +5,12 @@
   , path: "social-web"
 %}
 {% assign social_web = objects.social_web %}
+{% assign sw = t.social_web %}
 
 <div id="header" class="social-web-hero w-full flex flex-col justify-center items-center gap-6 pt-44 relative">
   <h1 class="hero-message" data-tilt-hero>
-    <span class="hero-line-1">websites for</span>
-    <span class="hero-line-2">the social web</span>
+    <span class="hero-line-1">{{ sw.hero_line_1 }}</span>
+    <span class="hero-line-2">{{ sw.hero_line_2 }}</span>
   </h1>
   <p class="sw-tagline">{{ social_web.tagline }}</p>
   {% include "social-web-cta", placement: "top" %}
@@ -75,7 +76,7 @@
           <div class="sw-frame">
             <div class="sw-frame-glow" aria-hidden="true"></div>
             <svg class="sw-diagram" viewBox="0 0 560 400" role="img" aria-labelledby="sw-d1-title">
-              <title id="sw-d1-title">Your site is an account on your own domain. Each deploy delivers its posts to followers on Mastodon, Threads and other ActivityPub servers, and their follows, likes, boosts and replies come back.</title>
+              <title id="sw-d1-title">{{ sw.fediverse.summary }}</title>
               <defs>
                 <marker id="sw1-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                   <path d="M0 0 L10 5 L0 10 z" fill="#06d6a0"></path>
@@ -87,20 +88,20 @@
 
               <g data-callout-target="1">
                 <rect class="sw-card" x="150" y="40" width="260" height="110" rx="10"></rect>
-                <text class="sw-kicker" x="280" y="68" text-anchor="middle">YOUR SITE</text>
+                <text class="sw-kicker" x="280" y="68" text-anchor="middle">{{ sw.your_site }}</text>
                 <rect class="sw-pill sw-pill--teal" x="180" y="82" width="200" height="30" rx="15"></rect>
                 <text class="sw-mono sw-handle" x="280" y="102" text-anchor="middle">@blog@example.com</text>
-                <text class="sw-dim sw-small" x="280" y="134" text-anchor="middle">your posts, on every deploy</text>
+                <text class="sw-dim sw-small" x="280" y="134" text-anchor="middle">{{ sw.fediverse.every_deploy }}</text>
               </g>
 
               <path class="sw-arrow" d="M230 150 V246" marker-end="url(#sw1-head)"></path>
-              <text class="sw-dim sw-small" x="220" y="204" text-anchor="end">posts</text>
+              <text class="sw-dim sw-small" x="220" y="204" text-anchor="end">{{ sw.fediverse.posts }}</text>
               <path class="sw-arrow sw-arrow--back" d="M330 248 V152" marker-end="url(#sw1-head-back)"></path>
-              <text class="sw-dim sw-small" x="340" y="204">follows &middot; likes &middot; replies</text>
+              <text class="sw-dim sw-small" x="340" y="204">{{ sw.activity }}</text>
 
               <g data-callout-target="2">
                 <rect class="sw-dashed-box" x="20" y="250" width="520" height="110" rx="10"></rect>
-                <text class="sw-kicker" x="280" y="276" text-anchor="middle">FOLLOWED FROM</text>
+                <text class="sw-kicker" x="280" y="276" text-anchor="middle">{{ sw.fediverse.followed_from }}</text>
                 <rect class="sw-pill" x="38" y="292" width="112" height="28" rx="14"></rect>
                 <text x="94" y="311" text-anchor="middle">Mastodon</text>
                 <rect class="sw-pill" x="162" y="292" width="112" height="28" rx="14"></rect>
@@ -109,7 +110,7 @@
                 <text x="342" y="311" text-anchor="middle">Misskey</text>
                 <rect class="sw-pill" x="410" y="292" width="112" height="28" rx="14"></rect>
                 <text x="466" y="311" text-anchor="middle">Micro.blog</text>
-                <text class="sw-dim sw-small" x="280" y="344" text-anchor="middle">and hundreds more</text>
+                <text class="sw-dim sw-small" x="280" y="344" text-anchor="middle">{{ sw.fediverse.more }}</text>
               </g>
             </svg>
 
@@ -136,18 +137,18 @@
           <ol class="callout-legend">
             <li class="callout-item" data-callout="1" id="sw1-1" style="--i:1;">
               <b>1</b>
-              Map a post type's fields once. Archival serves the account and delivers each deploy.
+              {{ sw.fediverse.step_1 }}
             </li>
             <li class="callout-item" data-callout="2" id="sw1-2" style="--i:2;">
               <b>2</b>
-              Followed from anything that speaks ActivityPub, and what people do there comes back.
+              {{ sw.fediverse.step_2 }}
             </li>
           </ol>
         {% elsif section.key == "atproto" %}
           <div class="sw-frame">
             <div class="sw-frame-glow" aria-hidden="true"></div>
             <svg class="sw-diagram" viewBox="0 0 560 400" role="img" aria-labelledby="sw-d6-title">
-              <title id="sw-d6-title">Your site hosts its own AT Protocol account, whose handle is your domain. Each deploy publishes its posts, which appear on Bluesky, and follows, likes and replies come back.</title>
+              <title id="sw-d6-title">{{ sw.bluesky.summary }}</title>
               <defs>
                 <marker id="sw6-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                   <path d="M0 0 L10 5 L0 10 z" fill="#06d6a0"></path>
@@ -159,7 +160,7 @@
 
               <g data-callout-target="1">
                 <rect class="sw-card" x="20" y="110" width="190" height="160" rx="10"></rect>
-                <text class="sw-kicker" x="32" y="136">YOUR SITE</text>
+                <text class="sw-kicker" x="32" y="136">{{ sw.your_site }}</text>
                 <text class="sw-mono sw-dim" x="32" y="162">post/hello.toml</text>
                 <rect class="sw-wire" x="32" y="174" width="150" height="5" rx="2.5"></rect>
                 <rect class="sw-wire" x="32" y="186" width="110" height="5" rx="2.5"></rect>
@@ -168,21 +169,21 @@
               </g>
 
               <path class="sw-arrow" d="M210 160 H346" marker-end="url(#sw6-head)"></path>
-              <text class="sw-dim sw-small" x="279" y="150" text-anchor="middle">every deploy</text>
+              <text class="sw-dim sw-small" x="279" y="150" text-anchor="middle">{{ sw.bluesky.every_deploy }}</text>
               <path class="sw-arrow sw-arrow--back" d="M348 226 H212" marker-end="url(#sw6-head-back)"></path>
-              <text class="sw-dim sw-small" x="279" y="246" text-anchor="middle">follows &middot; likes &middot; replies</text>
+              <text class="sw-dim sw-small" x="279" y="246" text-anchor="middle">{{ sw.activity }}</text>
 
               <g data-callout-target="2">
                 <rect class="sw-card" x="350" y="90" width="190" height="200" rx="10"></rect>
                 <text class="sw-kicker" x="362" y="116">BLUESKY</text>
                 <circle class="sw-avatar sw-avatar--teal" cx="376" cy="146" r="12"></circle>
-                <text class="sw-strong" x="396" y="144">Your site</text>
+                <text class="sw-strong" x="396" y="144">{{ sw.bluesky.site_name }}</text>
                 <text class="sw-dim sw-tiny" x="396" y="158">@example.com</text>
                 <rect class="sw-wire sw-wire--bright" x="362" y="178" width="120" height="6" rx="3"></rect>
                 <rect class="sw-wire" x="362" y="192" width="160" height="5" rx="2.5"></rect>
                 <rect class="sw-wire" x="362" y="204" width="130" height="5" rx="2.5"></rect>
-                <text class="sw-dim sw-small" x="362" y="236">3 replies &middot; 12 likes</text>
-                <text class="sw-dim sw-tiny" x="362" y="270">and any AT Protocol app</text>
+                <text class="sw-dim sw-small" x="362" y="236">{{ sw.bluesky.counts }}</text>
+                <text class="sw-dim sw-tiny" x="362" y="270">{{ sw.bluesky.any_app }}</text>
               </g>
             </svg>
 
@@ -209,18 +210,18 @@
           <ol class="callout-legend">
             <li class="callout-item" data-callout="1" id="sw6-1" style="--i:1;">
               <b>1</b>
-              The site hosts its own account. Its handle is your domain.
+              {{ sw.bluesky.step_1 }}
             </li>
             <li class="callout-item" data-callout="2" id="sw6-2" style="--i:2;">
               <b>2</b>
-              Posts appear on Bluesky, and what people do with them comes back.
+              {{ sw.bluesky.step_2 }}
             </li>
           </ol>
         {% elsif section.key == "apps" %}
           <div class="sw-frame">
             <div class="sw-frame-glow" aria-hidden="true"></div>
             <svg class="sw-diagram" viewBox="0 0 560 400" role="img" aria-labelledby="sw-d5-title">
-              <title id="sw-d5-title">A Mastodon app signs in with your domain as its server. Once approved in the Archival editor, it reads the account's home timeline and stars, boosts and replies as that account.</title>
+              <title id="sw-d5-title">{{ sw.apps.summary }}</title>
               <defs>
                 <marker id="sw5-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                   <path d="M0 0 L10 5 L0 10 z" fill="#06d6a0"></path>
@@ -233,7 +234,7 @@
               <g data-callout-target="1">
                 <rect class="sw-card" x="40" y="40" width="180" height="310" rx="22"></rect>
                 <rect class="sw-wire" x="108" y="52" width="44" height="6" rx="3"></rect>
-                <text class="sw-kicker" x="56" y="84">HOME</text>
+                <text class="sw-kicker" x="56" y="84">{{ sw.apps.home }}</text>
                 <line class="sw-divider" x1="56" y1="98" x2="204" y2="98"></line>
                 <circle class="sw-avatar sw-avatar--pink" cx="66" cy="124" r="10"></circle>
                 <text class="sw-strong sw-small" x="82" y="122">Ana</text>
@@ -255,17 +256,17 @@
               </g>
 
               <path class="sw-arrow" d="M220 160 H336" marker-end="url(#sw5-head)"></path>
-              <text class="sw-dim sw-small" x="278" y="150" text-anchor="middle">sign in</text>
+              <text class="sw-dim sw-small" x="278" y="150" text-anchor="middle">{{ sw.apps.sign_in }}</text>
               <path class="sw-arrow sw-arrow--back" d="M338 226 H222" marker-end="url(#sw5-head-back)"></path>
-              <text class="sw-dim sw-small" x="279" y="246" text-anchor="middle">timeline</text>
+              <text class="sw-dim sw-small" x="279" y="246" text-anchor="middle">{{ sw.apps.timeline }}</text>
 
               <g data-callout-target="2">
                 <rect class="sw-card" x="340" y="120" width="200" height="150" rx="10"></rect>
-                <text class="sw-kicker" x="352" y="146">YOUR SITE</text>
+                <text class="sw-kicker" x="352" y="146">{{ sw.your_site }}</text>
                 <rect class="sw-pill sw-pill--teal" x="352" y="160" width="176" height="30" rx="15"></rect>
                 <text class="sw-mono sw-handle" x="440" y="180" text-anchor="middle">@jesse@example.com</text>
-                <text class="sw-dim sw-small" x="352" y="222">no password to make</text>
-                <text class="sw-dim sw-small" x="352" y="244">star, boost and reply as you</text>
+                <text class="sw-dim sw-small" x="352" y="222">{{ sw.apps.no_password }}</text>
+                <text class="sw-dim sw-small" x="352" y="244">{{ sw.apps.act_as_you }}</text>
               </g>
             </svg>
 
@@ -292,18 +293,18 @@
           <ol class="callout-legend">
             <li class="callout-item" data-callout="1" id="sw5-1" style="--i:1;">
               <b>1</b>
-              Add a server in any Mastodon app, and give it your domain.
+              {{ sw.apps.step_1 }}
             </li>
             <li class="callout-item" data-callout="2" id="sw5-2" style="--i:2;">
               <b>2</b>
-              Approve it in the Archival editor. The app reads the account's timeline and acts as it.
+              {{ sw.apps.step_2 }}
             </li>
           </ol>
         {% elsif section.key == "webmention" %}
           <div class="sw-frame">
             <div class="sw-frame-glow" aria-hidden="true"></div>
             <svg class="sw-diagram" viewBox="0 0 560 400" role="img" aria-labelledby="sw-d2-title">
-              <title id="sw-d2-title">A page on another site links to yours and sends a webmention, which Archival verifies and keeps. When your posts link out, Archival sends a webmention to the other site on deploy.</title>
+              <title id="sw-d2-title">{{ sw.webmention.summary }}</title>
               <defs>
                 <marker id="sw2-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                   <path d="M0 0 L10 5 L0 10 z" fill="#06d6a0"></path>
@@ -317,16 +318,16 @@
                 <rect class="sw-card" x="20" y="110" width="200" height="170" rx="10"></rect>
                 <path class="sw-card-head" d="M30 110h180a10 10 0 0 1 10 10v16H20V120a10 10 0 0 1 10-10z"></path>
                 <text class="sw-mono sw-dim" x="32" y="128">their-blog.com/notes/42</text>
-                <text class="sw-small" x="32" y="162">Replying to</text>
+                <text class="sw-small" x="32" y="162">{{ sw.webmention.replying_to }}</text>
                 <text class="sw-small sw-link" x="32" y="180">example.com/post/hello</text>
                 <rect class="sw-wire" x="32" y="200" width="160" height="5" rx="2.5"></rect>
                 <rect class="sw-wire" x="32" y="212" width="110" height="5" rx="2.5"></rect>
               </g>
 
               <path class="sw-arrow" d="M220 160 H336" marker-end="url(#sw2-head)"></path>
-              <text class="sw-dim sw-small" x="278" y="150" text-anchor="middle">mention</text>
+              <text class="sw-dim sw-small" x="278" y="150" text-anchor="middle">{{ sw.webmention.mention }}</text>
               <path class="sw-arrow sw-arrow--back" d="M338 226 H222" marker-end="url(#sw2-head-back)"></path>
-              <text class="sw-dim sw-small" x="279" y="246" text-anchor="middle">and yours to them</text>
+              <text class="sw-dim sw-small" x="279" y="246" text-anchor="middle">{{ sw.webmention.yours_to_them }}</text>
 
               <g data-callout-target="2">
                 <rect class="sw-card" x="340" y="110" width="200" height="170" rx="10"></rect>
@@ -336,8 +337,8 @@
                 <rect class="sw-wire" x="352" y="168" width="170" height="5" rx="2.5"></rect>
                 <rect class="sw-wire" x="352" y="180" width="140" height="5" rx="2.5"></rect>
                 <line class="sw-divider" x1="352" y1="204" x2="528" y2="204"></line>
-                <text x="352" y="232"><tspan class="sw-check">&#10003;</tspan> 1 reply, verified</text>
-                <text class="sw-dim sw-small" x="352" y="256">kept with your site</text>
+                <text x="352" y="232"><tspan class="sw-check">&#10003;</tspan> {{ sw.webmention.verified }}</text>
+                <text class="sw-dim sw-small" x="352" y="256">{{ sw.webmention.kept }}</text>
               </g>
             </svg>
 
@@ -364,18 +365,18 @@
           <ol class="callout-legend">
             <li class="callout-item" data-callout="1" id="sw2-1" style="--i:1;">
               <b>1</b>
-              A page elsewhere links to yours and its site sends a mention. Archival checks the link and keeps it.
+              {{ sw.webmention.step_1 }}
             </li>
             <li class="callout-item" data-callout="2" id="sw2-2" style="--i:2;">
               <b>2</b>
-              When your posts link out, Archival sends the mention on deploy.
+              {{ sw.webmention.step_2 }}
             </li>
           </ol>
         {% elsif section.key == "conversation" %}
           <div class="sw-frame">
             <div class="sw-frame-glow" aria-hidden="true"></div>
             <svg class="sw-diagram" viewBox="0 0 560 400" role="img" aria-labelledby="sw-d3-title">
-              <title id="sw-d3-title">A reply from Mastodon, a reply from Bluesky and a webmention from a blog are kept by Archival and shown as one thread under the post on your own site.</title>
+              <title id="sw-d3-title">{{ sw.thread.summary }}</title>
               <defs>
                 <marker id="sw3-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                   <path d="M0 0 L10 5 L0 10 z" fill="#06d6a0"></path>
@@ -389,16 +390,16 @@
                 <rect class="sw-card" x="20" y="92" width="200" height="46" rx="10"></rect>
                 <circle class="sw-avatar sw-avatar--pink" cx="44" cy="115" r="10"></circle>
                 <text class="sw-strong" x="64" y="112">Ana</text>
-                <text class="sw-dim sw-tiny" x="64" y="126">reply from Mastodon</text>
+                <text class="sw-dim sw-tiny" x="64" y="126">{{ sw.thread.from_mastodon }}</text>
                 <rect class="sw-card" x="20" y="162" width="200" height="46" rx="10"></rect>
                 <circle class="sw-avatar sw-avatar--blue" cx="44" cy="185" r="10"></circle>
                 <text class="sw-strong" x="64" y="182">Kai</text>
-                <text class="sw-dim sw-tiny" x="64" y="196">reply from Bluesky</text>
+                <text class="sw-dim sw-tiny" x="64" y="196">{{ sw.thread.from_bluesky }}</text>
                 <rect class="sw-card" x="20" y="232" width="200" height="46" rx="10"></rect>
                 <circle class="sw-avatar sw-avatar--yellow" cx="44" cy="255" r="10"></circle>
-                <text class="sw-strong" x="64" y="252">Sam's blog</text>
-                <text class="sw-dim sw-tiny" x="64" y="266">webmention</text>
-                <text class="sw-dim sw-small" x="120" y="308" text-anchor="middle">kept by Archival</text>
+                <text class="sw-strong" x="64" y="252">{{ sw.thread.blog }}</text>
+                <text class="sw-dim sw-tiny" x="64" y="266">{{ sw.thread.webmention }}</text>
+                <text class="sw-dim sw-small" x="120" y="308" text-anchor="middle">{{ sw.thread.kept }}</text>
               </g>
 
               <path class="sw-arrow" d="M220 115 C282 115 274 175 336 175" marker-end="url(#sw3-head)"></path>
@@ -413,7 +414,7 @@
                 <rect class="sw-wire" x="352" y="118" width="170" height="5" rx="2.5"></rect>
                 <rect class="sw-wire" x="352" y="130" width="150" height="5" rx="2.5"></rect>
                 <line class="sw-divider" x1="352" y1="152" x2="528" y2="152"></line>
-                <text class="sw-strong sw-small" x="352" y="174">Replies &middot; 3</text>
+                <text class="sw-strong sw-small" x="352" y="174">{{ sw.thread.replies }}</text>
                 <circle class="sw-avatar sw-avatar--pink" cx="360" cy="198" r="7"></circle>
                 <rect class="sw-wire sw-wire--bright" x="374" y="191" width="50" height="5" rx="2.5"></rect>
                 <rect class="sw-wire" x="374" y="201" width="140" height="4" rx="2"></rect>
@@ -423,7 +424,7 @@
                 <circle class="sw-avatar sw-avatar--yellow" cx="360" cy="266" r="7"></circle>
                 <rect class="sw-wire sw-wire--bright" x="374" y="259" width="44" height="5" rx="2.5"></rect>
                 <rect class="sw-wire" x="374" y="269" width="132" height="4" rx="2"></rect>
-                <text class="sw-dim sw-small" x="352" y="308">12 likes &middot; 4 boosts</text>
+                <text class="sw-dim sw-small" x="352" y="308">{{ sw.thread.counts }}</text>
               </g>
             </svg>
 
@@ -450,11 +451,11 @@
           <ol class="callout-legend">
             <li class="callout-item" data-callout="1" id="sw3-1" style="--i:1;">
               <b>1</b>
-              Replies, likes and mentions arrive from wherever people already are, and Archival keeps them.
+              {{ sw.thread.step_1 }}
             </li>
             <li class="callout-item" data-callout="2" id="sw3-2" style="--i:2;">
               <b>2</b>
-              A carrier reads them when a visitor asks, and your page shows the thread.
+              {{ sw.thread.step_2 }}
             </li>
           </ol>
         {% elsif section.key == "config" %}
@@ -500,23 +501,23 @@
           <ol class="callout-legend">
             <li class="callout-item" data-callout="1" id="sw4-1" style="--i:1;">
               <b>1</b>
-              Mastodon apps: one line lets them sign in to the site's accounts.
+              {{ sw.config.step_1 }}
             </li>
             <li class="callout-item" data-callout="2" id="sw4-2" style="--i:2;">
               <b>2</b>
-              The fediverse account: a handle on your domain and a profile from your site object.
+              {{ sw.config.step_2 }}
             </li>
             <li class="callout-item" data-callout="3" id="sw4-3" style="--i:3;">
               <b>3</b>
-              Posts: the fields that make up each one. A boolean pins it.
+              {{ sw.config.step_3 }}
             </li>
             <li class="callout-item" data-callout="4" id="sw4-4" style="--i:4;">
               <b>4</b>
-              Bluesky: the same post type, published from an account on your domain.
+              {{ sw.config.step_4 }}
             </li>
             <li class="callout-item" data-callout="5" id="sw4-5" style="--i:5;">
               <b>5</b>
-              Webmention: receive with an empty section, send by mapping a post type.
+              {{ sw.config.step_5 }}
             </li>
           </ol>
         {% endif %}

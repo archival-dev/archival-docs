@@ -233,6 +233,126 @@ noscript = "Comments need JavaScript and a browser with passkeys."
 usage_limits = "Usage limits"
 close = "Close"
 
+[payments]
+hero_line_1 = "websites that"
+hero_line_2 = "take payments"
+
+# The three mock screens beside the sections of /payments.
+[payments.connect]
+summary = "The Payments row in a site's overview in Archival, connected to a payment account, beside the provider's screen asking to approve what Archival may do in that account."
+live = "Live"
+plan = "Plan"
+title = "Payments"
+intro = "Sell from this site through your own payment account. Buyers pay you directly, and Archival takes no fee."
+connected_to = "Connected to {{ account_name }}"
+disconnect = "Disconnect"
+approve_title = "Approve access"
+able = "will be able to:"
+create_checkouts = "Create checkouts"
+read_checkouts = "Read checkouts"
+read_products = "Read products"
+read_prices = "Read prices"
+approve = "Approve"
+step_1 = "Open Payments in your site's settings and choose your provider."
+step_2 = "Approve what Archival may do in your account."
+step_3 = "The connection belongs to that one site. Disconnect at any time."
+
+[payments.catalog]
+summary = "Three products and their prices in a payment account's catalog, and the same three products with the same prices on a shop page of an Archival site, each with an Add to cart button."
+title = "Your catalog"
+tote = "Linen tote"
+tote_price = "$48.00"
+mug = "Ceramic mug"
+mug_price = "$24.00"
+print = "A3 print"
+print_price = "$60.00"
+managed = "Managed at your payment provider."
+shop = "Shop"
+add_to_cart = "Add to cart"
+step_1 = "Products and prices live in your payment account."
+step_2 = "Your site reads them to show what is for sale."
+step_3 = "Change a price there and your site picks it up."
+
+[payments.checkout]
+summary = "A cart page on an Archival site with two items and a Checkout button, leading to the provider's hosted checkout, where the buyer pays the site's owner and is returned to the site's thanks page."
+cart = "Your cart"
+total = "Total"
+total_price = "$72.00"
+checkout = "Checkout"
+hosted = "Hosted checkout"
+pay_account = "Pay {{ account_name }}"
+email = "Email"
+card = "Card information"
+pay = "Pay"
+paid = "Paid &middot; back to {{ return_url }}"
+step_1 = "A buyer checks out on your site."
+step_2 = "They pay on your provider's hosted page, in your own account."
+step_3 = "They return to your site, which confirms the order as paid."
+
+[social_web]
+hero_line_1 = "websites for"
+hero_line_2 = "the social web"
+your_site = "YOUR SITE"
+activity = "follows &middot; likes &middot; replies"
+
+# The diagrams beside the sections of /social-web.
+[social_web.fediverse]
+summary = "Your site is an account on your own domain. Each deploy delivers its posts to followers on Mastodon, Threads and other ActivityPub servers, and their follows, likes, boosts and replies come back."
+every_deploy = "your posts, on every deploy"
+posts = "posts"
+followed_from = "FOLLOWED FROM"
+more = "and hundreds more"
+step_1 = "Map a post type's fields once. Archival serves the account and delivers each deploy."
+step_2 = "Followed from anything that speaks ActivityPub, and what people do there comes back."
+
+[social_web.bluesky]
+summary = "Your site hosts its own AT Protocol account, whose handle is your domain. Each deploy publishes its posts, which appear on Bluesky, and follows, likes and replies come back."
+every_deploy = "every deploy"
+site_name = "Your site"
+counts = "3 replies &middot; 12 likes"
+any_app = "and any AT Protocol app"
+step_1 = "The site hosts its own account. Its handle is your domain."
+step_2 = "Posts appear on Bluesky, and what people do with them comes back."
+
+[social_web.apps]
+summary = "A Mastodon app signs in with your domain as its server. Once approved in the Archival editor, it reads the account's home timeline and stars, boosts and replies as that account."
+home = "HOME"
+sign_in = "sign in"
+timeline = "timeline"
+no_password = "no password to make"
+act_as_you = "star, boost and reply as you"
+step_1 = "Add a server in any Mastodon app, and give it your domain."
+step_2 = "Approve it in the Archival editor. The app reads the account's timeline and acts as it."
+
+[social_web.webmention]
+summary = "A page on another site links to yours and sends a webmention, which Archival verifies and keeps. When your posts link out, Archival sends a webmention to the other site on deploy."
+replying_to = "Replying to"
+mention = "mention"
+yours_to_them = "and yours to them"
+verified = "1 reply, verified"
+kept = "kept with your site"
+step_1 = "A page elsewhere links to yours and its site sends a mention. Archival checks the link and keeps it."
+step_2 = "When your posts link out, Archival sends the mention on deploy."
+
+[social_web.thread]
+summary = "A reply from Mastodon, a reply from Bluesky and a webmention from a blog are kept by Archival and shown as one thread under the post on your own site."
+from_mastodon = "reply from Mastodon"
+from_bluesky = "reply from Bluesky"
+blog = "Sam's blog"
+webmention = "webmention"
+kept = "kept by Archival"
+replies = "Replies &middot; 3"
+counts = "12 likes &middot; 4 boosts"
+step_1 = "Replies, likes and mentions arrive from wherever people already are, and Archival keeps them."
+step_2 = "A carrier reads them when a visitor asks, and your page shows the thread."
+
+[social_web.config]
+step_1 = "Mastodon apps: one line lets them sign in to the site's accounts."
+step_2 = "The fediverse account: a handle on your domain and a profile from your site object."
+step_3 = "Posts: the fields that make up each one. A boolean pins it."
+step_4 = "Bluesky: the same post type, published from an account on your domain."
+step_5 = "Webmention: receive with an empty section, send by mapping a post type."
+
 [office_hours]
 loading = "Loading the calendar…"
 # {{ discord }} opens the link to the Discord invite, and </a> closes it.
