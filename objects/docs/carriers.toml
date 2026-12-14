@@ -63,6 +63,7 @@ The package exports the whole contract, so you can name any part of it explicitl
 | `Carrier<Objects>` | The handler itself — the default export of your entry file. The type parameter is an escape hatch if you'd rather name your objects type than rely on the generated augmentation. |
 | `CarrierScheduled<Objects>` | A [scheduled run](#Running%20on%20a%20schedule) — the `scheduled` export of your entry file. |
 | `CarrierScheduledEvent` | A scheduled run's third argument: the `cron` it runs on and the `scheduledTime` it was due. |
+| `CarrierCheckoutPaid<Objects>` | The [`paid` export](/docs/payments#Hearing%20of%20every%20payment) of your entry file, called when a checkout is paid. |
 | `CarrierParams` | The first argument: a `URLSearchParams`. |
 | `CarrierBody` | The second argument: parsed JSON, a form body, text, or `null`. |
 | `CarrierObjects` / `SiteObjects` | The third argument: your site's objects. |
@@ -705,7 +706,7 @@ const carrier: Carrier = async (params, body, objects, site) => {
 | `checkout.create(checkout)` | `{ id, url }`: the checkout's id, and the url to send the buyer to. |
 | `checkout.get(id)` | A checkout this site started: its `status` (`open`, `paid`, `expired` or `canceled`), `amountTotal`, `currency` and `customerEmail`. |
 
-Your site only learns that a checkout was paid when the buyer comes back to `successUrl`, which is given a `checkout` query parameter to pass to `checkout.get`. A buyer who pays and closes the tab is a payment you see at your provider.
+The buyer comes back to `successUrl`, which is given a `checkout` query parameter to pass to `checkout.get`. A buyer who pays and closes the tab never makes that return, so a carrier that has to know of every payment exports [`paid`](/docs/payments#Hearing%20of%20every%20payment), which is called when the provider reports it.
 
 A site that sells its account's variants at their own prices needs no carrier for it: the cart every such site serves checks out by itself. See [Cart and checkout](/docs/cart), which also has the carrier to start from when a cart's checkout needs to do more.
 
