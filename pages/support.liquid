@@ -1,0 +1,39 @@
+{% comment %}
+  The App Store support URL. App Review rejects one that reaches anything sold
+  outside the app, even through nav or footer, so it links nowhere else here.
+{% endcomment %}
+{%
+  layout "theme" title: "Support"
+  , area: "support"
+  , description: "Get help with the Archival app for iPhone, iPad and Mac."
+  , path: "support"
+  , nofooter: true
+%}
+
+<div class="legal">
+  <div class="container">
+    <h1>Support</h1>
+
+    <p>Questions about the Archival app, or something not working the way you expect? Get in touch.</p>
+
+    <h2>Email</h2>
+    <p>
+      Write to <a class="underline" href="mailto:hi@archival.dev">hi@archival.dev</a>. Tell us which device you are on,
+      what you were doing, and what happened; a screenshot helps.
+    </p>
+
+    <h2>Community</h2>
+    <p>
+      Ask other Archival users and the team on
+      <a class="underline" href="{{ objects.home.discord_url }}">Discord</a>.
+    </p>
+
+    <h2>Mail</h2>
+    <p>
+      Fuck Billionaires, LLC<br>
+      PO Box 221<br>
+      Joshua Tree, California 92252<br>
+      United States
+    </p>
+  </div>
+</div>
