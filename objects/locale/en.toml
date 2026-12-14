@@ -1,0 +1,10 @@
+code = "en"
+lang = "en"
+name = "English"
+dir = "ltr"
+prefix = ""
+indexed = true
+order = 0
+
+[built]
+paths = []

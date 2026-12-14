@@ -16,3 +16,9 @@ public/schemas
 
 # Mirrored from the archival repo at build time by scripts/fetch-agent-skill.mjs
 public/agent
+
+# Written by scripts/i18n.mjs: each locale's copy of the site, and the list of
+# locales the templates read. English's is the one kept.
+.i18n
+objects/locale/*
+!objects/locale/en.toml

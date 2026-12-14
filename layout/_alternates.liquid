@@ -1,0 +1,22 @@
+{% comment %}
+  The same page in every language that has it, for search engines. Takes
+  page_key, the page's path from the root: "/" or "/pricing". Nothing is
+  written while English is the only language with the page.
+{% endcomment %}
+{%- assign alternate_count = 0 -%}
+{%- for loc in locales -%}
+  {%- if loc.indexed and loc.built.paths contains page_key -%}
+    {%- assign alternate_count = alternate_count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if alternate_count > 0 %}
+  {% for loc in locales -%}
+    {%- if loc.prefix == "" or loc.indexed and loc.built.paths contains page_key %}
+      <link rel="alternate" hreflang="{{ loc.lang }}" href="{{ site_url }}{{ loc.prefix }}{{ page_key }}" />
+    {%- endif -%}
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ page_key }}" />
+{%- endif -%}
+{%- unless here.indexed %}
+  <meta name="robots" content="noindex">
+{%- endunless -%}

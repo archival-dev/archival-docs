@@ -1,0 +1,52 @@
+locale = "en"
+
+[site]
+# A page's <title>: its own title, then the part of the site it is in.
+page_title = "{{ title }} | {{ section }}"
+# The language switcher's label, for screen readers.
+languages = "Language"
+
+[site.sections]
+site = "Archival"
+docs = "Archival Docs"
+cli = "Archival CLI"
+updates = "Archival Updates"
+showcase = "Archival Showcase"
+
+[nav]
+product = "Product"
+features = "Features"
+social_web = "Social Web"
+payments = "Payments"
+pricing = "Pricing"
+build = "Build"
+docs = "Docs"
+cli = "CLI"
+github = "GitHub"
+community = "Community"
+manifesto = "Manifesto"
+office_hours = "Office Hours"
+updates = "Updates"
+showcase = "Showcase"
+dashboard = "Dashboard"
+create = "Create"
+
+[footer]
+copyright = "&copy; {{ year }} Fuck Billionaires, LLC.<br> All rights reserved."
+legal = "Legal"
+privacy = "Privacy"
+terms = "Terms of Service"
+eula = "EULA"
+rss_label = "RSS feed"
+
+[search]
+button = "Quick Search..."
+placeholder = "Search Documentation"
+empty = "Type something above to search archival documentation."
+none = "No docs matched."
+
+[landing]
+# The logo's link, for screen readers.
+home_label = "Archival home"
+copyright = "&copy; {{ year }} Archival."
+terms = "Terms"

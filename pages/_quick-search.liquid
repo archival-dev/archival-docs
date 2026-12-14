@@ -28,15 +28,15 @@
         id="quick-search-input"
         class="px-5 py-3 flex-1 focus:outline-none rounded-lg"
         autocomplete="off"
-        placeholder="Search Documentation"
+        placeholder="{{ t.search.placeholder | escape }}"
         autofocus="true"
         incremental
       />
       <div class="hidden md:block border border-gray-light p-2 py-1 text-xs rounded-md mr-2">ESC</div>
     </div>
     <ul id="results" class="flex flex-col gap-2 w-full px-4 overflow-y-auto"></ul>
-    <li id="results-empty" class="hidden m-10">Type something above to search archival documentation.</li>
-    <li id="results-none" class="hidden m-10">No docs matched.</li>
+    <li id="results-empty" class="hidden m-10">{{ t.search.empty }}</li>
+    <li id="results-none" class="hidden m-10">{{ t.search.none }}</li>
     <li id="results-result" class="result hidden w-full border-b border-gray-light last:border-b-0">
       <a class="link">
         <div class="doc-page font-bold p-2"></div>

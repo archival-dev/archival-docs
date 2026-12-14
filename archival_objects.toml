@@ -371,3 +371,53 @@ notion_token = "secret"
 timezone = "string"
 # Where replies to those emails go. Empty sends them to the from address.
 reply_to = "string"
+
+# The words the templates and scripts show that belong to no one object: the
+# nav, the footer, labels, messages. Each field is one area's strings, read as
+# t.<area>.<key>. This file is English; another language is a folder in
+# locales/, which scripts/i18n.mjs lays over it, so a string a language leaves
+# out is shown in English. A value may hold HTML, and Liquid for the names its
+# template sets, such as {{ title }}. Strings under js are read by src/t.ts,
+# which fills {name} itself.
+[t]
+# The locale this file is written in: a code from objects/locale.
+locale = "string"
+site = "meta"
+nav = "meta"
+footer = "meta"
+search = "meta"
+home = "meta"
+build = "meta"
+tour = "meta"
+landing = "meta"
+error = "meta"
+chat = "meta"
+link = "meta"
+cli = "meta"
+showcase = "meta"
+updates = "meta"
+comments = "meta"
+pricing = "meta"
+office_hours = "meta"
+media = "meta"
+# Month names and the order a date's parts go in, for pages/_date.liquid.
+# scripts/i18n.mjs fills these in for every other language.
+dates = "meta"
+js = "meta"
+
+# The languages the site is built in. en.toml is the only one kept here; the
+# rest are written by scripts/i18n.mjs from locales/ on every build.
+[locale]
+# The folder under locales/, and the first part of the language's URLs.
+code = "string"
+# The language tag its pages declare.
+lang = "string"
+# The language's own name, for the language switcher.
+name = "string"
+dir = ["ltr", "rtl"]
+# What goes ahead of a page's path: "" for English, "/es" for es.
+prefix = "string"
+# false keeps a language out of hreflang and the sitemap.
+indexed = "boolean"
+# paths: the pages built in this language, each as "/" or "/pricing".
+built = "meta"

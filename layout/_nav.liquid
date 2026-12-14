@@ -39,7 +39,7 @@
           x2="16.65"
           y2="16.65"></line>
       </svg>
-      <div class="hidden md:flex">Quick Search...</div>
+      <div class="hidden md:flex">{{ t.search.button }}</div>
       <div class="hidden md:flex">⌘K</div>
     </button>
   </div>
@@ -51,7 +51,7 @@
         class="nav-text {% if product_areas contains area %}nav-active{% endif %}"
         aria-haspopup="true"
       >
-        Product
+        {{ t.nav.product }}
       </button>
       <ul class="nav-dropdown-menu">
         {% comment %}
@@ -69,17 +69,18 @@
           <a
             href="{% if area == 'home' %}#product{% else %}/#product{% endif %}"
             data-rybbit-event="nav-product"
-            >Features</a
           >
+            {{- t.nav.features -}}
+          </a>
         </li>
         <li class="nav-text {% if area == 'social-web' %}nav-active{% endif %}">
-          <a href="/social-web" data-rybbit-event="nav-social-web">Social Web</a>
+          <a href="/social-web" data-rybbit-event="nav-social-web">{{ t.nav.social_web }}</a>
         </li>
         <li class="nav-text {% if area == 'payments' %}nav-active{% endif %}">
-          <a href="/payments" data-rybbit-event="nav-payments">Payments</a>
+          <a href="/payments" data-rybbit-event="nav-payments">{{ t.nav.payments }}</a>
         </li>
         <li class="nav-text {% if area == 'pricing' %}nav-active{% endif %}">
-          <a href="/pricing" data-rybbit-event="nav-pricing">Pricing</a>
+          <a href="/pricing" data-rybbit-event="nav-pricing">{{ t.nav.pricing }}</a>
         </li>
       </ul>
     </li>
@@ -92,17 +93,17 @@
         class="nav-text {% if open_source_areas contains area %}nav-active{% endif %}"
         aria-haspopup="true"
       >
-        Build
+        {{ t.nav.build }}
       </button>
       <ul class="nav-dropdown-menu">
         <li class="nav-text {% if area == 'docs' %}nav-active{% endif %}">
-          <a href="/{{ docs_link.path }}" data-rybbit-event="nav-docs">Docs</a>
+          <a href="/{{ docs_link.path }}" data-rybbit-event="nav-docs">{{ t.nav.docs }}</a>
         </li>
         <li class="nav-text {% if area == 'cli' %}nav-active{% endif %}">
-          <a href="/{{ cli_link.path }}" data-rybbit-event="nav-cli">CLI</a>
+          <a href="/{{ cli_link.path }}" data-rybbit-event="nav-cli">{{ t.nav.cli }}</a>
         </li>
         <li class="nav-text">
-          <a href="https://github.com/archival-dev/archival" data-rybbit-event="nav-github">GitHub</a>
+          <a href="https://github.com/archival-dev/archival" data-rybbit-event="nav-github">{{ t.nav.github }}</a>
         </li>
       </ul>
     </li>
@@ -113,28 +114,28 @@
         class="nav-text {% if community_areas contains area %}nav-active{% endif %}"
         aria-haspopup="true"
       >
-        Community
+        {{ t.nav.community }}
       </button>
       <ul class="nav-dropdown-menu">
         <li class="nav-text {% if area == 'manifesto' %}nav-active{% endif %}">
-          <a href="/manifesto" data-rybbit-event="nav-manifesto">Manifesto</a>
+          <a href="/manifesto" data-rybbit-event="nav-manifesto">{{ t.nav.manifesto }}</a>
         </li>
         <li class="nav-text {% if area == 'office-hours' %}nav-active{% endif %}">
-          <a href="/office-hours" data-rybbit-event="nav-office-hours">Office Hours</a>
+          <a href="/office-hours" data-rybbit-event="nav-office-hours">{{ t.nav.office_hours }}</a>
         </li>
         <li class="nav-text {% if area == 'updates' %}nav-active{% endif %}">
-          <a href="/updates" data-rybbit-event="nav-updates">Updates</a>
+          <a href="/updates" data-rybbit-event="nav-updates">{{ t.nav.updates }}</a>
         </li>
         <li class="nav-text {% if area == 'showcase' %}nav-active{% endif %}">
-          <a href="/showcase" data-rybbit-event="nav-showcase">Showcase</a>
+          <a href="/showcase" data-rybbit-event="nav-showcase">{{ t.nav.showcase }}</a>
         </li>
       </ul>
     </li>
     <li class="nav-text">
-      <a href="https://editor.archival.dev" data-rybbit-event="nav-dashboard">Dashboard</a>
+      <a href="https://editor.archival.dev" data-rybbit-event="nav-dashboard">{{ t.nav.dashboard }}</a>
     </li>
     <li class="nav-text-cta">
-      <a href="https://editor.archival.dev/new" data-rybbit-event="nav-create">Create</a>
+      <a href="https://editor.archival.dev/new" data-rybbit-event="nav-create">{{ t.nav.create }}</a>
     </li>
   </ul>
   <div class="navbar:hidden flex items-center">
@@ -203,64 +204,71 @@
 >
   <ul class="flex flex-col">
     <li class="mobile-nav-group">
-      <div class="mobile-nav-group-title">Product</div>
+      <div class="mobile-nav-group-title">{{ t.nav.product }}</div>
       <ul class="mobile-nav-group-items">
         <li>
           <a
             href="{% if area == 'home' %}#product{% else %}/#product{% endif %}"
             data-rybbit-event="mobile-nav-product"
-            >Features</a
           >
+            {{- t.nav.features -}}
+          </a>
         </li>
         <li>
-          <a href="/social-web" data-rybbit-event="mobile-nav-social-web">Social Web</a>
+          <a href="/social-web" data-rybbit-event="mobile-nav-social-web">{{ t.nav.social_web }}</a>
         </li>
         <li>
-          <a href="/payments" data-rybbit-event="mobile-nav-payments">Payments</a>
+          <a href="/payments" data-rybbit-event="mobile-nav-payments">{{ t.nav.payments }}</a>
         </li>
         <li>
-          <a href="/pricing" data-rybbit-event="mobile-nav-pricing">Pricing</a>
+          <a href="/pricing" data-rybbit-event="mobile-nav-pricing">{{ t.nav.pricing }}</a>
         </li>
       </ul>
     </li>
     {% assign docs_link = objects.docs | first %}
     {% assign cli_link = objects.cli | first %}
     <li class="mobile-nav-group">
-      <div class="mobile-nav-group-title">Build</div>
+      <div class="mobile-nav-group-title">{{ t.nav.build }}</div>
       <ul class="mobile-nav-group-items">
         <li>
-          <a href="/{{ docs_link.path }}" data-rybbit-event="mobile-nav-docs">Docs</a>
+          <a href="/{{ docs_link.path }}" data-rybbit-event="mobile-nav-docs">{{ t.nav.docs }}</a>
         </li>
         <li>
-          <a href="/{{ cli_link.path }}" data-rybbit-event="mobile-nav-cli">CLI</a>
+          <a href="/{{ cli_link.path }}" data-rybbit-event="mobile-nav-cli">{{ t.nav.cli }}</a>
         </li>
         <li>
-          <a href="https://github.com/archival-dev/archival" data-rybbit-event="mobile-nav-github">GitHub</a>
+          <a href="https://github.com/archival-dev/archival" data-rybbit-event="mobile-nav-github">
+            {{- t.nav.github -}}
+          </a>
         </li>
       </ul>
     </li>
     <li class="mobile-nav-group">
-      <div class="mobile-nav-group-title">Community</div>
+      <div class="mobile-nav-group-title">{{ t.nav.community }}</div>
       <ul class="mobile-nav-group-items">
         <li>
-          <a href="/manifesto" data-rybbit-event="mobile-nav-manifesto">Manifesto</a>
+          <a href="/manifesto" data-rybbit-event="mobile-nav-manifesto">{{ t.nav.manifesto }}</a>
         </li>
         <li>
-          <a href="/office-hours" data-rybbit-event="mobile-nav-office-hours">Office Hours</a>
+          <a href="/office-hours" data-rybbit-event="mobile-nav-office-hours">{{ t.nav.office_hours }}</a>
         </li>
         <li>
-          <a href="/updates" data-rybbit-event="mobile-nav-updates">Updates</a>
+          <a href="/updates" data-rybbit-event="mobile-nav-updates">{{ t.nav.updates }}</a>
         </li>
         <li>
-          <a href="/showcase" data-rybbit-event="mobile-nav-showcase">Showcase</a>
+          <a href="/showcase" data-rybbit-event="mobile-nav-showcase">{{ t.nav.showcase }}</a>
         </li>
       </ul>
     </li>
     <li class="mobile-nav-item">
-      <a class="flex-1" href="https://editor.archival.dev" data-rybbit-event="mobile-nav-dashboard">Dashboard</a>
+      <a class="flex-1" href="https://editor.archival.dev" data-rybbit-event="mobile-nav-dashboard">
+        {{- t.nav.dashboard -}}
+      </a>
     </li>
     <li class="mobile-nav-item mobile-nav-item-cta">
-      <a class="flex-1" href="https://editor.archival.dev/new" data-rybbit-event="mobile-nav-create">Create</a>
+      <a class="flex-1" href="https://editor.archival.dev/new" data-rybbit-event="mobile-nav-create">
+        {{- t.nav.create -}}
+      </a>
     </li>
   </ul>
 </div>
