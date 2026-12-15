@@ -4,6 +4,7 @@
 // publish token it stands for never leaves the API.
 
 import { track } from "./analytics";
+import { pagePromotionCode } from "./page-code";
 
 declare global {
   interface Window {
@@ -152,8 +153,13 @@ const setup = () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         // `mcp` asks for a session handle alongside the grant. The challenge has
-        // already been cleared here, so it comes back approved.
-        body: JSON.stringify({ turnstileToken: token, mcp: true }),
+        // already been cleared here, so it comes back approved. `code` is
+        // recorded on the preview, whose claim page applies it.
+        body: JSON.stringify({
+          turnstileToken: token,
+          mcp: true,
+          code: pagePromotionCode() || undefined,
+        }),
       });
       if (!response.ok) {
         fail(

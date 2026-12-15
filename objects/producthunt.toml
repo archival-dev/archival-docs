@@ -1,7 +1,7 @@
 title = "Welcome, Product Hunters"
 description = "Archival builds and hosts content-first websites. Product Hunters get a launch discount."
 badge_text = "Welcome, Product Hunters: Your first month is free."
-code = ""
+code = "PRODUCTHUNT"
 discount_headline = "Your Product Hunt launch discount"
 discount_body = "Your first month of Archival is free. Build your site, publish it, and see how it fits before you pay anything."
 benefits_heading = "Archival is"

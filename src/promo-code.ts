@@ -14,10 +14,9 @@
  * pointer, from a keyboard or a script.
  */
 
-const code =
-  document
-    .querySelector<HTMLScriptElement>("script[data-code]")
-    ?.dataset.code?.trim() ?? "";
+import { pagePromotionCode } from "./page-code";
+
+const code = pagePromotionCode();
 
 const EDITOR_ORIGINS = new Set([
   new URL(EDITOR_URL).origin,
