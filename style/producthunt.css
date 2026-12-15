@@ -124,3 +124,16 @@
     font-size: 1.5rem;
   }
 }
+
+/* The launch video sits right under the masthead with no heading of its own,
+   so it gets less of the 7rem gap the trade pages leave above their titled
+   video. Only this page puts the player directly after #header. */
+#header + .lp-video {
+  padding-top: 4rem;
+}
+
+@media (max-width: 640px) {
+  #header + .lp-video {
+    padding-top: 2.5rem;
+  }
+}
