@@ -1,3 +1,15 @@
+{% comment %}
+  The build row under the mosaic. Optional arg: code, a Stripe promotion code
+  added to the scratch link. The bare truthy check comes first, since comparing
+  an arg that was never passed errors.
+{% endcomment %}
+{% assign cta_code_query = "" %}
+{% if code %}
+  {% unless code == blank %}
+    {% assign cta_code_encoded = code | url_encode %}
+    {% assign cta_code_query = "&code=" | append: cta_code_encoded %}
+  {% endunless %}
+{% endif %}
 <p class="build-alt">{{ t.build.from_scratch }}</p>
 
 <div class="build-alt-row">
@@ -9,7 +21,7 @@
   <a
     id="build-it-here"
     class="build-alt-cta"
-    href="https://editor.archival.dev/new?scratch=1"
+    href="https://editor.archival.dev/new?scratch=1{{ cta_code_query }}"
     data-rybbit-event="build-it-here"
   >
     <svg
@@ -112,7 +124,7 @@
 
   <div id="bwc-launched" class="bwc-launched" hidden>
     <p class="bwc-note">{{ t.build.launched_note }}</p>
-    {% capture code %}<code id="bwc-name" class="bwc-code"></code>{% endcapture %}
+    {% capture preview_code %}<code id="bwc-name" class="bwc-code"></code>{% endcapture %}
     <p class="bwc-note">{{ t.build.code_note }}</p>
 
     <div class="bwc-copy-row">

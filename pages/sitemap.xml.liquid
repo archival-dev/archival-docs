@@ -36,6 +36,7 @@
     {%- assign key = "/" | append: command.path -%}
     {%- render "sitemap-url", key: key, priority: "0.5" -%}
   {%- endfor -%}
+  {%- render "sitemap-url", key: "/support", priority: "0.2" -%}
   {%- render "sitemap-url", key: "/privacy", priority: "0.2" -%}
   {%- render "sitemap-url", key: "/terms-of-service", priority: "0.2" -%}
   {%- render "sitemap-url", key: "/eula", priority: "0.2" %}

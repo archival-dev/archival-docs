@@ -1,0 +1,61 @@
+{% assign ph = objects.producthunt %}
+{%
+  layout 'theme' area: "producthunt"
+  , title: ph.title
+  , description: ph.description
+  , path: "producthunt"
+  , noindex: true
+%}
+
+{% comment %}
+  The Product Hunt launch page: the home page without the product tour or the
+  manifesto, plus a welcome badge, the launch video and a discount. Its words
+  come from the producthunt object.
+
+  The Stripe promotion code in ph.code is written onto the editor links in this
+  markup, for visitors without JS, and /scripts/promo-code.js adds it to every
+  editor link as it is followed, which covers the mosaic tiles and the links
+  other scripts repoint after load. An empty code hides the discount block and
+  adds nothing.
+{% endcomment %}
+
+{% assign has_code = false %}
+{% unless ph.code == blank %}
+  {% assign has_code = true %}
+  {% assign code_encoded = ph.code | url_encode %}
+{% endunless %}
+
+{% include "home-hero", badge: ph.badge_text %}
+
+{% include "lp-video", lp_page: "producthunt", video_source: ph %}
+
+{% if has_code %}
+  <section class="ph-offer" aria-labelledby="ph-offer-title">
+    <h2 class="ph-offer-title" id="ph-offer-title">{{ ph.discount_headline }}</h2>
+    <div class="ph-offer-body">{{ ph.discount_body }}</div>
+    {% capture promo_code %}<code>{{ ph.code }}</code>{% endcapture %}
+    <p class="ph-offer-code">{{ t.producthunt.code_note }}</p>
+  </section>
+  {% include "home-build", code: ph.code %}
+{% else %}
+  {% include "home-build" %}
+{% endif %}
+
+{% include "home-benefits", heading: ph.benefits_heading %}
+
+<section class="ph-closing" aria-labelledby="ph-closing-title">
+  <h2 class="build-heading" id="ph-closing-title">{{ ph.closing_title }}</h2>
+  <a
+    class="ph-closing-cta"
+    href="https://editor.archival.dev/new{% if has_code %}?code={{ code_encoded }}{% endif %}"
+    data-rybbit-event="ph-closing-cta"
+  >
+    {{- ph.cta_label -}}
+  </a>
+</section>
+
+{% include "home-effects" %}
+
+{% if has_code %}
+  <script type="module" src="/scripts/promo-code.js" data-code="{{ ph.code }}"></script>
+{% endif %}

@@ -55,7 +55,7 @@ const PROSE_TYPES = new Set([
 
 // string and markdown fields that are not copy.
 const NOT_COPY =
-  /^(slug|key|shared|icon|template_id|author|poster|timezone|reply_to|notion_database|command|flags|arg|name|site_name|built_by|price)$|(^|_)(url|mark|token)$/;
+  /^(slug|key|code|shared|icon|template_id|author|poster|timezone|reply_to|notion_database|command|flags|arg|name|site_name|built_by|price)$|(^|_)(url|mark|token)$/;
 
 // Fields the pattern above rules out that hold copy all the same.
 const ALSO_COPY = new Set(["social_web.standards.name"]);

@@ -1,6 +1,10 @@
 {% comment %}
-  The "What is Archival?" video, from landing_shared. Takes lp_page, sent with
-  each event as "page" like every CTA's.
+  The landing pages' video player. Takes lp_page, sent with each event as
+  "page" like every CTA's, and optionally video_source, an object with
+  video_title, video_url, video_fallback_url and video_poster_url. Without
+  video_source it plays the "What is Archival?" video from landing_shared.
+  A blank video_title drops the heading and leaves the section a plain
+  labeled landmark.
 
   Absent while neither video URL is set. The AV1 source comes first; a browser
   that cannot decode it skips to the H.264 one, which it can only do because
@@ -17,7 +21,12 @@
   video_50 at the halfway mark and video_complete within half a second of the
   end, since the last timeupdate can land just short of duration.
 {% endcomment %}
-{% assign shared = objects.landing_shared %}
+{% comment %} Bare truthy check: comparing an arg that was never passed errors. {% endcomment %}
+{% if video_source %}
+  {% assign shared = video_source %}
+{% else %}
+  {% assign shared = objects.landing_shared %}
+{% endif %}
 {% assign has_av1 = false %}
 {% assign has_fallback = false %}
 {% assign has_poster = false %}
@@ -32,38 +41,42 @@
 {% endunless %}
 
 {% if has_av1 or has_fallback %}
-  <section class="lp-video" id="video" aria-labelledby="video-title">
-    <h2 class="section-title lp-section-title" id="video-title">{{ shared.video_title }}</h2>
-    <div class="lp-video-stage">
-      <div class="demo-video-frame lp-video-frame" data-lp-video-frame>
-        <video
-          class="demo-video-player"
-          data-lp-video
-          data-lp-page="{{ lp_page }}"
-          controls
-          playsinline
-          preload="none"
-          width="1920"
-          height="1080"
-          {% if has_poster %}
-            poster="{{ shared.video_poster_url }}"
-          {% endif %}
-        >
-          {% if has_av1 %}
-            <source src="{{ shared.video_url }}" type='video/mp4; codecs="av01.0.08M.08, mp4a.40.2"'>
-          {% endif %}
-          {% if has_fallback %}
-            <source src="{{ shared.video_fallback_url }}" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>
-          {% endif %}
-        </video>
-        <button
-          class="lp-video-play"
-          type="button"
-          data-lp-video-play
-          aria-label="{{ t.media.play | escape }}"
-        ></button>
-      </div>
+  {% if shared.video_title == blank %}
+    <section class="lp-video" id="video" aria-label="{{ t.media.video | escape }}">
+  {% else %}
+    <section class="lp-video" id="video" aria-labelledby="video-title">
+      <h2 class="section-title lp-section-title" id="video-title">{{ shared.video_title }}</h2>
+  {% endif %}
+  <div class="lp-video-stage">
+    <div class="demo-video-frame lp-video-frame" data-lp-video-frame>
+      <video
+        class="demo-video-player"
+        data-lp-video
+        data-lp-page="{{ lp_page }}"
+        controls
+        playsinline
+        preload="none"
+        width="1920"
+        height="1080"
+        {% if has_poster %}
+          poster="{{ shared.video_poster_url }}"
+        {% endif %}
+      >
+        {% if has_av1 %}
+          <source src="{{ shared.video_url }}" type='video/mp4; codecs="av01.0.08M.08, mp4a.40.2"'>
+        {% endif %}
+        {% if has_fallback %}
+          <source src="{{ shared.video_fallback_url }}" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>
+        {% endif %}
+      </video>
+      <button
+        class="lp-video-play"
+        type="button"
+        data-lp-video-play
+        aria-label="{{ t.media.play | escape }}"
+      ></button>
     </div>
+  </div>
   </section>
 
   <script>

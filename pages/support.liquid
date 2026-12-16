@@ -1,0 +1,35 @@
+{% comment %}
+  The App Store support URL. App Review rejects one that reaches anything sold
+  outside the app, even through nav or footer, so it links nowhere else here.
+{% endcomment %}
+{%
+  layout "theme" title: t.support.title
+  , area: "support"
+  , description: t.support.description
+  , path: "support"
+  , nofooter: true
+%}
+
+<div class="legal">
+  <div class="container">
+    <h1>{{ t.support.title }}</h1>
+
+    <p>{{ t.support.intro }}</p>
+
+    <h2>{{ t.support.email_title }}</h2>
+    {% capture email %}<a class="underline" href="mailto:hi@archival.dev">hi@archival.dev</a>{% endcapture %}
+    <p>{{ t.support.email_body }}</p>
+
+    <h2>{{ t.support.community_title }}</h2>
+    {% capture discord %}<a class="underline" href="{{ objects.home.discord_url }}">Discord</a>{% endcapture %}
+    <p>{{ t.support.community_body }}</p>
+
+    <h2>{{ t.support.mail_title }}</h2>
+    <p>
+      Fuck Billionaires, LLC<br>
+      PO Box 221<br>
+      Joshua Tree, California 92252<br>
+      United States
+    </p>
+  </div>
+</div>

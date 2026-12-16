@@ -199,7 +199,7 @@
   </head>
 
   <body class="overflow-auto h-auto">
-    {% if area != "legal" %}
+    {% if area != "legal" and area != "support" %}
       {% include "quick-search" %}
       {% include "nav" %}
     {% endif %}
@@ -243,7 +243,16 @@
       <footer class="footer">
         <img src="/img/archival-mark.svg" class="footer-mark" width="96" height="96" alt="" />
         {% assign year = 2026 %}
-        <p class="copyright">{{ t.footer.copyright }}</p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; column-gap: 3rem;">
+          <p class="copyright">{{ t.footer.copyright }}</p>
+          <p class="copyright">
+            PO Box 221<br>
+            Joshua Tree, California 92252<br>
+            United States<br>
+            <a href="mailto:hi@archival.dev">hi@archival.dev</a><br>
+            <a href="https://archival.dev">archival.dev</a>
+          </p>
+        </div>
         {% include "language-switcher", page_key: page_key %}
         <nav class="footer-links">
           {% assign docs_link = objects.docs | first %}

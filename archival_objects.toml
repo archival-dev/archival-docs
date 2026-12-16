@@ -258,6 +258,27 @@ key = "string"
 question = "string"
 answer = "markdown"
 
+# The Product Hunt launch page, /producthunt. A condensed home page with a
+# welcome badge, the launch video and a discount. code is a Stripe promotion
+# code: every editor link on the page carries it as ?code=, and leaving it
+# empty hides the discount block and stops adding it. The video fields work
+# like landing_shared's (AV1 in video_url, H.264 in video_fallback_url); the
+# section is absent while both are empty.
+[producthunt]
+title = "string"
+description = "string"
+badge_text = "string"
+code = "string"
+discount_headline = "string"
+discount_body = "markdown"
+benefits_heading = "string"
+closing_title = "string"
+cta_label = "string"
+video_title = "string"
+video_url = "string"
+video_fallback_url = "string"
+video_poster_url = "string"
+
 # A landing page for one trade. Each file in objects/trade is rendered by a
 # pages/<filename>.liquid of three lines; see pages/portfolios.liquid.
 [trade]
@@ -400,6 +421,8 @@ comments = "meta"
 pricing = "meta"
 payments = "meta"
 social_web = "meta"
+producthunt = "meta"
+support = "meta"
 office_hours = "meta"
 media = "meta"
 # Month names and the order a date's parts go in, for pages/_date.liquid.

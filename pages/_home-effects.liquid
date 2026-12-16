@@ -1,0 +1,48 @@
+{% comment %}
+  Pointer effects shared by the home page and /producthunt: the benefit
+  cards' hover glow and the hero tilt. Nothing runs under reduced motion.
+{% endcomment %}
+<script>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Benefit cards track the pointer to place their hover glow.
+    document.querySelectorAll('[data-glow]').forEach(function (card) {
+      var bounds;
+      card.addEventListener('mouseenter', function () {
+        bounds = card.getBoundingClientRect();
+      });
+      card.addEventListener('mousemove', function (e) {
+        if (!bounds) return;
+        card.style.setProperty('--mouse-x', ((e.clientX - bounds.left) / bounds.width) * 100 + '%');
+        card.style.setProperty('--mouse-y', ((e.clientY - bounds.top) / bounds.height) * 100 + '%');
+      });
+      card.addEventListener('mouseleave', function () {
+        card.style.setProperty('--mouse-x', '50%');
+        card.style.setProperty('--mouse-y', '50%');
+      });
+    });
+
+    // Hero tilt, bound once for every [data-tilt-hero].
+    var heroMaxTilt = 12,
+      heroPerspective = 1200;
+    var heroes = document.querySelectorAll('[data-tilt-hero]');
+    if (heroes.length) {
+      document.addEventListener('mousemove', function (e) {
+        var rx = ((e.clientY - window.innerHeight / 2) / (window.innerHeight / 2)) * -heroMaxTilt;
+        var ry = ((e.clientX - window.innerWidth / 2) / (window.innerWidth / 2)) * heroMaxTilt;
+        heroes.forEach(function (hero) {
+          hero.style.setProperty('--hero-mouse-x', (e.clientX / window.innerWidth) * 100 + '%');
+          hero.style.setProperty('--hero-mouse-y', (e.clientY / window.innerHeight) * 100 + '%');
+          hero.style.transform = 'perspective(' + heroPerspective + 'px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+        });
+      });
+      document.addEventListener('mouseleave', function () {
+        heroes.forEach(function (hero) {
+          hero.style.transition = 'transform 0.5s ease-out';
+          hero.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+        });
+      });
+    }
+  })();
+</script>

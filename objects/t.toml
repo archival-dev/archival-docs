@@ -72,7 +72,7 @@ open_note = "We'll reserve a preview for you and hand Claude a prompt that carri
 open_app = "Open Claude App"
 open_browser = "Open Claude in your browser"
 launched_note = "If you have the Claude app installed, this button will open it. If not, you can open it in your browser or click \"Copy Prompt\" and paste into a Claude chat."
-code_note = "Your preview code is {{ code }}, and it will work for the next two hours."
+code_note = "Your preview code is {{ preview_code }}, and it will work for the next two hours."
 copy_prompt = "Copy prompt"
 
 # The product tour: the words inside its mock screens, and the numbered
@@ -353,6 +353,20 @@ step_3 = "Posts: the fields that make up each one. A boolean pins it."
 step_4 = "Bluesky: the same post type, published from an account on your domain."
 step_5 = "Webmention: receive with an empty section, send by mapping a post type."
 
+[producthunt]
+code_note = "Applied for you when you start building from this page. Code {{ promo_code }}"
+
+# The App Store support page. It may link to nothing sold outside the app.
+[support]
+title = "Support"
+description = "Get help with the Archival app for iPhone, iPad and Mac."
+intro = "Questions about the Archival app, or something not working the way you expect? Get in touch."
+email_title = "Email"
+email_body = "Write to {{ email }}. Tell us which device you are on, what you were doing, and what happened; a screenshot helps."
+community_title = "Community"
+community_body = "Ask other Archival users and the team on {{ discord }}."
+mail_title = "Mail"
+
 [office_hours]
 loading = "Loading the calendar…"
 # {{ discord }} opens the link to the Discord invite, and </a> closes it.
@@ -363,6 +377,7 @@ email = "Email"
 plan = "What do you want to work on?"
 
 [media]
+video = "Video"
 play = "Play video"
 mute = "Mute"
 view_full = "View {{ name }} full size"

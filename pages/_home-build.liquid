@@ -1,0 +1,41 @@
+{% comment %}
+  "Build yours right now": the template mosaic, the browse link and the build
+  row. Shared by the home page and /producthunt. Optional arg: code, a Stripe
+  promotion code added to the editor links written here.
+{% endcomment %}
+{% comment %} A bare truthy check first: comparing an arg that was never passed errors. {% endcomment %}
+{% assign build_code = "" %}
+{% if code %}
+  {% assign build_code = code %}
+{% endif %}
+{% assign code_query = "" %}
+{% unless build_code == blank %}
+  {% assign code_encoded = build_code | url_encode %}
+  {% assign code_query = "?code=" | append: code_encoded %}
+{% endunless %}
+<div class="build-section">
+  <h2 class="build-heading">{{ t.home.build_heading }}</h2>
+
+  {% comment %}
+    Not hidden: the mosaic reserves its height here, in the markup, so the
+    link and the CTA below it are never painted in the band's place and then
+    pushed down when the catalog lands. src/index.ts hides it if the catalog
+    cannot be had, and the noscript rule in the layout hides it where nothing
+    will ever fill it.
+  {% endcomment %}
+  <div id="template-mosaic" class="template-mosaic"></div>
+
+  <a
+    id="browse-templates"
+    class="browse-templates"
+    href="https://editor.archival.dev/new{{ code_query }}"
+    data-rybbit-event="hero-browse-templates"
+  >
+    <span>{{ t.home.browse_templates }}</span>
+    <span class="browse-templates-arrow" aria-hidden="true">&rarr;</span>
+  </a>
+
+  <div class="build-divider" aria-hidden="true"></div>
+
+  {% include "build-cta", code: build_code %}
+</div>

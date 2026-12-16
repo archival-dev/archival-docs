@@ -1,0 +1,17 @@
+{% comment %}
+  The benefit cards, from home.sections. An optional heading goes above them;
+  the home page passes none.
+{% endcomment %}
+{% if heading %}
+  <h2 class="build-heading benefits-heading">{{ heading }}</h2>
+{% endif %}
+<div class="benefit-grid benefit-grid--compact">
+  {% for section in objects.home.sections %}
+    <div class="benefit" data-glow>
+      <h2 class="section-title">{{ section.title }}</h2>
+      <div class="section-content">
+        {{ section.content }}
+      </div>
+    </div>
+  {% endfor %}
+</div>
