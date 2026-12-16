@@ -3,6 +3,8 @@
 // without a passkey is shown a dialog, to make one. Sessions travel in request bodies, since the carrier can't
 // read cookies, and live in local storage between visits.
 
+import { escapeHtml, t } from "./t";
+
 const SESSION_KEY = "archival-comment-session";
 const CLAIM_KEY = "archival-comment-token";
 
@@ -18,6 +20,10 @@ interface Signed {
 }
 
 type Json = Record<string, unknown>;
+/** What a passkey prompt is for, which picks the line shown beside it. */
+type Purpose = "sign_in" | "comment";
+
+const h = (key: string) => escapeHtml(t(key));
 
 export class RequestError extends Error {
   status: number;
@@ -50,10 +56,7 @@ const answer = async <T>(response: Response): Promise<T> => {
     error?: string;
   };
   if (!response.ok) {
-    throw new RequestError(
-      data.error || "That didn't work. Please try again.",
-      response.status,
-    );
+    throw new RequestError(data.error || t("common.failed"), response.status);
   }
   return data as T;
 };
@@ -103,7 +106,10 @@ export const account = {
 };
 
 /** A request made as the signed-in account. A 401 means the session is gone. */
-export const asUser = async <T>(action: string, body: Json = {}): Promise<T> => {
+export const asUser = async <T>(
+  action: string,
+  body: Json = {},
+): Promise<T> => {
   try {
     return await write<T>(action, { ...body, session: store.get(SESSION_KEY) });
   } catch (thrown) {
@@ -184,26 +190,23 @@ class NoPasskey extends Error {}
 const passkeyError = (thrown: unknown, making: boolean): Error => {
   if (thrown instanceof DOMException && thrown.name === "NotAllowedError") {
     return making
-      ? new Error("No passkey was made.")
-      : new NoPasskey("No passkey was used.");
+      ? new Error(t("account.not_made"))
+      : new NoPasskey(t("account.not_used"));
   }
   if (thrown instanceof DOMException && thrown.name === "InvalidStateError") {
-    return new Error("This device already has a passkey here. Sign in with it.");
+    return new Error(t("account.already_here"));
   }
   if (thrown instanceof DOMException && thrown.name === "NotSupportedError") {
-    return new Error("This browser can't make passkeys.");
+    return new Error(t("account.cannot_make"));
   }
-  return thrown instanceof Error
-    ? thrown
-    : new Error("That didn't work. Please try again.");
+  return thrown instanceof Error ? thrown : new Error(t("common.failed"));
 };
 
 const supported = () =>
-  typeof PublicKeyCredential !== "undefined" &&
-  !!navigator.credentials?.create;
+  typeof PublicKeyCredential !== "undefined" && !!navigator.credentials?.create;
 
 const signInWithPasskey = async (): Promise<User> => {
-  if (!supported()) throw new Error("This browser doesn't support passkeys.");
+  if (!supported()) throw new Error(t("account.unsupported"));
   const { ticket, options } = await write<{ ticket: string; options: Json }>(
     "signin-options",
     {},
@@ -217,7 +220,7 @@ const signInWithPasskey = async (): Promise<User> => {
     throw passkeyError(thrown, false);
   }
   if (!(credential instanceof PublicKeyCredential)) {
-    throw new NoPasskey("No passkey was used.");
+    throw new NoPasskey(t("account.not_used"));
   }
   try {
     signedIn(
@@ -256,7 +259,7 @@ const claimIfPending = async (): Promise<void> => {
 };
 
 const createPasskey = async (name: string): Promise<User> => {
-  if (!supported()) throw new Error("This browser doesn't support passkeys.");
+  if (!supported()) throw new Error(t("account.unsupported"));
   const adminToken = store.get(CLAIM_KEY);
   const { ticket, options } = await write<{ ticket: string; options: Json }>(
     "register-options",
@@ -271,7 +274,7 @@ const createPasskey = async (name: string): Promise<User> => {
     throw passkeyError(thrown, true);
   }
   if (!(credential instanceof PublicKeyCredential)) {
-    throw new Error("No passkey was made.");
+    throw new Error(t("account.not_made"));
   }
   const signed = await write<Signed>("register", {
     ticket,
@@ -301,40 +304,40 @@ const buildDialog = (): Dialog => {
   node.className = "account-dialog";
   node.innerHTML = `
     <form method="dialog" class="account-dismiss">
-      <button class="account-close" aria-label="Close">&times;</button>
+      <button class="account-close" aria-label="${h("common.close")}">&times;</button>
     </form>
     <form class="account-step" data-account-step="create" novalidate>
-      <h2 class="account-title" id="account-create-title">Comment with a passkey</h2>
+      <h2 class="account-title" id="account-create-title">${h("account.create_title")}</h2>
       <p class="account-explain" data-account-explain></p>
-      <label class="account-label" for="account-new-name">Your name, as people will see it</label>
+      <label class="account-label" for="account-new-name">${h("account.new_name_label")}</label>
       <div class="account-row">
         <input id="account-new-name" name="name" type="text" maxlength="40" autocomplete="nickname" required>
-        <button type="submit" class="account-save" data-account-create>Create passkey</button>
+        <button type="submit" class="account-save" data-account-create>${h("account.create")}</button>
       </div>
-      <button type="button" class="account-link" data-account-retry>Already have one? Sign in</button>
+      <button type="button" class="account-link" data-account-retry>${h("account.sign_in")}</button>
     </form>
     <form class="account-step" data-account-step="name" novalidate hidden>
-      <h2 class="account-title" id="account-name-title">Your name</h2>
-      <p class="account-explain">This is the name people see on your comments. Change it whenever you like.</p>
+      <h2 class="account-title" id="account-name-title">${h("account.name_title")}</h2>
+      <p class="account-explain">${h("account.name_explain")}</p>
       <div class="account-row">
-        <label class="sr-only" for="account-name">Your name</label>
+        <label class="sr-only" for="account-name">${h("account.name_title")}</label>
         <input id="account-name" name="name" type="text" maxlength="40" autocomplete="nickname" required>
-        <button type="submit" class="account-save">Save</button>
+        <button type="submit" class="account-save">${h("account.save")}</button>
       </div>
-      <button type="button" class="account-link" data-account-keep>Keep this name</button>
+      <button type="button" class="account-link" data-account-keep>${h("account.keep_name")}</button>
     </form>
     <p class="account-error" data-account-error role="alert"></p>`;
-  node.querySelector("[data-account-explain]")!.textContent =
-    `A passkey signs you in to ${window.location.hostname} with your device's Face ID, Touch ID, fingerprint or PIN. ` +
-    "All it needs is a name, and it follows you to your other devices.";
+  node.querySelector("[data-account-explain]")!.textContent = t(
+    "account.explain",
+    { site: window.location.hostname },
+  );
   document.body.append(node);
 
   const createStep = node.querySelector<HTMLFormElement>(
     "[data-account-step=create]",
   )!;
-  const newName = createStep.querySelector<HTMLInputElement>(
-    "input[name=name]",
-  )!;
+  const newName =
+    createStep.querySelector<HTMLInputElement>("input[name=name]")!;
   const nameStep = node.querySelector<HTMLFormElement>(
     "[data-account-step=name]",
   )!;
@@ -344,10 +347,10 @@ const buildDialog = (): Dialog => {
   const retryButton = createStep.querySelector<HTMLButtonElement>(
     "[data-account-retry]",
   )!;
-  const nameField = nameStep.querySelector<HTMLInputElement>(
-    "input[name=name]",
-  )!;
-  const saveButton = nameStep.querySelector<HTMLButtonElement>(".account-save")!;
+  const nameField =
+    nameStep.querySelector<HTMLInputElement>("input[name=name]")!;
+  const saveButton =
+    nameStep.querySelector<HTMLButtonElement>(".account-save")!;
   const error = node.querySelector<HTMLElement>("[data-account-error]")!;
   let waiting: {
     resolve: (user: User) => void;
@@ -368,16 +371,17 @@ const buildDialog = (): Dialog => {
     waiting = null;
     done?.resolve(user);
   };
-  const attempt = async (button: HTMLButtonElement, work: () => Promise<void>) => {
+  const attempt = async (
+    button: HTMLButtonElement,
+    work: () => Promise<void>,
+  ) => {
     error.textContent = "";
     createButton.disabled = retryButton.disabled = button.disabled = true;
     try {
       await work();
     } catch (thrown) {
       error.textContent =
-        thrown instanceof Error
-          ? thrown.message
-          : "That didn't work. Please try again.";
+        thrown instanceof Error ? thrown.message : t("common.failed");
     } finally {
       createButton.disabled =
         retryButton.disabled =
@@ -390,7 +394,7 @@ const buildDialog = (): Dialog => {
     event.preventDefault();
     const name = newName.value.trim();
     if (!name) {
-      error.textContent = "Pick a name first.";
+      error.textContent = t("account.name_missing");
       newName.focus();
       return;
     }
@@ -448,19 +452,19 @@ let signingIn: Promise<User> | null = null;
 
 // Browsers show no text of a site's own in their passkey prompt, so the page
 // says what it's for beside what was clicked.
-const promptHint = (purpose: string, near?: Element | null) => {
+const promptHint = (purpose: Purpose, near?: Element | null) => {
   if (!near) return null;
   const hint = document.createElement("p");
   hint.className = "account-hint";
   hint.setAttribute("role", "status");
-  hint.textContent = `Choose your passkey to ${purpose}. No passkey yet? Close the prompt and we'll make you one.`;
+  hint.textContent = t(`account.hint.${purpose}`);
   near.after(hint);
   return hint;
 };
 
 /** Resolves with the signed-in account, asking for a passkey if needed. */
 export const requireAccount = (
-  purpose = "sign in",
+  purpose: Purpose = "sign_in",
   near?: Element | null,
 ): Promise<User> => {
   if (state.user) return Promise.resolve(state.user);

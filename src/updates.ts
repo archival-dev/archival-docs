@@ -3,6 +3,7 @@
 
 import { setupCommentCounts, setupCommentThread } from "./comments";
 import { capturePointer, setupTimeline } from "./timeline";
+import { escapeHtml, t } from "./t";
 
 /**
  * Reveal "Read more" only on cards whose body is actually cut off. The markup
@@ -118,7 +119,7 @@ const setupVideoPlayers = () => {
         if (toggle) {
           toggle.setAttribute(
             "aria-label",
-            playing ? "Pause video" : "Play video",
+            playing ? t("media.pause") : t("media.play"),
           );
         }
       };
@@ -160,7 +161,10 @@ const setupVideoPlayers = () => {
       mute?.addEventListener("click", () => {
         video.muted = !video.muted;
         player.classList.toggle("is-muted", video.muted);
-        mute.setAttribute("aria-label", video.muted ? "Unmute" : "Mute");
+        mute.setAttribute(
+          "aria-label",
+          video.muted ? t("media.unmute") : t("media.mute"),
+        );
       });
     });
 };
@@ -176,7 +180,7 @@ const setupLightbox = () => {
   overlay.className = "update-lightbox";
   overlay.hidden = true;
   overlay.innerHTML = `
-    <button class="update-lightbox-close" type="button" aria-label="Close">×</button>
+    <button class="update-lightbox-close" type="button" aria-label="${escapeHtml(t("common.close"))}">×</button>
     <img class="update-lightbox-image" alt="">
   `;
   document.body.appendChild(overlay);

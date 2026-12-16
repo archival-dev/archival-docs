@@ -15,6 +15,7 @@ import {
   type User,
 } from "./account";
 import { track } from "./analytics";
+import { pageLocale, plural, t } from "./t";
 
 type Source = "local" | "fediverse" | "webmention";
 
@@ -46,11 +47,8 @@ interface Thread {
   comments: Comment[];
 }
 
-const SOURCE_LABEL: Record<Source, string> = {
-  local: "",
-  fediverse: "from the fediverse",
-  webmention: "from another site",
-};
+const sourceLabel = (source: Source) =>
+  source === "local" ? "" : t(`comments.source.${source}`);
 
 const initials = (name: string) =>
   name
@@ -74,15 +72,12 @@ const shortDate = (iso: string) => {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
   const sameYear = date.getFullYear() === new Date().getFullYear();
-  return date.toLocaleDateString(undefined, {
+  return date.toLocaleDateString(pageLocale, {
     month: "short",
     day: "numeric",
     year: sameYear ? undefined : "numeric",
   });
 };
-
-const plural = (count: number, noun: string) =>
-  `${count} ${noun}${count === 1 ? "" : "s"}`;
 
 const isHttp = (value: string | null): value is string =>
   !!value && /^https?:\/\//i.test(value);
@@ -186,7 +181,7 @@ export const setupCommentCounts = () => {
       targets.forEach((el) => {
         const count = counts[el.dataset.commentSlug ?? ""] ?? 0;
         if (!count) return;
-        el.textContent = plural(count, "comment");
+        el.textContent = plural("comments.count", count);
         el.hidden = false;
       });
     } catch {
@@ -250,10 +245,7 @@ export const setupCommentThread = () => {
     list
       .querySelectorAll<HTMLElement>("[data-comment-remove]")
       .forEach((button) => {
-        button.hidden = !canRemove(
-          Number(button.dataset.commentAuthor),
-          user,
-        );
+        button.hidden = !canRemove(Number(button.dataset.commentAuthor), user);
       });
   };
   account.onChange(renderYou);
@@ -271,7 +263,9 @@ export const setupCommentThread = () => {
   bodyField.addEventListener("input", growBody);
 
   const canRemove = (authorId: number | null, user: User | null) =>
-    !!user && authorId !== null && (user.role === "team" || user.id === authorId);
+    !!user &&
+    authorId !== null &&
+    (user.role === "team" || user.id === authorId);
 
   const renderAuthor = (comment: Comment) => {
     const { author } = comment;
@@ -298,7 +292,7 @@ export const setupCommentThread = () => {
     head.appendChild(avatar(comment.author));
     head.appendChild(renderAuthor(comment));
 
-    const label = SOURCE_LABEL[comment.source];
+    const label = sourceLabel(comment.source);
     if (label) {
       const source = document.createElement("span");
       source.className = "comment-source";
@@ -309,7 +303,7 @@ export const setupCommentThread = () => {
     const time = document.createElement(isHttp(comment.url) ? "a" : "time");
     time.className = "comment-date";
     time.textContent = shortDate(comment.createdAt);
-    time.title = new Date(comment.createdAt).toLocaleString();
+    time.title = new Date(comment.createdAt).toLocaleString(pageLocale);
     if (time instanceof HTMLAnchorElement) {
       time.href = comment.url!;
       time.rel = "nofollow noopener noreferrer";
@@ -337,7 +331,7 @@ export const setupCommentThread = () => {
       const reply = document.createElement("button");
       reply.type = "button";
       reply.className = "comment-reply";
-      reply.textContent = "Reply";
+      reply.textContent = t("comments.reply");
       reply.addEventListener("click", () =>
         startReply(comment.id, comment.author.name, item),
       );
@@ -349,7 +343,7 @@ export const setupCommentThread = () => {
       remove.className = "comment-remove";
       remove.dataset.commentRemove = "";
       remove.dataset.commentAuthor = String(comment.authorId);
-      remove.textContent = "Remove";
+      remove.textContent = t("comments.remove");
       remove.hidden = !canRemove(comment.authorId, account.user);
       remove.addEventListener("click", () => void removeComment(comment, item));
       actions.appendChild(remove);
@@ -370,7 +364,7 @@ export const setupCommentThread = () => {
   };
 
   const removeComment = async (comment: Comment, item: HTMLElement) => {
-    if (!window.confirm("Remove this comment?")) return;
+    if (!window.confirm(t("comments.remove_confirm"))) return;
     try {
       const { removed } = await asUser<{ removed: number }>("remove", {
         id: comment.id,
@@ -378,10 +372,10 @@ export const setupCommentThread = () => {
       if (form.parentElement === item || item.contains(form)) endReply();
       item.remove();
       setCount(Math.max(0, count - removed));
-      if (!list.children.length) status.textContent = "No comments yet. Go first.";
+      if (!list.children.length) status.textContent = t("comments.none");
     } catch (thrown) {
       error.textContent =
-        thrown instanceof Error ? thrown.message : "That didn't work.";
+        thrown instanceof Error ? thrown.message : t("comments.failed");
     }
   };
 
@@ -419,20 +413,24 @@ export const setupCommentThread = () => {
 
   const renderReactions = (thread: Thread) => {
     const parts = [
-      thread.reactions.likes && plural(thread.reactions.likes, "like"),
-      thread.reactions.boosts && plural(thread.reactions.boosts, "boost"),
-      thread.reactions.mentions && plural(thread.reactions.mentions, "mention"),
+      thread.reactions.likes &&
+        plural("comments.likes", thread.reactions.likes),
+      thread.reactions.boosts &&
+        plural("comments.boosts", thread.reactions.boosts),
+      thread.reactions.mentions &&
+        plural("comments.mentions", thread.reactions.mentions),
     ].filter((part): part is string => typeof part === "string");
     reactions.textContent = parts.join(" · ");
     reactions.hidden = !parts.length;
 
     if (thread.account) {
+      const [before, after = ""] = t("comments.fediverse").split("{handle}");
       fediverse.replaceChildren(
-        "Replies to ",
+        before,
         Object.assign(document.createElement("code"), {
           textContent: thread.account.handle,
         }),
-        " on Mastodon, Bluesky and the rest of the fediverse show up here too.",
+        after,
       );
       fediverse.hidden = false;
     }
@@ -446,9 +444,9 @@ export const setupCommentThread = () => {
       );
       setCount(thread.count);
       renderReactions(thread);
-      status.textContent = thread.count ? "" : "No comments yet. Go first.";
+      status.textContent = thread.count ? "" : t("comments.none");
     } catch {
-      status.textContent = "Couldn't load the comments. Reload to try again.";
+      status.textContent = t("comments.load_failed");
     }
   };
 
@@ -469,7 +467,7 @@ export const setupCommentThread = () => {
       track("update-comment-post");
     } catch (thrown) {
       const message =
-        thrown instanceof Error ? thrown.message : "That didn't post.";
+        thrown instanceof Error ? thrown.message : t("comments.post_failed");
       if (message !== "Not signed in.") error.textContent = message;
     } finally {
       post.disabled = false;
@@ -480,7 +478,7 @@ export const setupCommentThread = () => {
     e.preventDefault();
     error.textContent = "";
     if (!bodyField.value.trim()) {
-      error.textContent = "Write a comment first.";
+      error.textContent = t("comments.empty");
       return;
     }
     post.disabled = true;

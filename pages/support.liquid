@@ -3,32 +3,28 @@
   outside the app, even through nav or footer, so it links nowhere else here.
 {% endcomment %}
 {%
-  layout "theme" title: "Support"
+  layout "theme" title: t.support.title
   , area: "support"
-  , description: "Get help with the Archival app for iPhone, iPad and Mac."
+  , description: t.support.description
   , path: "support"
   , nofooter: true
 %}
 
 <div class="legal">
   <div class="container">
-    <h1>Support</h1>
+    <h1>{{ t.support.title }}</h1>
 
-    <p>Questions about the Archival app, or something not working the way you expect? Get in touch.</p>
+    <p>{{ t.support.intro }}</p>
 
-    <h2>Email</h2>
-    <p>
-      Write to <a class="underline" href="mailto:hi@archival.dev">hi@archival.dev</a>. Tell us which device you are on,
-      what you were doing, and what happened; a screenshot helps.
-    </p>
+    <h2>{{ t.support.email_title }}</h2>
+    {% capture email %}<a class="underline" href="mailto:hi@archival.dev">hi@archival.dev</a>{% endcapture %}
+    <p>{{ t.support.email_body }}</p>
 
-    <h2>Community</h2>
-    <p>
-      Ask other Archival users and the team on
-      <a class="underline" href="{{ objects.home.discord_url }}">Discord</a>.
-    </p>
+    <h2>{{ t.support.community_title }}</h2>
+    {% capture discord %}<a class="underline" href="{{ objects.home.discord_url }}">Discord</a>{% endcapture %}
+    <p>{{ t.support.community_body }}</p>
 
-    <h2>Mail</h2>
+    <h2>{{ t.support.mail_title }}</h2>
     <p>
       Fuck Billionaires, LLC<br>
       PO Box 221<br>

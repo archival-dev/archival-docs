@@ -23,10 +23,11 @@
   <div class="showcase-tile showcase-tile--full">
 {% endif %}
 {% if study.screenshot and study.screenshot.url != blank %}
+  {% assign name = study.site_name %}
   <img
     class="showcase-shot-image"
     src="{{ study.screenshot.url }}"
-    alt="Screenshot of {{ study.site_name | escape }}"
+    alt="{{ t.showcase.screenshot_alt | escape }}"
     loading="{% if eager %}eager{% elsif href %}lazy{% else %}eager{% endif %}"
   >
 {% else %}

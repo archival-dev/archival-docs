@@ -86,7 +86,7 @@
                   class="update-player-play"
                   type="button"
                   data-media-toggle
-                  aria-label="Play video"
+                  aria-label="{{ t.media.play | escape }}"
                 >
                   <svg
                     class="update-player-icon-play"
@@ -118,7 +118,7 @@
                     class="update-player-mute"
                     type="button"
                     data-media-mute
-                    aria-label="Mute"
+                    aria-label="{{ t.media.mute | escape }}"
                   >
                     <svg
                       class="update-player-icon-sound"
@@ -174,11 +174,12 @@
                   loading="lazy"
                   decoding="async"
                 >
+                {% assign name = media_alt %}
                 <button
                   class="update-player-expand"
                   type="button"
                   data-media-expand
-                  aria-label="View {{ media_alt | escape }} full size"
+                  aria-label="{{ t.media.view_full | escape }}"
                 >
                   <svg
                     width="16"
@@ -219,7 +220,7 @@
           class="update-media-step"
           type="button"
           data-media-prev
-          aria-label="Previous"
+          aria-label="{{ t.media.previous | escape }}"
         >
           ‹
         </button>
@@ -228,7 +229,7 @@
           class="update-media-step"
           type="button"
           data-media-next
-          aria-label="Next"
+          aria-label="{{ t.media.next | escape }}"
         >
           ›
         </button>

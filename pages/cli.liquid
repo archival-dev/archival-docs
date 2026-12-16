@@ -33,7 +33,7 @@
       </h1>
       {% assign num_options = cli.options | size %}
       {% if num_options > 0 %}
-        <h2 id="options" class="cli-subheader">Options</h2>
+        <h2 id="options" class="cli-subheader">{{ t.cli.options }}</h2>
         <div class="flex flex-wrap md:grid md:grid-cols-2 gap-4 cli-options">
           {% for option in cli.options %}
             <code class="flex items-center">{{ option.flags | escape }}</code>
@@ -43,7 +43,7 @@
       {% endif %}
       {% assign num_args = cli.arguments | size %}
       {% if num_args > 0 %}
-        <h2 id="arguments" class="cli-subheader">Arguments</h2>
+        <h2 id="arguments" class="cli-subheader">{{ t.cli.arguments }}</h2>
         <div class="flex flex-wrap md:grid md:grid-cols-2 gap-4 cli-arguments">
           {% for arg in cli.arguments %}
             <code class="flex items-center">{{ arg.arg | escape }}</code>

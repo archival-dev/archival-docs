@@ -1,0 +1,33 @@
+{% comment %}
+  Links to this page in each language, or to a language's homepage where it
+  has no copy of this page. Takes page_key. Absent while English is the only
+  language. The hreflang on each link is also what tells scripts/i18n.mjs to
+  leave its address alone.
+{% endcomment %}
+{%- assign locale_count = locales | size -%}
+{%- if locale_count > 1 %}
+  <nav class="language-switcher" aria-label="{{ t.site.languages | escape }}">
+    <ul>
+      {% for loc in locales %}
+        {% assign locale_home = loc.prefix | append: "/" %}
+        {% if loc.prefix == "" or loc.built.paths contains page_key %}
+          {% assign locale_page = loc.prefix | append: page_key %}
+        {% else %}
+          {% assign locale_page = locale_home %}
+        {% endif %}
+        <li>
+          <a
+            href="{{ locale_page }}"
+            hreflang="{{ loc.lang }}"
+            lang="{{ loc.lang }}"
+            {% if loc.code == t.locale %}
+              aria-current="true"
+            {% endif %}
+          >
+            {{- loc.name -}}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{%- endif -%}

@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en">
+{%- assign here = locales | where: "code", t.locale | first %}
+<html lang="{{ here.lang }}" dir="{{ here.dir }}">
   <head>
     {% comment %}
       A layout for paid landing pages: one job, no way off the page but the CTA,
@@ -20,17 +21,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    {% assign page_title = title | append: " | Archival" %}
+    {% assign section = t.site.sections.site %}
+    {% capture page_title %}{{ t.site.page_title }}{% endcapture %}
+    {% assign page_key = "/" | append: path %}
+    {% assign canonical_url = site_url | append: here.prefix | append: page_key %}
     <title>{{ page_title | escape }}</title>
     <meta name="description" content="{{ description | escape }}">
     <meta name="robots" content="noindex">
     {% comment %} No .html: the host redirects /foo.html to /foo. {% endcomment %}
-    <link rel="canonical" href="{{ site_url }}/{{ path }}" />
+    <link rel="canonical" href="{{ canonical_url }}" />
+    {%- include "alternates", page_key: page_key %}
 
     <meta property="og:title" content="{{ page_title | escape }}">
     <meta property="og:description" content="{{ description | escape }}">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ site_url }}/{{ path }}">
+    <meta property="og:url" content="{{ canonical_url }}">
     <meta property="og:image" content="{{ site_url }}/img/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1024" />
@@ -98,7 +103,7 @@
       <a
         class="lp-logo"
         href="/"
-        aria-label="Archival home"
+        aria-label="{{ t.landing.home_label | escape }}"
         data-rybbit-event="nav-logo"
         data-rybbit-prop-page="{{ path }}"
       >
@@ -123,13 +128,15 @@
     </main>
 
     <footer class="lp-footer">
+      {% assign year = 2026 %}
       <p>
-        &copy; 2026 Archival.
+        {{ t.landing.copyright }}
         <span aria-hidden="true">&middot;</span>
-        <a href="/privacy">Privacy</a>
+        <a href="/privacy">{{ t.footer.privacy }}</a>
         <span aria-hidden="true">&middot;</span>
-        <a href="/terms-of-service">Terms</a>
+        <a href="/terms-of-service">{{ t.landing.terms }}</a>
       </p>
+      {% include "language-switcher", page_key: page_key %}
     </footer>
   </body>
 </html>

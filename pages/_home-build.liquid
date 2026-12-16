@@ -14,7 +14,7 @@
   {% assign code_query = "?code=" | append: code_encoded %}
 {% endunless %}
 <div class="build-section">
-  <h2 class="build-heading">Build yours right now.</h2>
+  <h2 class="build-heading">{{ t.home.build_heading }}</h2>
 
   {% comment %}
     Not hidden: the mosaic reserves its height here, in the markup, so the
@@ -31,7 +31,7 @@
     href="https://editor.archival.dev/new{{ code_query }}"
     data-rybbit-event="hero-browse-templates"
   >
-    <span>Browse all templates</span>
+    <span>{{ t.home.browse_templates }}</span>
     <span class="browse-templates-arrow" aria-hidden="true">&rarr;</span>
   </a>
 

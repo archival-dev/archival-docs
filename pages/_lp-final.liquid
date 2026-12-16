@@ -2,7 +2,7 @@
   The closing section. Takes headline, line, cta_label and lp_page.
 {% endcomment %}
 <section class="lp-final">
-  <a class="lp-logo lp-final-logo" href="/" aria-label="Archival home">
+  <a class="lp-logo lp-final-logo" href="/" aria-label="{{ t.landing.home_label | escape }}">
     {% include "logo-svg-2" %}
   </a>
   <h2 class="hero-message lp-headline">{{ headline }}</h2>

@@ -42,36 +42,41 @@
 
 {% if has_av1 or has_fallback %}
   {% if shared.video_title == blank %}
-    <section class="lp-video" id="video" aria-label="Video">
+    <section class="lp-video" id="video" aria-label="{{ t.media.video | escape }}">
   {% else %}
     <section class="lp-video" id="video" aria-labelledby="video-title">
       <h2 class="section-title lp-section-title" id="video-title">{{ shared.video_title }}</h2>
   {% endif %}
-    <div class="lp-video-stage">
-      <div class="demo-video-frame lp-video-frame" data-lp-video-frame>
-        <video
-          class="demo-video-player"
-          data-lp-video
-          data-lp-page="{{ lp_page }}"
-          controls
-          playsinline
-          preload="none"
-          width="1920"
-          height="1080"
-          {% if has_poster %}
-            poster="{{ shared.video_poster_url }}"
-          {% endif %}
-        >
-          {% if has_av1 %}
-            <source src="{{ shared.video_url }}" type='video/mp4; codecs="av01.0.08M.08, mp4a.40.2"'>
-          {% endif %}
-          {% if has_fallback %}
-            <source src="{{ shared.video_fallback_url }}" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>
-          {% endif %}
-        </video>
-        <button class="lp-video-play" type="button" data-lp-video-play aria-label="Play video"></button>
-      </div>
+  <div class="lp-video-stage">
+    <div class="demo-video-frame lp-video-frame" data-lp-video-frame>
+      <video
+        class="demo-video-player"
+        data-lp-video
+        data-lp-page="{{ lp_page }}"
+        controls
+        playsinline
+        preload="none"
+        width="1920"
+        height="1080"
+        {% if has_poster %}
+          poster="{{ shared.video_poster_url }}"
+        {% endif %}
+      >
+        {% if has_av1 %}
+          <source src="{{ shared.video_url }}" type='video/mp4; codecs="av01.0.08M.08, mp4a.40.2"'>
+        {% endif %}
+        {% if has_fallback %}
+          <source src="{{ shared.video_fallback_url }}" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>
+        {% endif %}
+      </video>
+      <button
+        class="lp-video-play"
+        type="button"
+        data-lp-video-play
+        aria-label="{{ t.media.play | escape }}"
+      ></button>
     </div>
+  </div>
   </section>
 
   <script>

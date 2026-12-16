@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 
 import esbuild from "esbuild";
+import fs from "node:fs";
 import metaUrlPlugin from "@chialab/esbuild-plugin-meta-url";
+import { parse } from "smol-toml";
 
 const dev = process.argv.includes("--dev");
 const staging = process.argv.includes("--staging");
@@ -35,6 +37,10 @@ const TURNSTILE_SITE_KEY = dev
     ? "0x4AAAAAAEZffDvzgSX4xffU"
     : "0x4AAAAAAEZfb1ZNwVKPq0Eq";
 
+// The English strings the scripts show, read by src/t.ts. A page in another
+// language carries its own, written into it by scripts/i18n.mjs.
+const STRINGS = parse(fs.readFileSync("objects/t.toml", "utf8")).js ?? {};
+
 const ctx = await esbuild.context({
   entryPoints: {
     main: "src/index.ts",
@@ -55,6 +61,7 @@ const ctx = await esbuild.context({
     TURNSTILE_SITE_KEY: `"${TURNSTILE_SITE_KEY}"`,
     COMMENTS_URL: `"${COMMENTS_URL}"`,
     OFFICE_HOURS_URL: `"${OFFICE_HOURS_URL}"`,
+    STRINGS: JSON.stringify(STRINGS),
   },
   format: "esm",
   target: "es2022",

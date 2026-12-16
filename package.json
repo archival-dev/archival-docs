@@ -7,17 +7,21 @@
     "esbuild": "^0.17.18",
     "npm-run-all": "^4.1.5",
     "postcss-import": "^16.1.0",
+    "smol-toml": "^1.9.1",
     "tailwindcss": "^3.4.4"
   },
   "scripts": {
-    "build": "npm run build:schemas && npm run build:agent && npm run build:js && npm run tailwind",
+    "build": "npm run build:schemas && npm run build:agent && npm run build:js && npm run tailwind && npm run build:i18n",
     "dev": "npm-run-all -l --parallel \"watch:*\"",
     "watch:site": "archival run",
     "watch:js": "./build.mjs --dev",
     "watch:css": "npm run tailwind -- --watch",
+    "watch:i18n": "./scripts/i18n.mjs --watch",
     "build:schemas": "./scripts/fetch-schemas.mjs",
     "build:site": "archival build",
     "build:js": "./build.mjs",
+    "build:i18n": "./scripts/i18n.mjs",
+    "build:pseudo": "./scripts/i18n.mjs --pseudo",
     "tailwind": "npx tailwindcss -i ./style/main.css -o ./dist/style/main.css",
     "test": "echo \"Error: no test specified\" && exit 1",
     "build:agent": "./scripts/fetch-agent-skill.mjs"

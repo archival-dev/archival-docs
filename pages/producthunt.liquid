@@ -33,10 +33,8 @@
   <section class="ph-offer" aria-labelledby="ph-offer-title">
     <h2 class="ph-offer-title" id="ph-offer-title">{{ ph.discount_headline }}</h2>
     <div class="ph-offer-body">{{ ph.discount_body }}</div>
-    <p class="ph-offer-code">
-      Applied for you when you start building from this page. Code
-      <code>{{ ph.code }}</code>
-    </p>
+    {% capture promo_code %}<code>{{ ph.code }}</code>{% endcapture %}
+    <p class="ph-offer-code">{{ t.producthunt.code_note }}</p>
   </section>
   {% include "home-build", code: ph.code %}
 {% else %}

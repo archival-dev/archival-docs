@@ -13,8 +13,8 @@
 
 <div id="header" class="payments-hero w-full flex flex-col justify-center items-center gap-6 pt-44 relative">
   <h1 class="hero-message" data-tilt-hero>
-    <span class="hero-line-1">websites that</span>
-    <span class="hero-line-2">take payments</span>
+    <span class="hero-line-1">{{ t.payments.hero_line_1 }}</span>
+    <span class="hero-line-2">{{ t.payments.hero_line_2 }}</span>
   </h1>
   <p class="sw-tagline">{{ payments.tagline }}</p>
   {% include "payments-cta", placement: "top" %}
@@ -45,6 +45,9 @@
   --cx/--cy is a percentage of its frame.
 {% endcomment %}
 
+{% assign pay = t.payments %}
+{% assign mock_plan = objects.pricing.tiers | where: "slug", "pro" | first %}
+{% assign account = "Acme Studio" %}
 <div class="product-page payments-page" id="how-it-works">
   {% for section in payments.sections %}
     <section
@@ -59,8 +62,7 @@
       <div class="product-frame-wrap" data-tilt>
         {% if section.key == "connect" %}
           <p class="sr-only">
-            The Payments row in a site's overview in Archival, connected to a payment account, beside the provider's
-            screen asking to approve what Archival may do in that account.
+            {{ pay.connect.summary }}
           </p>
           <div class="product-frame product-frame--pay product-frame--pay-connect">
             <div class="product-frame-glow" aria-hidden="true"></div>
@@ -68,37 +70,40 @@
             <div class="pay-card pf-glass" aria-hidden="true">
               <div class="pf-settings-row">
                 <span class="pf-settings-site"><i class="pf-dot ok"></i>acme.com</span>
-                <span class="pf-settings-live">Live</span>
+                <span class="pf-settings-live">{{ pay.connect.live }}</span>
               </div>
               <div class="pf-settings-row">
-                <span class="pf-settings-label">Plan</span>
-                <span class="pf-settings-value">Pro &middot; $15/mo</span>
+                <span class="pf-settings-label">{{ pay.connect.plan }}</span>
+                <span class="pf-settings-value">
+                  {{- mock_plan.name }} &middot; {{ mock_plan.price -}}
+                  {{- mock_plan.term -}}
+                </span>
               </div>
               <hr class="pay-rule">
               <div class="pay-panel" data-callout-target="1">
-                <div class="pay-title">Payments</div>
+                <div class="pay-title">{{ pay.connect.title }}</div>
                 <p class="pay-small">
-                  Sell from this site through your own payment account. Buyers pay you directly, and Archival takes no
-                  fee.
+                  {{ pay.connect.intro }}
                 </p>
               </div>
               <div class="pay-well pay-connected" data-callout-target="3">
-                <i class="pf-dot ok"></i>Connected to <span class="pay-strong">Acme Studio</span>
+                {%- capture account_name %}<span class="pay-strong">{{ account }}</span>{% endcapture -%}
+                <i class="pf-dot ok"></i>{{ pay.connect.connected_to }}
               </div>
-              <span class="pay-btn" data-callout-target="3">Disconnect</span>
+              <span class="pay-btn" data-callout-target="3">{{ pay.connect.disconnect }}</span>
             </div>
 
             <div class="pay-card pf-glass" data-callout-target="2" aria-hidden="true">
-              <div class="pay-title">Approve access</div>
+              <div class="pay-title">{{ pay.connect.approve_title }}</div>
               <div class="pay-h">Archival Payments</div>
-              <p class="pay-small">will be able to:</p>
+              <p class="pay-small">{{ pay.connect.able }}</p>
               <div class="pay-well pay-permissions">
-                <span>Create checkouts</span>
-                <span>Read checkouts</span>
-                <span>Read products</span>
-                <span>Read prices</span>
+                <span>{{ pay.connect.create_checkouts }}</span>
+                <span>{{ pay.connect.read_checkouts }}</span>
+                <span>{{ pay.connect.read_products }}</span>
+                <span>{{ pay.connect.read_prices }}</span>
               </div>
-              <span class="pay-violet pay-push">Approve</span>
+              <span class="pay-violet pay-push">{{ pay.connect.approve }}</span>
             </div>
 
             <button
@@ -133,37 +138,39 @@
           <ol class="callout-legend">
             <li class="callout-item" data-callout="1" id="pay1-1" style="--i:1;">
               <b>1</b>
-              Open Payments in your site's settings and choose your provider.
+              {{ pay.connect.step_1 }}
             </li>
             <li class="callout-item" data-callout="2" id="pay1-2" style="--i:2;">
               <b>2</b>
-              Approve what Archival may do in your account.
+              {{ pay.connect.step_2 }}
             </li>
             <li class="callout-item" data-callout="3" id="pay1-3" style="--i:3;">
               <b>3</b>
-              The connection belongs to that one site. Disconnect at any time.
+              {{ pay.connect.step_3 }}
             </li>
           </ol>
         {% elsif section.key == "catalog" %}
           <p class="sr-only">
-            Three products and their prices in a payment account's catalog, and the same three products with the same
-            prices on a shop page of an Archival site, each with an Add to cart button.
+            {{ pay.catalog.summary }}
           </p>
           <div class="product-frame product-frame--pay product-frame--pay-catalog">
             <div class="product-frame-glow" aria-hidden="true"></div>
 
             <div class="pay-card pf-glass" data-callout-target="1" aria-hidden="true">
-              <div class="pay-title">Your catalog</div>
+              <div class="pay-title">{{ pay.catalog.title }}</div>
               <div class="pay-well pay-row">
-                <span><i class="pf-dot ok"></i>Linen tote</span><span class="pay-price">$48.00</span>
+                <span><i class="pf-dot ok"></i>{{ pay.catalog.tote }}</span
+                ><span class="pay-price">{{ pay.catalog.tote_price }}</span>
               </div>
               <div class="pay-well pay-row">
-                <span><i class="pf-dot ok"></i>Ceramic mug</span><span class="pay-price">$24.00</span>
+                <span><i class="pf-dot ok"></i>{{ pay.catalog.mug }}</span
+                ><span class="pay-price">{{ pay.catalog.mug_price }}</span>
               </div>
               <div class="pay-well pay-row">
-                <span><i class="pf-dot ok"></i>A3 print</span><span class="pay-price">$60.00</span>
+                <span><i class="pf-dot ok"></i>{{ pay.catalog.print }}</span
+                ><span class="pay-price">{{ pay.catalog.print_price }}</span>
               </div>
-              <p class="pay-small pay-push">Managed at your payment provider.</p>
+              <p class="pay-small pay-push">{{ pay.catalog.managed }}</p>
             </div>
 
             <div class="pay-browser" data-callout-target="2" aria-hidden="true">
@@ -173,25 +180,25 @@
                   <span class="pay-wlogo"></span>
                   <span class="pay-wlinks"><span></span><span></span><span></span></span>
                 </div>
-                <div class="pay-h">Shop</div>
+                <div class="pay-h">{{ pay.catalog.shop }}</div>
                 <div class="pay-shop" data-callout-target="3">
                   <div class="pay-product">
                     <div class="pay-art pay-art--a"></div>
-                    <span class="pay-product-name">Linen tote</span>
-                    <span class="pay-small pay-price">$48.00</span>
-                    <span class="pay-cta pay-cta--small">Add to cart</span>
+                    <span class="pay-product-name">{{ pay.catalog.tote }}</span>
+                    <span class="pay-small pay-price">{{ pay.catalog.tote_price }}</span>
+                    <span class="pay-cta pay-cta--small">{{ pay.catalog.add_to_cart }}</span>
                   </div>
                   <div class="pay-product">
                     <div class="pay-art pay-art--b"></div>
-                    <span class="pay-product-name">Ceramic mug</span>
-                    <span class="pay-small pay-price">$24.00</span>
-                    <span class="pay-cta pay-cta--small">Add to cart</span>
+                    <span class="pay-product-name">{{ pay.catalog.mug }}</span>
+                    <span class="pay-small pay-price">{{ pay.catalog.mug_price }}</span>
+                    <span class="pay-cta pay-cta--small">{{ pay.catalog.add_to_cart }}</span>
                   </div>
                   <div class="pay-product">
                     <div class="pay-art pay-art--c"></div>
-                    <span class="pay-product-name">A3 print</span>
-                    <span class="pay-small pay-price">$60.00</span>
-                    <span class="pay-cta pay-cta--small">Add to cart</span>
+                    <span class="pay-product-name">{{ pay.catalog.print }}</span>
+                    <span class="pay-small pay-price">{{ pay.catalog.print_price }}</span>
+                    <span class="pay-cta pay-cta--small">{{ pay.catalog.add_to_cart }}</span>
                   </div>
                 </div>
               </div>
@@ -237,21 +244,20 @@
           <ol class="callout-legend">
             <li class="callout-item" data-callout="1" id="pay2-1" style="--i:1;">
               <b>1</b>
-              Products and prices live in your payment account.
+              {{ pay.catalog.step_1 }}
             </li>
             <li class="callout-item" data-callout="2" id="pay2-2" style="--i:2;">
               <b>2</b>
-              Your site reads them to show what is for sale.
+              {{ pay.catalog.step_2 }}
             </li>
             <li class="callout-item" data-callout="3" id="pay2-3" style="--i:3;">
               <b>3</b>
-              Change a price there and your site picks it up.
+              {{ pay.catalog.step_3 }}
             </li>
           </ol>
         {% elsif section.key == "checkout" %}
           <p class="sr-only">
-            A cart page on an Archival site with two items and a Checkout button, leading to the provider's hosted
-            checkout, where the buyer pays the site's owner and is returned to the site's thanks page.
+            {{ pay.checkout.summary }}
           </p>
           <div class="product-frame product-frame--pay product-frame--pay-checkout">
             <div class="product-frame-glow" aria-hidden="true"></div>
@@ -263,28 +269,39 @@
                   <span class="pay-wlogo"></span>
                   <span class="pay-wlinks"><span></span><span></span><span></span></span>
                 </div>
-                <div class="pay-h">Your cart</div>
-                <div class="pay-row"><span>Linen tote &times; 1</span><span class="pay-price">$48.00</span></div>
-                <div class="pay-row"><span>Ceramic mug &times; 1</span><span class="pay-price">$24.00</span></div>
+                <div class="pay-h">{{ pay.checkout.cart }}</div>
+                <div class="pay-row">
+                  <span>{{ pay.catalog.tote }} &times; 1</span
+                  ><span class="pay-price">{{ pay.catalog.tote_price }}</span>
+                </div>
+                <div class="pay-row">
+                  <span>{{ pay.catalog.mug }} &times; 1</span><span class="pay-price">{{ pay.catalog.mug_price }}</span>
+                </div>
                 <hr class="pay-rule">
-                <div class="pay-row pay-strong"><span>Total</span><span class="pay-price">$72.00</span></div>
-                <span class="pay-cta pay-push" data-callout-target="1">Checkout</span>
+                <div class="pay-row pay-strong">
+                  <span>{{ pay.checkout.total }}</span><span class="pay-price">{{ pay.checkout.total_price }}</span>
+                </div>
+                <span class="pay-cta pay-push" data-callout-target="1">{{ pay.checkout.checkout }}</span>
               </div>
             </div>
 
             <div class="pay-card pf-glass" aria-hidden="true">
               <div class="pay-checkout" data-callout-target="2">
-                <div class="pay-title">Hosted checkout</div>
+                <div class="pay-title">{{ pay.checkout.hosted }}</div>
                 <div>
-                  <p class="pay-small">Pay Acme Studio</p>
-                  <div class="pay-total pay-price">$72.00</div>
+                  <p class="pay-small">
+                    {% assign account_name = account -%}
+                    {{- pay.checkout.pay_account }}
+                  </p>
+                  <div class="pay-total pay-price">{{ pay.checkout.total_price }}</div>
                 </div>
-                <div class="pay-well pay-small">Email</div>
-                <div class="pay-well pay-small">Card information</div>
-                <span class="pay-violet">Pay</span>
+                <div class="pay-well pay-small">{{ pay.checkout.email }}</div>
+                <div class="pay-well pay-small">{{ pay.checkout.card }}</div>
+                <span class="pay-violet">{{ pay.checkout.pay }}</span>
               </div>
               <div class="pay-well pay-returned pay-push" data-callout-target="3">
-                <i class="pf-dot ok"></i>Paid &middot; back to acme.com/thanks
+                {%- assign return_url = "acme.com/thanks" -%}
+                <i class="pf-dot ok"></i>{{ pay.checkout.paid }}
               </div>
             </div>
 
@@ -322,15 +339,15 @@
           <ol class="callout-legend">
             <li class="callout-item" data-callout="1" id="pay3-1" style="--i:1;">
               <b>1</b>
-              A buyer checks out on your site.
+              {{ pay.checkout.step_1 }}
             </li>
             <li class="callout-item" data-callout="2" id="pay3-2" style="--i:2;">
               <b>2</b>
-              They pay on your provider's hosted page, in your own account.
+              {{ pay.checkout.step_2 }}
             </li>
             <li class="callout-item" data-callout="3" id="pay3-3" style="--i:3;">
               <b>3</b>
-              They return to your site, which confirms the order as paid.
+              {{ pay.checkout.step_3 }}
             </li>
           </ol>
         {% endif %}

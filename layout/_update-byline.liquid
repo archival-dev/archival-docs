@@ -35,7 +35,7 @@
         <span class="update-byline-sep" aria-hidden="true">·</span>
       {%- endunless -%}
       <time datetime="{{ update.publish_date | date: '%Y-%m-%d' }}">
-        {{- update.publish_date | date: "%B %-d, %Y" -}}
+        {%- render "date", date: update.publish_date, style: "long" -%}
       </time>
     </span>
   </div>

@@ -1,81 +1,43 @@
 {%- assign latest_update = objects.update | sort: "publish_date" | reverse | first -%}
 {%- assign latest_study = objects.showcase | sort: "publish_date" | reverse | first -%}
+{%- assign locale_count = locales | size -%}
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>{{ site_url }}/</loc>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>{{ site_url }}/pricing</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>{{ site_url }}/manifesto</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>{{ site_url }}/social-web</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>{{ site_url }}/payments</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>{{ site_url }}/office-hours</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>{{ site_url }}/updates</loc>
-    <lastmod>{{ latest_update.publish_date | date: "%Y-%m-%d" }}</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>{{ site_url }}/showcase</loc>
-    <lastmod>{{ latest_study.publish_date | date: "%Y-%m-%d" }}</lastmod>
-    <priority>0.7</priority>
-  </url>
-  {% for study in objects.showcase %}
-    <url>
-      <loc>{{ site_url }}/{{ study.path }}</loc>
-      <lastmod>{{ study.publish_date | date: "%Y-%m-%d" }}</lastmod>
-      <priority>0.5</priority>
-    </url>
-  {% endfor %}
-  {% for update in objects.update %}
-    <url>
-      <loc>{{ site_url }}/{{ update.path }}</loc>
-      <lastmod>{{ update.publish_date | date: "%Y-%m-%d" }}</lastmod>
-      <priority>0.5</priority>
-    </url>
-  {% endfor %}
-  {% for doc in objects.docs %}
-    <url>
-      <loc>{{ site_url }}/{{ doc.path }}</loc>
-      <priority>0.6</priority>
-    </url>
-  {% endfor %}
-  {% for command in objects.cli %}
-    <url>
-      <loc>{{ site_url }}/{{ command.path }}</loc>
-      <priority>0.5</priority>
-    </url>
-  {% endfor %}
-  <url>
-    <loc>{{ site_url }}/support</loc>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>{{ site_url }}/privacy</loc>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>{{ site_url }}/terms-of-service</loc>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>{{ site_url }}/eula</loc>
-    <priority>0.2</priority>
-  </url>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  {% if locale_count > 1 %}
+    xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  {% endif %}
+>
+  {%- render "sitemap-url", key: "/", priority: "1.0" -%}
+  {%- render "sitemap-url", key: "/pricing", priority: "0.9" -%}
+  {%- render "sitemap-url", key: "/manifesto", priority: "0.8" -%}
+  {%- render "sitemap-url", key: "/social-web", priority: "0.8" -%}
+  {%- render "sitemap-url", key: "/payments", priority: "0.8" -%}
+  {%- render "sitemap-url", key: "/office-hours", priority: "0.7" -%}
+  {%- assign lastmod = latest_update.publish_date | date: "%Y-%m-%d" -%}
+  {%- render "sitemap-url", key: "/updates", priority: "0.7", lastmod: lastmod -%}
+  {%- assign lastmod = latest_study.publish_date | date: "%Y-%m-%d" -%}
+  {%- render "sitemap-url", key: "/showcase", priority: "0.7", lastmod: lastmod -%}
+  {%- for study in objects.showcase -%}
+    {%- assign key = "/" | append: study.path -%}
+    {%- assign lastmod = study.publish_date | date: "%Y-%m-%d" -%}
+    {%- render "sitemap-url", key: key, priority: "0.5", lastmod: lastmod -%}
+  {%- endfor -%}
+  {%- for update in objects.update -%}
+    {%- assign key = "/" | append: update.path -%}
+    {%- assign lastmod = update.publish_date | date: "%Y-%m-%d" -%}
+    {%- render "sitemap-url", key: key, priority: "0.5", lastmod: lastmod -%}
+  {%- endfor -%}
+  {%- for doc in objects.docs -%}
+    {%- assign key = "/" | append: doc.path -%}
+    {%- render "sitemap-url", key: key, priority: "0.6" -%}
+  {%- endfor -%}
+  {%- for command in objects.cli -%}
+    {%- assign key = "/" | append: command.path -%}
+    {%- render "sitemap-url", key: key, priority: "0.5" -%}
+  {%- endfor -%}
+  {%- render "sitemap-url", key: "/support", priority: "0.2" -%}
+  {%- render "sitemap-url", key: "/privacy", priority: "0.2" -%}
+  {%- render "sitemap-url", key: "/terms-of-service", priority: "0.2" -%}
+  {%- render "sitemap-url", key: "/eula", priority: "0.2" %}
 </urlset>

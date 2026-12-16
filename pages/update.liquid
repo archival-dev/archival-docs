@@ -11,7 +11,7 @@
 
 <div class="updates-page updates-page--detail">
   <article class="update-detail">
-    <a class="update-back" href="/updates" data-rybbit-event="update-back">← All updates</a>
+    <a class="update-back" href="/updates" data-rybbit-event="update-back">{{ t.updates.back }}</a>
 
     {% render "update-byline", update: update %}
 
@@ -28,12 +28,15 @@
     </div>
 
     <section class="update-comments" id="comments" data-comments data-comments-slug="{{ update_slug }}">
-      <h2 class="comments-title">Comments<span class="comments-count" data-comments-total></span></h2>
+      <h2 class="comments-title">
+        {{ t.comments.title -}}
+        <span class="comments-count" data-comments-total></span>
+      </h2>
       <p class="comments-reactions" data-comments-reactions hidden></p>
-      <p class="comments-prompt">Add your thoughts</p>
+      <p class="comments-prompt">{{ t.comments.prompt }}</p>
       <p class="comments-fediverse" data-comments-fediverse hidden></p>
 
-      <p class="comments-status" data-comments-status role="status" aria-live="polite">Loading comments…</p>
+      <p class="comments-status" data-comments-status role="status" aria-live="polite">{{ t.comments.loading }}</p>
 
       <ol class="comments-list" data-comments-list></ol>
 
@@ -42,28 +45,27 @@
           <span class="comment-avatar comment-avatar--you is-empty" data-comment-you aria-hidden="true">?</span>
           <p class="account-note" data-account-note hidden>
             <span class="account-name" data-account-name></span>
-            <button type="button" class="account-link" data-account-rename>Change name</button>
-            <button type="button" class="account-link" data-account-signout>Sign out</button>
+            <button type="button" class="account-link" data-account-rename>{{ t.comments.change_name }}</button>
+            <button type="button" class="account-link" data-account-signout>{{ t.comments.sign_out }}</button>
           </p>
-          <p class="account-note" data-account-signed-out>
-            Comment with a passkey. No password or email.
-          </p>
+          <p class="account-note" data-account-signed-out>{{ t.comments.signed_out }}</p>
         </div>
 
         <p class="comment-replying" data-comment-reply-to hidden>
-          Replying to <span data-comment-reply-name></span>
-          <button type="button" class="comment-reply-cancel" data-comment-reply-cancel>Cancel</button>
+          {% capture name %}<span data-comment-reply-name></span>{% endcapture %}
+          {{ t.comments.replying_to }}
+          <button type="button" class="comment-reply-cancel" data-comment-reply-cancel>{{ t.comments.cancel }}</button>
         </p>
 
         <div class="comment-form-send">
-          <label class="sr-only" for="comment-body">Leave a comment</label>
+          <label class="sr-only" for="comment-body">{{ t.comments.placeholder }}</label>
           <textarea
             class="comment-input"
             id="comment-body"
             data-comment-body
             rows="1"
             maxlength="2000"
-            placeholder="Leave a comment"
+            placeholder="{{ t.comments.placeholder | escape }}"
             required
           ></textarea>
           <button
@@ -71,7 +73,7 @@
             type="submit"
             data-comment-post
           >
-            Post
+            {{ t.comments.post }}
           </button>
         </div>
 
@@ -79,7 +81,7 @@
       </form>
 
       <noscript>
-        <p class="comments-status">Comments need JavaScript and a browser with passkeys.</p>
+        <p class="comments-status">{{ t.comments.noscript }}</p>
       </noscript>
     </section>
 
@@ -107,7 +109,7 @@
     <div class="update-pager">
       {% if have_newer %}
         <a href="/{{ newer.path }}" class="update-pager-link" data-rybbit-event="update-newer">
-          <span class="update-pager-dir">← Newer</span>
+          <span class="update-pager-dir">{{ t.updates.newer }}</span>
           <span class="update-pager-title">{{ newer.title }}</span>
         </a>
       {% else %}
@@ -119,7 +121,7 @@
           class="update-pager-link update-pager-link--end"
           data-rybbit-event="update-older"
         >
-          <span class="update-pager-dir">Older →</span>
+          <span class="update-pager-dir">{{ t.updates.older }}</span>
           <span class="update-pager-title">{{ older.title }}</span>
         </a>
       {% endif %}
