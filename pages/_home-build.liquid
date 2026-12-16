@@ -1,17 +1,12 @@
 {% comment %}
   "Build yours right now": the template mosaic, the browse link and the build
-  row. Shared by the home page and /producthunt. Both args are optional:
-  code, a Stripe promotion code added to the editor links written here, and
-  hide_build_with_claude, passed on to build-cta.
+  row. Shared by the home page and /producthunt. Optional arg: code, a Stripe
+  promotion code added to the editor links written here.
 {% endcomment %}
-{% comment %} Bare truthy checks first: comparing an arg that was never passed errors. {% endcomment %}
+{% comment %} A bare truthy check first: comparing an arg that was never passed errors. {% endcomment %}
 {% assign build_code = "" %}
 {% if code %}
   {% assign build_code = code %}
-{% endif %}
-{% assign build_hide_claude = false %}
-{% if hide_build_with_claude %}
-  {% assign build_hide_claude = true %}
 {% endif %}
 {% assign code_query = "" %}
 {% unless build_code == blank %}
@@ -42,5 +37,5 @@
 
   <div class="build-divider" aria-hidden="true"></div>
 
-  {% include "build-cta", code: build_code, hide_build_with_claude: build_hide_claude %}
+  {% include "build-cta", code: build_code %}
 </div>

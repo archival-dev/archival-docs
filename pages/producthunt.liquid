@@ -25,11 +25,6 @@
   {% assign code_encoded = ph.code | url_encode %}
 {% endunless %}
 
-{% assign hide_claude = true %}
-{% if ph.show_build_with_claude %}
-  {% assign hide_claude = false %}
-{% endif %}
-
 {% include "home-hero", badge: ph.badge_text %}
 
 {% include "lp-video", lp_page: "producthunt", video_source: ph %}
@@ -43,9 +38,9 @@
       <code>{{ ph.code }}</code>
     </p>
   </section>
-  {% include "home-build", code: ph.code, hide_build_with_claude: hide_claude %}
+  {% include "home-build", code: ph.code %}
 {% else %}
-  {% include "home-build", hide_build_with_claude: hide_claude %}
+  {% include "home-build" %}
 {% endif %}
 
 {% include "home-benefits", heading: ph.benefits_heading %}

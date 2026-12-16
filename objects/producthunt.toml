@@ -7,7 +7,6 @@ discount_body = "Your first month of Archival is free. Build your site, publish 
 benefits_heading = "Archival is"
 closing_title = "Build a site as unique as you are."
 cta_label = "Start building"
-show_build_with_claude = false
 video_title = ""
 video_url = "https://uploads.archival.dev/archival-template-uploads/a48284b98f4173701967ab5539a1cecc37793c51c2c33a4ef5a203f9e9651fc5/archival-promo-av1.mp4"
 video_fallback_url = "https://uploads.archival.dev/archival-template-uploads/760d620a016eea64c5d01dac28e2f7b8c599a3536a053ad9fa30dcafb9566ba0/archival-promo-h264.mp4"
