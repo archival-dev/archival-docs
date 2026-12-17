@@ -20,6 +20,14 @@
   Each event is sent once per page view: video_play on the first play,
   video_50 at the halfway mark and video_complete within half a second of the
   end, since the last timeupdate can land just short of duration.
+
+  Optionally takes playlist too, a list of two or more items with title and
+  the same three URL fields; video_source is then its first. A row of their
+  posters under the player picks which one plays, and each runs on into the
+  next when it ends; the last stops. The row stays hidden until the script
+  runs, since without it the buttons could not switch anything. With a
+  playlist, the events are sent once per video and carry its title as
+  "video".
 {% endcomment %}
 {% comment %} Bare truthy check: comparing an arg that was never passed errors. {% endcomment %}
 {% if video_source %}
@@ -40,12 +48,21 @@
   {% assign has_poster = true %}
 {% endunless %}
 
+{% comment %}
+  A playlist's items carry a title for their thumbnail and no video_title, so
+  with one the section takes no heading.
+{% endcomment %}
+{% assign heading = "" %}
+{% unless playlist %}
+  {% assign heading = shared.video_title %}
+{% endunless %}
+
 {% if has_av1 or has_fallback %}
-  {% if shared.video_title == blank %}
+  {% if heading == blank %}
     <section class="lp-video" id="video" aria-label="{{ t.media.video | escape }}">
   {% else %}
     <section class="lp-video" id="video" aria-labelledby="video-title">
-      <h2 class="section-title lp-section-title" id="video-title">{{ shared.video_title }}</h2>
+      <h2 class="section-title lp-section-title" id="video-title">{{ heading }}</h2>
   {% endif %}
   <div class="lp-video-stage">
     <div class="demo-video-frame lp-video-frame" data-lp-video-frame>
@@ -77,6 +94,31 @@
       ></button>
     </div>
   </div>
+  {% if playlist and playlist.size > 1 %}
+    <ul class="lp-playlist" data-lp-playlist aria-label="{{ t.media.videos | escape }}" hidden>
+      {% for item in playlist %}
+        <li>
+          <button
+            type="button"
+            class="lp-playlist-item"
+            data-lp-playlist-item
+            data-title="{{ item.title | escape }}"
+            data-av1="{{ item.video_url }}"
+            data-fallback="{{ item.video_fallback_url }}"
+            data-poster="{{ item.video_poster_url }}"
+            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+          >
+            <span class="lp-playlist-thumb">
+              {% unless item.video_poster_url == blank %}
+                <img src="{{ item.video_poster_url }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+              {% endunless %}
+            </span>
+            <span class="lp-playlist-title">{{ item.title }}</span>
+          </button>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
   </section>
 
   <script>
@@ -87,10 +129,56 @@
       var button = frame.querySelector('[data-lp-video-play]');
       var props = { page: video.dataset.lpPage };
       var sent = {};
+      var items = Array.prototype.slice.call(document.querySelectorAll('[data-lp-playlist-item]'));
+      var current = 0;
       function send(name) {
-        if (sent[name]) return;
-        sent[name] = true;
+        var key = current + ':' + name;
+        if (sent[key]) return;
+        sent[key] = true;
         if (window.rybbit) window.rybbit.event(name, props);
+      }
+
+      // Swaps the player onto a playlist item, writing its sources the way the
+      // markup does (AV1 first, each typed so a browser can skip it), and
+      // plays it when asked to.
+      var TYPES = {
+        av1: 'video/mp4; codecs="av01.0.08M.08, mp4a.40.2"',
+        fallback: 'video/mp4; codecs="avc1.640028, mp4a.40.2"',
+      };
+      function select(index, autoplay) {
+        var item = items[index];
+        current = index;
+        items.forEach(function (other, i) {
+          other.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+        });
+        Array.prototype.forEach.call(video.querySelectorAll('source'), function (source) {
+          source.remove();
+        });
+        ['av1', 'fallback'].forEach(function (kind) {
+          if (!item.dataset[kind]) return;
+          var source = document.createElement('source');
+          source.src = item.dataset[kind];
+          source.type = TYPES[kind];
+          video.appendChild(source);
+        });
+        if (item.dataset.poster) video.poster = item.dataset.poster;
+        else video.removeAttribute('poster');
+        video.setAttribute('aria-label', item.dataset.title);
+        props.video = item.dataset.title;
+        video.load();
+        if (autoplay) video.play();
+      }
+
+      if (items.length > 1) {
+        props.video = items[0].dataset.title;
+        video.setAttribute('aria-label', items[0].dataset.title);
+        document.querySelector('[data-lp-playlist]').hidden = false;
+        items.forEach(function (item, index) {
+          item.addEventListener('click', function () {
+            if (index !== current) select(index, true);
+            else if (video.paused) video.play();
+          });
+        });
       }
 
       video.controls = false;
@@ -113,6 +201,10 @@
         frame.classList.remove('is-playing');
       });
       video.addEventListener('ended', function () {
+        if (current < items.length - 1) {
+          select(current + 1, true);
+          return;
+        }
         frame.classList.remove('is-playing');
       });
       video.addEventListener('timeupdate', function () {

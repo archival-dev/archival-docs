@@ -84,68 +84,6 @@
   }
 }
 
-/* The page's one loud element. The ring is the hero gradient's four colors,
-   drawn as a 1px border by a padded gradient behind a black fill, and held
-   still: the headline above it already moves. */
-.ph-offer {
-  position: relative;
-  width: calc(100% - 4rem);
-  max-width: 40rem;
-  margin: 4rem auto 0;
-  padding: 2rem 2.5rem;
-  border: 1px solid transparent;
-  border-radius: 1rem;
-  background:
-    linear-gradient(var(--color-main-bg), var(--color-main-bg)) padding-box,
-    linear-gradient(120deg, #ef476f, #ffd166, #06d6a0, #118ab2) border-box;
-  text-align: center;
-}
-
-.ph-offer-title {
-  margin: 0;
-  font-family: "Build", system-ui, sans-serif;
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.1;
-  font-feature-settings: "ss01" on;
-  color: var(--color-typography-primary);
-}
-
-.ph-offer-body {
-  margin-top: 0.75rem;
-  font-size: var(--typo-body-size-large);
-  line-height: 1.5;
-  color: var(--color-typography-primary);
-}
-
-.ph-offer-body p {
-  margin: 0;
-}
-
-.ph-offer-code {
-  margin: 1rem 0 0;
-  font-size: var(--typo-body-size);
-  line-height: 1.5;
-  color: var(--color-typography-secondary);
-}
-
-.ph-offer-code code {
-  display: inline-block;
-  margin-left: 0.25rem;
-  padding: 0.1rem 0.5rem;
-  border-radius: 0.375rem;
-  box-shadow: 0 0 0 1px var(--color-transparent-border);
-  font-family: ff-nuvo-mono-web-pro, ui-monospace, monospace;
-  color: var(--color-typography-primary);
-}
-
-/* The build section sits closer under the offer than under the video, since
-   the offer is what the mosaic's links carry. Scoped to this page by the
-   adjacency, so the home page's margin is untouched. */
-.ph-offer + .build-section {
-  margin-top: 3rem;
-}
-
 .ph-closing {
   text-wrap: balance;
   display: flex;
@@ -182,17 +120,6 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 640px) {
-  .ph-offer {
-    width: calc(100% - 2rem);
-    padding: 1.5rem 1.25rem;
-  }
-
-  .ph-offer-title {
-    font-size: 1.5rem;
-  }
-}
-
 /* The launch video sits right under the masthead with no heading of its own,
    so it gets less of the 7rem gap the trade pages leave above their titled
    video. Only this page puts the player directly after #header. */
@@ -226,9 +153,411 @@
 }
 
 /* More air under the video than the home page's 4rem: the video's glow spills
-   into the gap and makes it read tighter than it is. With a code set, the
-   offer block sits between the two and keeps its own spacing. The player's
-   inline script follows its section, hence the script step. */
+   into the gap and makes it read tighter than it is. The player's inline
+   script follows its section, hence the script step. */
 .lp-video + script + .build-section {
   margin-top: 6.5rem;
+}
+
+/* The closing section's three ways in. Building is the one loud block, ringed
+   in the welcome badge's turning rainbow; Discord and office hours flank it
+   in plain outlines, so the eye lands in the middle first. */
+.ph-ways {
+  display: grid;
+  /* The build block holds at 23rem, a little under that on narrower screens,
+     and the two beside it share the rest equally. */
+  grid-template-columns: 1fr min(23rem, 36.5%) 1fr;
+  grid-template-areas: "discord build office-hours";
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  /* As wide as the benefit cards above (main.css .benefit-grid--compact:
+     1200px less its 2rem padding each side), so the two rows line up. */
+  max-width: 71rem;
+  /* Clear of the heading above once the build block's raised edge is
+     counted: it reaches 1.5rem above the row. */
+  margin-top: 2rem;
+  text-wrap: pretty;
+}
+
+.ph-way {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  padding: 2.5rem 2rem;
+  border: 1px solid var(--color-transparent-border);
+  border-radius: 1rem;
+}
+
+.ph-way--discord {
+  grid-area: discord;
+}
+
+.ph-way--office-hours {
+  grid-area: office-hours;
+}
+
+/* Taller than its neighbors by its padding, and centered against them, so it
+   stands proud of the row on both edges. */
+.ph-way--build {
+  grid-area: build;
+  justify-content: center;
+  height: auto;
+  min-height: calc(100% + 3rem);
+  padding: 3rem 2rem;
+  /* The badge's ring at the top of the page: same colors, width and turn. */
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--color-main-bg), var(--color-main-bg)) padding-box,
+    conic-gradient(
+        from var(--rainbow-angle),
+        #ff3cc0,
+        #ff8a00,
+        #ffd400,
+        #3cff8c,
+        #00d4ff,
+        #8a3cff,
+        #ff3cc0
+      )
+      border-box;
+  animation: rainbow-spin 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-way--build {
+    animation: none;
+  }
+}
+
+.ph-way-icon {
+  flex: none;
+  height: 2.5rem;
+  width: auto;
+}
+
+.ph-way-title {
+  margin: 0;
+  font-family: "Build", system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-feature-settings: "ss01" on;
+  color: var(--color-typography-primary);
+}
+
+.ph-way-body {
+  max-width: 22rem;
+  margin: 0;
+  font-size: var(--typo-body-size);
+  line-height: 1.5;
+  color: var(--color-typography-secondary);
+}
+
+/* The offer box's heading size over the same large body text, so the build
+   block reads a step up from its neighbors. */
+.ph-way--build .ph-way-title {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.ph-way--build .ph-way-body {
+  font-size: var(--typo-body-size-large);
+  color: var(--color-typography-primary);
+}
+
+/* Pushed to the bottom so the two side links line up whatever the copy's
+   length. */
+.ph-way-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 1px var(--color-transparent-border);
+  color: var(--color-typography-primary);
+  font-weight: var(--typo-body-weight);
+  line-height: 1.2;
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+.ph-way-link:hover,
+.ph-way-link:focus-visible {
+  box-shadow: 0 0 0 1px var(--color-typography-primary);
+}
+
+.ph-way-link:focus-visible {
+  outline: 2px solid var(--color-typography-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .ph-ways {
+    grid-template-columns: 1fr;
+    grid-template-areas: "build" "discord" "office-hours";
+    max-width: 28rem;
+    margin-top: 0;
+    gap: 1rem;
+  }
+
+  .ph-way--build {
+    min-height: 0;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .ph-way {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .ph-way--build .ph-way-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* The discount, docked: the welcome badge in miniature, in the corner once the
+   badge itself has scrolled away. The pill wears the badge's ring and lettering
+   so it reads as the same message following along, and opens upward into a
+   plain card with the details. */
+.ph-dock {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+  max-width: calc(100vw - 3rem);
+  opacity: 0;
+  transform: translateY(1rem);
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+/* Its display would otherwise outrank the hidden attribute, which keeps it out
+   of the page until its script runs. */
+.ph-dock[hidden] {
+  display: none;
+}
+
+.ph-dock.is-docked {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ph-dock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1.125rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(#000, #000) padding-box,
+    conic-gradient(
+        from var(--rainbow-angle),
+        #ff3cc0,
+        #ff8a00,
+        #ffd400,
+        #3cff8c,
+        #00d4ff,
+        #8a3cff,
+        #ff3cc0
+      )
+      border-box;
+  animation: rainbow-spin 5s linear infinite;
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.6);
+  font-size: var(--typo-body-size);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.ph-dock-pill:focus-visible {
+  outline: 2px solid var(--color-typography-primary);
+  outline-offset: 3px;
+}
+
+.ph-dock-check {
+  flex: none;
+  color: #3cff8c;
+}
+
+.ph-offer-card {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: var(--color-main-bg);
+  box-shadow:
+    0 0 0 1px var(--color-transparent-border),
+    0 1rem 3rem rgba(0, 0, 0, 0.7);
+}
+
+.ph-offer-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 0.5rem;
+  color: var(--color-typography-secondary);
+  cursor: pointer;
+}
+
+.ph-offer-close:hover,
+.ph-offer-close:focus-visible {
+  color: var(--color-typography-primary);
+}
+
+.ph-offer-close:focus-visible {
+  outline: 2px solid var(--color-typography-primary);
+  outline-offset: -2px;
+}
+
+.ph-offer-title {
+  margin: 0 2.5rem 0 0;
+  font-family: "Build", system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-feature-settings: "ss01" on;
+  color: var(--color-typography-primary);
+}
+
+.ph-offer-body {
+  margin-top: 0.5rem;
+  font-size: var(--typo-body-size);
+  line-height: 1.5;
+  color: var(--color-typography-primary);
+}
+
+.ph-offer-body p {
+  margin: 0;
+}
+
+.ph-offer-code {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-typography-secondary);
+}
+
+.ph-offer-code code {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.375rem;
+  box-shadow: 0 0 0 1px var(--color-transparent-border);
+  font-family: ff-nuvo-mono-web-pro, ui-monospace, monospace;
+  color: var(--color-typography-primary);
+}
+
+.ph-dock-panel {
+  width: 21rem;
+  max-width: 100%;
+}
+
+/* The same details, opened from the welcome badge at the top: centered over
+   the site's usual modal backdrop (main.css's .modal-backdrop), a size up,
+   and with a way into the editor. The dialog element is only the backdrop's
+   frame; the card inside is what shows, so a click on the dialog itself is a
+   click outside the card. */
+.ph-offer-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-typography-primary);
+  overflow: visible;
+}
+
+.ph-offer-dialog::backdrop {
+  backdrop-filter: grayscale(1) blur(4px);
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.ph-offer-dialog .ph-offer-card {
+  padding: 2rem;
+}
+
+.ph-offer-dialog .ph-offer-title {
+  font-size: 1.5rem;
+}
+
+.ph-offer-dialog .ph-offer-body {
+  margin-top: 0.75rem;
+  font-size: var(--typo-body-size-large);
+}
+
+.ph-offer-cta {
+  margin-top: 1.5rem;
+}
+
+.ph-offer-dialog[open] {
+  animation: ph-offer-in 0.2s ease-out;
+}
+
+@keyframes ph-offer-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+}
+
+/* The welcome badge, when it opens the dialog. */
+button.hero-badge {
+  cursor: pointer;
+}
+
+button.hero-badge:focus-visible {
+  outline: 2px solid var(--color-typography-primary);
+  outline-offset: 3px;
+}
+
+/* On a phone the pill centers at the foot of the screen, and the card opens
+   above it at nearly full width. */
+@media (max-width: 640px) {
+  .ph-dock {
+    right: 1rem;
+    left: 1rem;
+    bottom: 1rem;
+    align-items: center;
+    max-width: none;
+  }
+
+  .ph-dock-panel {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-offer-dialog[open] {
+    animation: none;
+  }
+
+  .ph-dock,
+  .ph-dock.is-docked {
+    transform: none;
+    transition: none;
+  }
+
+  .ph-dock-pill {
+    animation: none;
+  }
 }

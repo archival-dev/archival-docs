@@ -1,9 +1,22 @@
 {% comment %}
   The home page's hero. Takes an optional badge, a short line shown above the
-  headline (the Product Hunt page's welcome). The home page passes none.
+  headline (the Product Hunt page's welcome). The home page passes none. With
+  badge_dialog, the id of a dialog on the page, the badge is a button that
+  opens it; the page's own script does the opening.
 {% endcomment %}
 <div id="header" class="w-full flex flex-col justify-center items-center gap-6 pt-44 relative">
-  {% if badge %}
+  {% if badge and badge_dialog %}
+    <button
+      type="button"
+      class="hero-badge"
+      data-hero-badge
+      aria-haspopup="dialog"
+      aria-controls="{{ badge_dialog }}"
+      data-rybbit-event="hero-badge"
+    >
+      <span class="hero-badge-text">{{ badge }}</span>
+    </button>
+  {% elsif badge %}
     <p class="hero-badge">
       <span class="hero-badge-text">{{ badge }}</span>
     </p>

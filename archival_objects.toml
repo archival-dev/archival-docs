@@ -271,10 +271,27 @@ badge_text = "string"
 code = "string"
 discount_headline = "string"
 discount_body = "markdown"
+# The docked pill's words, shown once the welcome badge scrolls away.
+dock_label = "string"
 benefits_heading = "string"
 closing_title = "string"
 cta_label = "string"
-video_title = "string"
+# The closing section's three blocks: Discord on the left, the build block in
+# the middle (whose button is cta_label), office hours on the right.
+build_title = "string"
+build_note = "string"
+discord_title = "string"
+discord_body = "string"
+discord_label = "string"
+office_hours_title = "string"
+office_hours_body = "string"
+office_hours_label = "string"
+
+# The launch videos, in order. The first plays under the hero; with two or
+# more, a row of thumbnails under the player picks between them, and each one
+# runs on into the next when it ends.
+[producthunt.videos]
+title = "string"
 video_url = "string"
 video_fallback_url = "string"
 video_poster_url = "string"
