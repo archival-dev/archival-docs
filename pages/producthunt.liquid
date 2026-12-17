@@ -9,13 +9,14 @@
 
 {% comment %}
   The Product Hunt launch page: the home page without the product tour or the
-  manifesto, plus a welcome badge, the launch video and a discount. Its words
+  manifesto, plus a welcome badge, the launch video and a discount that docks
+  in the corner once the badge scrolls away. Its words
   come from the producthunt object.
 
   The Stripe promotion code in ph.code is written onto the editor links in this
   markup, for visitors without JS, and /scripts/promo-code.js adds it to every
   editor link as it is followed, which covers the mosaic tiles and the links
-  other scripts repoint after load. An empty code hides the discount block and
+  other scripts repoint after load. An empty code hides the docked discount and
   adds nothing.
 {% endcomment %}
 
@@ -25,17 +26,15 @@
   {% assign code_encoded = ph.code | url_encode %}
 {% endunless %}
 
-{% include "home-hero", badge: ph.badge_text %}
+{% if has_code %}
+  {% include "home-hero", badge: ph.badge_text, badge_dialog: "ph-offer-dialog" %}
+{% else %}
+  {% include "home-hero", badge: ph.badge_text %}
+{% endif %}
 
-{% include "lp-video", lp_page: "producthunt", video_source: ph %}
+{% include "lp-video", lp_page: "producthunt", video_source: ph.videos.first, playlist: ph.videos %}
 
 {% if has_code %}
-  <section class="ph-offer" aria-labelledby="ph-offer-title">
-    <h2 class="ph-offer-title" id="ph-offer-title">{{ ph.discount_headline }}</h2>
-    <div class="ph-offer-body">{{ ph.discount_body }}</div>
-    {% capture promo_code %}<code>{{ ph.code }}</code>{% endcapture %}
-    <p class="ph-offer-code">{{ t.producthunt.code_note }}</p>
-  </section>
   {% include "home-build", code: ph.code %}
 {% else %}
   {% include "home-build" %}
@@ -45,17 +44,145 @@
 
 <section class="ph-closing" aria-labelledby="ph-closing-title">
   <h2 class="build-heading" id="ph-closing-title">{{ ph.closing_title }}</h2>
-  <a
-    class="ph-closing-cta"
-    href="https://editor.archival.dev/new{% if has_code %}?code={{ code_encoded }}{% endif %}"
-    data-rybbit-event="ph-closing-cta"
-  >
-    {{- ph.cta_label -}}
-  </a>
+
+  {% comment %}
+    Three ways in. Building is first in the markup, so it leads when the blocks
+    stack on a phone and for screen readers; on wider screens the grid puts it
+    in the middle, between Discord and office hours.
+  {% endcomment %}
+  <div class="ph-ways">
+    <div class="ph-way ph-way--build">
+      <h3 class="ph-way-title">{{ ph.build_title }}</h3>
+      <p class="ph-way-body">{{ ph.build_note }}</p>
+      <a
+        class="ph-closing-cta"
+        href="https://editor.archival.dev/new{% if has_code %}?code={{ code_encoded }}{% endif %}"
+        data-rybbit-event="ph-closing-cta"
+      >
+        {{- ph.cta_label -}}
+      </a>
+    </div>
+
+    <div class="ph-way ph-way--discord">
+      <svg class="ph-way-icon" width="48" height="36" viewBox="0 0 100 75" aria-hidden="true">
+        <defs>
+          <linearGradient id="ph-way-discord-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ef476f" />
+            <stop offset="35%" stop-color="#ffd166" />
+            <stop offset="70%" stop-color="#06d6a0" />
+            <stop offset="100%" stop-color="#118ab2" />
+          </linearGradient>
+        </defs>
+        <path
+          fill="url(#ph-way-discord-fill)"
+          d="M84.7095 6.28112C78.1394 3.30454 71.2034 1.19285 64.0788 0C63.1038 1.72469 62.2217 3.49916 61.436 5.31599C53.8469 4.18432 46.1292 4.18432 38.54 5.31599C37.754 3.49935 36.8718 1.7249 35.8973 0C28.768 1.20292 21.8275 3.31962 15.2508 6.29669C2.19435 25.4125 -1.34505 44.0535 0.424652 62.4298C8.07084 68.0202 16.6291 72.2718 25.7274 74.9998C27.7761 72.2732 29.5889 69.3805 31.1466 66.3526C28.188 65.2591 25.3323 63.91 22.6127 62.3209C23.3285 61.8072 24.0285 61.2779 24.7049 60.7642C32.6182 64.4468 41.2552 66.3562 49.9998 66.3562C58.7445 66.3562 67.3814 64.4468 75.2947 60.7642C75.979 61.3168 76.679 61.8461 77.3869 62.3209C74.6621 63.9125 71.8012 65.2643 68.8373 66.3604C70.3931 69.3869 72.206 72.2771 74.2565 74.9998C83.3626 72.2828 91.9274 68.0332 99.575 62.4376C101.651 41.1269 96.0277 22.6572 84.7095 6.28112ZM33.3882 51.1285C28.4567 51.1285 24.3824 46.6998 24.3824 41.2515C24.3824 35.8032 28.3151 31.3355 33.3725 31.3355C38.4299 31.3355 42.4727 35.8032 42.3862 41.2515C42.2997 46.6998 38.4142 51.1285 33.3882 51.1285ZM66.6114 51.1285C61.672 51.1285 57.6135 46.6998 57.6135 41.2515C57.6135 35.8032 61.5461 31.3355 66.6114 31.3355C71.6767 31.3355 75.688 35.8032 75.6015 41.2515C75.515 46.6998 71.6373 51.1285 66.6114 51.1285Z"
+        />
+      </svg>
+      <h3 class="ph-way-title">{{ ph.discord_title }}</h3>
+      <p class="ph-way-body">{{ ph.discord_body }}</p>
+      <a
+        class="ph-way-link"
+        href="{{ objects.home.discord_url }}"
+        rel="noopener"
+        data-rybbit-event="ph-closing-discord"
+      >
+        {{- ph.discord_label -}}
+      </a>
+    </div>
+
+    <div class="ph-way ph-way--office-hours">
+      <svg class="ph-way-icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="ph-way-oh-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ef476f" />
+            <stop offset="35%" stop-color="#ffd166" />
+            <stop offset="70%" stop-color="#06d6a0" />
+            <stop offset="100%" stop-color="#118ab2" />
+          </linearGradient>
+        </defs>
+        {% comment %} A calendar page with one day filled in. {% endcomment %}
+        <path
+          fill="url(#ph-way-oh-fill)"
+          fill-rule="evenodd"
+          d="M12 0a2 2 0 0 1 2 2v2h12V2a2 2 0 1 1 4 0v2h3a7 7 0 0 1 7 7v22a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V11a7 7 0 0 1 7-7h3V2a2 2 0 0 1 2-2ZM4 16v17a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3V16H4Zm20 6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4Z"
+        />
+      </svg>
+      <h3 class="ph-way-title">{{ ph.office_hours_title }}</h3>
+      <p class="ph-way-body">{{ ph.office_hours_body }}</p>
+      <a class="ph-way-link" href="/office-hours" data-rybbit-event="ph-closing-office-hours">
+        {{- ph.office_hours_label -}}
+      </a>
+    </div>
+  </div>
 </section>
 
 {% include "home-effects" %}
 
 {% if has_code %}
+  {% comment %}
+    The discount's details, said in two places. Clicking the welcome badge at
+    the top opens them in a dialog, with a button into the editor. Once the
+    badge scrolls out of view, a small copy of it docks in the corner and opens
+    them in a card above it, and stays there until the badge is back on
+    screen. Without script the dock stays hidden and the
+    badge opens nothing; the badge has already said the offer.
+  {% endcomment %}
+  {% capture promo_code %}<code>{{ ph.code }}</code>{% endcapture %}
+  {% capture offer_details %}
+    <div class="ph-offer-body">{{ ph.discount_body }}</div>
+    <p class="ph-offer-code">{{ t.producthunt.code_note }}</p>
+  {% endcapture %}
+  {% capture close_icon %}
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+      <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  {% endcapture %}
+
+  <dialog class="ph-offer-dialog" id="ph-offer-dialog" aria-labelledby="ph-offer-dialog-title" data-ph-offer-dialog>
+    <div class="ph-offer-card">
+      <form method="dialog">
+        <button class="ph-offer-close" aria-label="{{ t.producthunt.dock_close | escape }}">{{ close_icon }}</button>
+      </form>
+      <h2 class="ph-offer-title" id="ph-offer-dialog-title">{{ ph.discount_headline }}</h2>
+      {{ offer_details }}
+      <a
+        class="ph-closing-cta ph-offer-cta"
+        href="https://editor.archival.dev/new?code={{ code_encoded }}"
+        data-rybbit-event="ph-offer-dialog-cta"
+      >
+        {{- ph.cta_label -}}
+      </a>
+    </div>
+  </dialog>
+
+  <aside class="ph-dock" data-ph-dock hidden aria-label="{{ ph.discount_headline | escape }}">
+    <div class="ph-offer-card ph-dock-panel" id="ph-dock-panel" data-ph-dock-panel hidden>
+      <button
+        type="button"
+        class="ph-offer-close"
+        data-ph-dock-close
+        aria-label="{{ t.producthunt.dock_close | escape }}"
+      >
+        {{- close_icon -}}
+      </button>
+      <h2 class="ph-offer-title">{{ ph.discount_headline }}</h2>
+      {{ offer_details }}
+    </div>
+    <button
+      type="button"
+      class="ph-dock-pill"
+      data-ph-dock-toggle
+      aria-expanded="false"
+      aria-controls="ph-dock-panel"
+      data-rybbit-event="ph-dock-toggle"
+    >
+      <svg class="ph-dock-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+        <path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="hero-badge-text">{{ ph.dock_label }}</span>
+    </button>
+  </aside>
+
   <script type="module" src="/scripts/promo-code.js" data-code="{{ ph.code }}"></script>
+  <script type="module" src="/scripts/producthunt-offer.js"></script>
 {% endif %}

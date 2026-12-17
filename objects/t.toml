@@ -355,6 +355,7 @@ step_5 = "Webmention: receive with an empty section, send by mapping a post type
 
 [producthunt]
 code_note = "Applied for you when you start building from this page. Code {{ promo_code }}"
+dock_close = "Hide the discount details"
 
 # The App Store support page. It may link to nothing sold outside the app.
 [support]
@@ -378,6 +379,8 @@ plan = "What do you want to work on?"
 
 [media]
 video = "Video"
+# The row of thumbnails under a player with more than one video.
+videos = "Videos"
 play = "Play video"
 mute = "Mute"
 view_full = "View {{ name }} full size"

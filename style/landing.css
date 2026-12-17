@@ -360,6 +360,104 @@
   }
 }
 
+/* A player's playlist: a row of posters under it, the one playing ringed in
+   white and the others dimmed until hovered. It clears the stage's glow,
+   which spreads 1.5rem past the frame. */
+.lp-playlist {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-playlist[hidden] {
+  display: none;
+}
+
+.lp-playlist-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  width: 12rem;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lp-playlist-thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 1px var(--color-transparent-border);
+  opacity: 0.6;
+  transition:
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.lp-playlist-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lp-playlist-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-typography-secondary);
+  transition: color 0.2s ease;
+}
+
+.lp-playlist-item:hover .lp-playlist-thumb {
+  opacity: 1;
+}
+
+.lp-playlist-item[aria-pressed="true"] .lp-playlist-thumb {
+  opacity: 1;
+  box-shadow:
+    0 0 0 2px var(--color-main-bg),
+    0 0 0 4px var(--color-typography-primary);
+}
+
+.lp-playlist-item[aria-pressed="true"] .lp-playlist-title {
+  color: var(--color-typography-primary);
+}
+
+.lp-playlist-item:focus-visible {
+  outline: none;
+}
+
+.lp-playlist-item:focus-visible .lp-playlist-thumb {
+  opacity: 1;
+  box-shadow:
+    0 0 0 2px var(--color-main-bg),
+    0 0 0 4px var(--color-secondary-interactive);
+}
+
+/* Two to a row on a phone, sharing the width. */
+@media (max-width: 640px) {
+  .lp-playlist {
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .lp-playlist li {
+    flex: 1 1 0;
+    max-width: 12rem;
+  }
+
+  .lp-playlist-item {
+    width: 100%;
+  }
+}
+
 /* The comparison table's outline on these pages (.lp-table under
    .lp-compare--card): one hairline, no double ring. */
 .lp-body .lp-video-frame {
@@ -830,7 +928,9 @@
   }
 
   .lp-video-frame.is-enhanced::after,
-  .lp-video-frame.is-enhanced .lp-video-play {
+  .lp-video-frame.is-enhanced .lp-video-play,
+  .lp-playlist-thumb,
+  .lp-playlist-title {
     transition: none;
   }
 

@@ -50,6 +50,7 @@ const ctx = await esbuild.context({
     showcase: "src/showcase.ts",
     "office-hours": "src/office-hours.ts",
     "promo-code": "src/promo-code.ts",
+    "producthunt-offer": "src/producthunt-offer.ts",
   },
   bundle: true,
   outdir: "dist/scripts",
