@@ -70,21 +70,29 @@
     <link rel="stylesheet" href="/style/main.css">
 
     <script>
-      // Carry the ad click and every utm_* tag to the editor on the link itself.
-      // Read from this page's URL only and written nowhere else.
+      // Carry the ad click, every utm_* tag and an affiliate's ?via= to the
+      // editor on the link itself. Read from this page's URL only and written
+      // nowhere else. via also rides on links to this site, where
+      // src/affiliate-link.ts picks it up; its format is the editor's.
       document.addEventListener('DOMContentLoaded', function () {
         var clickIds = ['gclid', 'gbraid', 'wbraid'];
         var here = new URLSearchParams(location.search);
         var carried = Array.from(here.keys()).filter(function (key, i, all) {
           return all.indexOf(key) === i && here.get(key) && (clickIds.indexOf(key) !== -1 || key.indexOf('utm_') === 0);
         });
-        if (!carried.length) return;
+        var via = (here.get('via') || '').toLowerCase();
+        if (via.length > 200 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(via)) via = '';
+        if (!carried.length && !via) return;
         document.querySelectorAll('a[href]').forEach(function (link) {
-          if (link.hostname !== 'editor.archival.dev') return;
           var url = new URL(link.href);
-          carried.forEach(function (key) {
-            url.searchParams.set(key, here.get(key));
-          });
+          if (link.hostname === 'editor.archival.dev') {
+            carried.forEach(function (key) {
+              url.searchParams.set(key, here.get(key));
+            });
+          } else if (link.origin !== location.origin || url.pathname === location.pathname) {
+            return;
+          }
+          if (via) url.searchParams.set('via', via);
           link.href = url.toString();
         });
       });

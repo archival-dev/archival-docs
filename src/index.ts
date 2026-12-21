@@ -1,4 +1,5 @@
 import "./ad-click";
+import "./affiliate-link";
 import { track } from "./analytics";
 
 window.addEventListener("load", () => {
