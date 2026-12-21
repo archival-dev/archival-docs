@@ -1,16 +1,26 @@
 order = 9
 title = ""
-site_name = "3D Printable Bowling Stuff"
-site_url = "https://bowling.jesseditson.com"
+site_name = "3D Pro Shop"
+site_url = "https://3dpro.shop"
 built_by = ""
 publish_date = 2026-11-24T00:00:00.0
 author = ""
 summary = ""
-body = ""
+body = """
+I'm a bowler, so I make all kinds of weird accessories for bowling. Over the years, I ended up with 2 things I use every week and that often are commented on by the bowlers around me; a neat branded case for my IT thumbs and accessories, and a ball cup that clips onto my bag, which is cheap to produce and durable so I can make lots of custom ones.
+
+However the process to customize them is tedious and my prototypes are rarely perfect, so any when I give them as gifts, it inevitably ends in a lot of labor for me.
+
+So I rebuilt all my models using OpenSCAD, which I had done a little open source work on to get running smoothly in WASM/browser contexts, so I had a clear path to web-based CAD. This was a very productive way to parameterize the designs and allow for some nice automatic customization and printing optimizations, and to let me edit models on my iPad while traveling.
+
+I made a bunch of parts this way, but the real promise for me of 3D printing is that you could fully delegate a design's customization to code, while maintaining structural and form decisions and constraints to allow folks with no CAD experience to generate slicer-ready parts that were unique every time.
+
+When we shipped payments in archival, it seemed like a perfect opportunity to test the archival systems with a commerce site, and to finally fulfill the dream of a web-based model customizer at the same time.
+"""
 pinned = false
 
 [screenshot]
 display_type = "image"
-filename = "bowling.jpg"
-sha = "5b4d620521f5959571b1ed6feaa0a58808dffcd0459865b410ceef8888ced2ae"
-mime = "image/jpeg"
+filename = "Screenshot 2026-12-21 at 2.33.33 PM.png"
+sha = "46734ebb5e834d499a0cd25a8c474ae55696f697950f482fd23e4e069b5ab6dd"
+mime = "image/png"
