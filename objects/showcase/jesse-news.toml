@@ -4,9 +4,15 @@ site_name = "jesse.news"
 site_url = "https://jesse.news"
 built_by = ""
 publish_date = 2026-11-09T00:00:00.0
-author = ""
+author = "jesse"
 summary = ""
-body = ""
+body = """
+jesse.news is a social site for my personal posts, which cross-posts to email, bluesky, and mastodon.
+
+I post personal updates and thoughts there, and the site is open source so folks can use it as an example of how to interact with the social web:
+
+https://github.com/jesseditson/jesse.news
+"""
 pinned = false
 
 [screenshot]
