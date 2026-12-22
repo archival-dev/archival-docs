@@ -6,7 +6,9 @@ built_by = ""
 publish_date = 2026-11-09T00:00:00.0
 author = ""
 summary = ""
-body = ""
+body = """
+Much Ado is a local catering company and pop-up restaurant. They needed a site to provide canonical upcoming events, handle inbound catering requests, and serve as a source of information for potential clients and communicate their strong brand. Archival was a great fit, as we make it easy to keep a busy schedule up to date, provide subscribe links, and email addresses for professional communication.
+"""
 pinned = false
 
 [screenshot]

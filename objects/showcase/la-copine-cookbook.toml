@@ -6,7 +6,9 @@ built_by = ""
 publish_date = 2026-11-09T00:00:00.0
 author = ""
 summary = ""
-body = ""
+body = """
+One of the most beloved restaurants in the High Desert published their cookbook in 2025 - Archival hosts their cookbook site, which allowed them to keep their ever-changing TV and book tour schedule up to date, and is a beautiful, totally unique site built around the book and restaurant's special aesthetic.
+"""
 pinned = false
 
 [screenshot]
