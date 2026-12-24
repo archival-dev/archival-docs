@@ -4,73 +4,8 @@
 
 {% include "home-hero" %}
 
-{% comment %}
-  Demo video. Falls back to the poster as a plain still when no video has been
-  attached yet, so the slot holds its place under the hero and the layout stays
-  put when the real video lands in the same frame.
-  The still deliberately carries no play affordance: a play button that does
-  nothing is worse than no button. Attaching a video to home.videos (editor or
-  objects/home.toml) promotes it to a real player. With neither a video nor a
-  poster, the whole section is absent.
-{% endcomment %}
-
-{% comment %}
-  TEMPORARY, while Jesse finishes the video: the poster placeholder stays hidden.
-  Flip this to true to bring it back before the video itself is ready. Attaching a
-  real video turns the section on regardless of this flag.
-{% endcomment %}
-{% assign show_poster_placeholder = false %}
-
-{% assign demo = home.videos | first %}
-{% assign demo_file = demo.video.filename %}
-{% assign has_demo = false %}
-{% unless demo_file == blank %}
-  {% assign has_demo = true %}
-{% endunless %}
-{% if show_poster_placeholder %}
-  {% unless demo.poster == blank %}
-    {% assign has_demo = true %}
-  {% endunless %}
-{% endif %}
-
-{% if has_demo %}
-  <section class="demo-video">
-    <div class="demo-video-frame">
-      {% if demo_file == blank %}
-        <img
-          class="demo-video-player demo-video-still"
-          src="{{ demo.poster }}"
-          alt="{{ t.home.demo_alt | escape }}"
-          decoding="async"
-        >
-      {% else %}
-        <video
-          class="demo-video-player"
-          {% if demo.poster %}
-            poster="{{ demo.poster }}"
-          {% endif %}
-          controls
-          playsinline
-          preload="metadata"
-        >
-          <source
-            src="{{ demo.video.url }}"
-            name="{{ demo.video.filename }}"
-            type="{{ demo.video.mime }}"
-          >
-        </video>
-      {% endif %}
-    </div>
-    {% comment %}
-      The caption rides with the real video only: "in less than 10 minutes"
-      alongside a still that cannot play is a promise the page can't keep.
-    {% endcomment %}
-    {% unless demo_file == blank %}
-      {% if demo.title %}
-        <p class="demo-video-caption">{{ demo.title }}</p>
-      {% endif %}
-    {% endunless %}
-  </section>
+{% if home.videos.size > 0 %}
+  {% include "lp-video", lp_page: "home", video_source: home.videos.first, playlist: home.videos %}
 {% endif %}
 
 {% comment %} Build Section {% endcomment %}

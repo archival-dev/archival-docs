@@ -48,7 +48,6 @@ none = "No docs matched."
 [home]
 hero_line_1 = "websites for"
 hero_line_2 = "everyone"
-demo_alt = "A site built with Archival"
 build_heading = "Build yours right now."
 browse_templates = "Browse all templates"
 read_manifesto = "Read the Manifesto"

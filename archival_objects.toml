@@ -19,10 +19,12 @@ discord_url = "string"
 title = "string"
 content = "markdown"
 
+# The videos under the hero, which work like producthunt.videos.
 [home.videos]
 title = "string"
-video = "video"
-poster = "string"
+video_url = "string"
+video_fallback_url = "string"
+video_poster_url = "string"
 
 [pricing]
 title_line_1 = "string"

@@ -298,12 +298,37 @@
    straight down it. Orange, the CTA color, sat too close to the red and yellow
    of the worse verdicts beside it. */
 
-/* The frame and player are the homepage demo video's (main.css). */
+/* The frame and player are .demo-video-frame and .demo-video-player (main.css). */
 .lp-video {
   width: 100%;
   max-width: 64rem;
   margin: 0 auto;
   padding: 7rem 1rem 0;
+}
+
+/* On the home page and /producthunt the video sits right under the masthead
+   with no heading of its own, so it gets less of the 7rem gap the trade pages
+   leave above their titled video. */
+#header + .lp-video {
+  padding-top: 4rem;
+}
+
+@media (max-width: 640px) {
+  #header + .lp-video {
+    padding-top: 2.5rem;
+  }
+}
+
+/* More air under the video than .build-section's own 4rem: the video's glow spills
+   into the gap and makes it read tighter than it is. The player's inline
+   script follows its section, hence the script step. */
+.lp-video + script + .build-section {
+  margin-top: 6.5rem;
+}
+
+/* The glow reaches past the edges of a narrow screen. */
+main:has(> .lp-video) {
+  overflow-x: clip;
 }
 
 /* Bias lighting: the pricing tier's glow colors (main.css .glow-container),

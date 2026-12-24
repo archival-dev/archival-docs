@@ -120,19 +120,6 @@
   outline-offset: 3px;
 }
 
-/* The launch video sits right under the masthead with no heading of its own,
-   so it gets less of the 7rem gap the trade pages leave above their titled
-   video. Only this page puts the player directly after #header. */
-#header + .lp-video {
-  padding-top: 4rem;
-}
-
-@media (max-width: 640px) {
-  #header + .lp-video {
-    padding-top: 2.5rem;
-  }
-}
-
 /* A lead-in for the benefit cards, whose titles finish the sentence. It takes
    the grid's top margin, and the grid sits close under it. */
 .benefits-heading {
@@ -150,13 +137,6 @@
   .benefits-heading {
     margin-top: 5rem;
   }
-}
-
-/* More air under the video than the home page's 4rem: the video's glow spills
-   into the gap and makes it read tighter than it is. The player's inline
-   script follows its section, hence the script step. */
-.lp-video + script + .build-section {
-  margin-top: 6.5rem;
 }
 
 /* The closing section's three ways in. Building is the one loud block, ringed
