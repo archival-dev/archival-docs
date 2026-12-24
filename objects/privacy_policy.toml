@@ -1,7 +1,7 @@
 content = """
 # Privacy Policy
 
-Last updated: November 11, 2026
+Last updated: December 24, 2026
 
 This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.
 
@@ -79,7 +79,9 @@ We may also collect information that Your browser sends whenever You visit our S
 
 The Company allows You to create an account and log in to use the Service through the following Third-party Social Media Services:
 
-- Github
+- Apple
+- GitHub
+- Google
 
 If You decide to register through or otherwise grant us access to a Third-Party Social Media Service, We may collect Personal data that is already associated with Your Third-Party Social Media Service's account, such as Your name, Your email address, Your activities or Your contact list associated with that account.
 
@@ -93,6 +95,14 @@ While using Our Application, in order to provide features of Our Application, We
 - Pictures and other information from your Device's camera, filesystem, and photo library
 
 We use this information to provide features of Our Service, to improve and customize your website. The information may be uploaded to the Company's servers and/or a Service Provider's server or it may be simply stored on Your device.
+
+#### Crash and Error Reports
+
+When something goes wrong in the Service, We send a report to Sentry, a Service Provider, so that We can find and fix the problem:
+
+- __Our mobile and desktop apps__ report crashes, freezes, and when a session with the app starts and ends, together with the type of device, the versions of the operating system and the app, and Your Account's identifier.
+- __Our web editor__ reports errors and how quickly pages and requests complete, together with Your IP address, browser, and the pages involved. For some visits, and when an error happens, it also sends a recording of how the page was used, with text and images hidden.
+- __Our servers__ report errors in handling a request, which may include Your Account's identifier.
 
 ### Use of Your Personal Data
 
@@ -136,7 +146,7 @@ You have the right to delete or request that We assist in deleting the Personal 
 
 Our Service may give You the ability to delete certain information about You from within the Service.
 
-You may update, amend, or delete Your information at any time by signing in to Your Account, if you have one, and visiting the account settings section that allows you to manage Your personal information. You may also contact Us to request access to, correct, or delete any personal information that You have provided to Us.
+To delete Your Account and the Personal Data We hold about You, email [legal@archival.dev](mailto:legal@archival.dev) from the email address on Your Account. You may also email Us there to ask for a copy of Your Personal Data, to correct it, or to delete only some of it.
 
 Please note, however, that We may need to retain certain information when we have a legal obligation or lawful basis to do so.
 
@@ -170,9 +180,22 @@ The security of Your Personal Data is important to Us, but remember that no meth
 Your Content belongs to You. We do not claim any ownership of it, and nothing You publish through the Service transfers ownership of it to Us. We treat Your Content differently from the Personal Data described above:
 
 - We process Your Content only to provide the Service to You, for example to build, host, cache, back up, and serve Your websites, and to deliver Your Content to third-party services You choose to connect to Your websites.
-- We do not sell Your Content, use it for advertising, use it to train machine learning or artificial intelligence models, or share it with third parties, except as needed to serve Your websites as You direct, with Your consent, or as required by law.
+- We do not sell Your Content, use it for advertising, use it to train machine learning or artificial intelligence models, or share it with third parties, except as needed to serve Your websites as You direct, to provide the AI features You use (see AI Features below), with Your consent, or as required by law.
 - Content You publish on Your websites is public. Visitors, search engines, and other services may access, copy, or index it. You control what You publish, and You are responsible for it.
 - You may export or delete Your Content at any time. When You delete Your Content or close Your Account, We remove it from Our production systems, although copies may persist in backups for a limited period.
+
+## AI Features
+
+Some features of the Service use artificial intelligence models: asking Archival's agent to change a website, importing an existing website, and suggesting a summary of Your changes when You publish. To provide them, We send the models Your request, the content of the website it concerns, any files You attach, and web pages the agent reads to complete Your request. If any of these contain Personal Data, it is sent too.
+
+The models are run by these Service Providers:
+
+- __Cloudflare__, through its Workers AI service, which runs the models that carry out Your requests and write summaries
+- __Morph__, which applies the agent's edits to Your website's files, and receives the file being edited and the change to make to it
+
+Cloudflare does not use what Workers AI processes to train models. Morph handles what it receives under [its own privacy policy](https://www.morphllm.com/privacy). Our Android, iPhone, iPad and Mac apps ask for Your permission before Your first task is sent. We keep a record of how much the AI features are used, such as the model, the time and the amount of text processed, to bill for and limit their use.
+
+If You report an answer from the agent, We receive the answer, the website it was about, any comment You add, and Your email address so that We can reply.
 
 ## Connected Apps and AI Assistants
 
