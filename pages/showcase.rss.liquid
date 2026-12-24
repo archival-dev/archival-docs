@@ -17,8 +17,12 @@
     {%- for study in sorted_studies %}
     {%- assign study_author = objects.author | where: "key", study.author | first %}
     {%- assign study_body = study.body | replace: 'href="/', href_prefix %}
+    {%- assign study_title = study.title %}
+    {%- if study_title == blank %}
+    {%- assign study_title = study.site_name %}
+    {%- endif %}
     <item>
-      <title>{{ study.title | escape }}</title>
+      <title>{{ study_title | escape }}</title>
       <link>{{ site_url }}/{{ study.path }}</link>
       <guid isPermaLink="true">{{ site_url }}/{{ study.path }}</guid>
       <pubDate>{{ study.publish_date | date: "%a, %d %b %Y %H:%M:%S %z" }}</pubDate>

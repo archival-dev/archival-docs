@@ -2,10 +2,22 @@
 {% if showcase.screenshot %}
   {% assign study_image = showcase.screenshot.url %}
 {% endif %}
+{% assign study_title = showcase.title %}
+{% if study_title == blank %}
+  {% assign study_title = showcase.site_name %}
+{% endif %}
+{% assign study_description = showcase.summary %}
+{% if study_description == blank %}
+  {% assign study_description = showcase.body %}
+{% endif %}
+{% if study_description == blank %}
+  {% assign name = showcase.site_name %}
+  {% capture study_description %}{{ t.showcase.description }}{% endcapture %}
+{% endif %}
 {%
-  layout 'theme' title: showcase.title
+  layout 'theme' title: study_title
   , area: "showcase"
-  , description: showcase.summary
+  , description: study_description
   , path: showcase.path
   , atproto_document: showcase.path
   , og_image: study_image
@@ -25,7 +37,7 @@
 
     {% render "update-byline", update: showcase %}
 
-    <h1 class="update-detail-title">{{ showcase.title }}</h1>
+    <h1 class="update-detail-title">{{ study_title }}</h1>
 
     {% unless showcase.summary == blank %}
       <p class="update-detail-summary">{{ showcase.summary }}</p>
@@ -33,7 +45,9 @@
 
     <div class="showcase-site-meta">
       <div>
-        <p class="showcase-site-name">{{ showcase.site_name }}</p>
+        {% unless study_title == showcase.site_name %}
+          <p class="showcase-site-name">{{ showcase.site_name }}</p>
+        {% endunless %}
         {% unless showcase.built_by == blank %}
           {% assign name = showcase.built_by %}
           <p class="showcase-built-by">{{ t.showcase.built_by }}</p>

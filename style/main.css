@@ -1549,17 +1549,8 @@ h1.pricing-title {
   background: transparent url(/img/icon-docs.svg) left 2rem center no-repeat;
 }
 
-/* Demo video. Sits directly under the hero, inside the hero's own ambient glow —
-   it needs no second glow of its own. The frame is the site's existing double-ring
-   token plus the product frames' drop shadow, so it reads as part of the same
-   family as the tour below it. */
-.demo-video {
-  width: 100%;
-  max-width: 1200px;
-  margin: 4rem auto 0;
-  padding: 0 2rem;
-}
-
+/* The video player's frame (_lp-video.liquid): the site's double-ring token
+   plus the product frames' drop shadow. */
 .demo-video-frame {
   position: relative;
   border-radius: 1rem;
@@ -1576,20 +1567,6 @@ h1.pricing-title {
   /* Reserve the slot before metadata loads so the page doesn't jump. */
   aspect-ratio: 16 / 9;
   background: var(--color-main-bg);
-}
-
-/* The poster-only still fills the 16:9 slot; the <video> keeps its default
-   contain so a non-16:9 file letterboxes on black rather than cropping. */
-.demo-video-still {
-  object-fit: cover;
-}
-
-.demo-video-caption {
-  margin: 1rem 0 0;
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.6);
-  text-align: center;
 }
 
 .benefit-grid {
@@ -2144,10 +2121,6 @@ h1.pricing-title {
     padding: 0 2rem;
   }
 
-  .demo-video {
-    padding: 0 4rem;
-  }
-
   .benefit-grid:not(.benefit-grid--compact),
   .pricing-container {
     padding: 0 4rem;
@@ -2206,10 +2179,6 @@ h1.pricing-title {
 
   .hero-message {
     font-size: clamp(2rem, 11vw, 7.5rem);
-    padding: 0 1rem;
-  }
-
-  .demo-video {
     padding: 0 1rem;
   }
 

@@ -56,11 +56,7 @@ You own your entire website and data, and we can never change or take it away. N
 title = "Platform Free"
 
 [[videos]]
-poster = "/img/video-poster.jpg"
-title = "Launch a Podcast in less than 10 minutes"
-
-[videos.video]
-display_type = "video"
-filename = ""
-sha = ""
-mime = "video/*"
+title = "Welcome to Archival"
+video_url = "https://uploads.archival.dev/archival-template-uploads/a48284b98f4173701967ab5539a1cecc37793c51c2c33a4ef5a203f9e9651fc5/archival-promo-av1.mp4"
+video_fallback_url = "https://uploads.archival.dev/archival-template-uploads/760d620a016eea64c5d01dac28e2f7b8c599a3536a053ad9fa30dcafb9566ba0/archival-promo-h264.mp4"
+video_poster_url = "https://uploads.archival.dev/1517d9f0bcbb0d138c430b320f4c407e2f72652c6131b0650d0733f40de2f599/8e76d63918310cddfd942056581a1588f35a19265f4102b3444e6adb6817bc81/archival-promo-poster-v4.jpg"

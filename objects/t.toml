@@ -48,7 +48,6 @@ none = "No docs matched."
 [home]
 hero_line_1 = "websites for"
 hero_line_2 = "everyone"
-demo_alt = "A site built with Archival"
 build_heading = "Build yours right now."
 browse_templates = "Browse all templates"
 read_manifesto = "Read the Manifesto"
@@ -200,6 +199,8 @@ subscribe = "{{ rss }}Subscribe with RSS</a>, or follow {{ handle }} from Mastod
 timeline_label = "Case studies"
 back = "← All case studies"
 built_by = "Built by {{ name }}"
+# The search description of a case study with no summary or body.
+description = "See {{ name }}, a website built with Archival."
 visit = "Visit {{ host }} ↗"
 previous = "← Previous"
 next = "Next →"
